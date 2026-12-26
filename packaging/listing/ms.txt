@@ -1,0 +1,190 @@
+# Malay (Malaysia) listing copy, translated from en.txt.
+
+[ShortDescription]
+Jadikan kekunci Copilot melakukan sesuatu yang benar-benar anda mahu. Halakannya kepada mana-mana aplikasi yang dipasang, atur cara, fail, folder atau pautan, pintasan papan kekunci pilihan anda, atau kembalikan peranannya sebagai kekunci Menu yang telah hilang daripada papan kekunci. Dua tekanan pantas atau tekan lama boleh melakukan perkara yang berbeza daripada tekan sekali, dan kekunci itu boleh bertukar tugas mengikut aplikasi yang berada di hadapan. Tiada apa-apa yang berjalan di latar belakang: satu tekanan memulakan AntiPilot, ia melakukan satu perkara itu, kemudian keluar.
+
+[Description]
+Kekunci Copilot anda. Aplikasi anda.
+
+Windows 11 membenarkan anda menyesuaikan kekunci Copilot, tetapi hanya kepada aplikasi yang dipakej sebagai MSIX, ditandatangani dan didaftarkan sebagai penyedia kekunci perkakasan Copilot. Hampir tiada aplikasi yang bersusah payah berbuat demikian, sebab itulah senarai di bawah Tetapan > Bluetooth & peranti > Papan kekunci biasanya kosong selain Copilot sendiri.
+
+AntiPilot sanggup bersusah payah. Pilih sekali dalam Tetapan, kemudian tentukan apa yang dilakukan oleh kekunci itu.
+
+LANCARKAN APLIKASI YANG DIPASANG
+Apa-apa sahaja dalam senarai aplikasi menu Mula, termasuk aplikasi Microsoft Store. Pilih daripada senarai yang boleh dicari dengan ikon sebenar, tanpa perlu memburu laluan pemasangan. Jika aplikasi itu sudah terbuka, AntiPilot boleh membawa tetingkapnya ke hadapan dan bukannya memulakan salinan kedua, atau meminimumkannya jika anda memang sedang melihatnya. Dengan itu, satu kekunci menjadi cara untuk keluar masuk aplikasi yang paling kerap anda gunakan.
+
+LANCARKAN ATUR CARA, FAIL, FOLDER ATAU PAUTAN
+Mana-mana laluan atau URL, dengan argumen pilihan dan folder permulaan. Pemboleh ubah persekitaran seperti %USERPROFILE% akan dikembangkan.
+
+HANTAR PINTASAN PAPAN KEKUNCI
+Apa-apa gabungan, kepada apa-apa yang sedang anda gunakan: Ctrl+Shift+Esc untuk Pengurus Tugas, Win+V untuk sejarah papan klip, Print Screen, kekunci media, atau F13 hingga F24 untuk perisian makro yang menunggu kekunci yang tiada pada mana-mana papan kekunci. Tekan pintasan itu untuk merakamnya, atau ambil salah satu pratetap.
+
+BERTINDAK SEBAGAI KEKUNCI MENU
+Kekunci menu konteks yang telah lenyap daripada papan kekunci moden. AntiPilot menghantar kekunci yang sebenar, jadi menu konteks terbuka bagi apa-apa yang sedang difokus, sama seperti klik kanan.
+
+LAKUKAN SESUATU DALAM WINDOWS
+Main atau jeda, trek seterusnya atau sebelumnya, redam bunyi, redam mikrofon, kunci PC, ambil tangkapan skrin, atau tunjukkan desktop.
+
+BUKA PALET PELANCAR PANTAS
+Senarai kecil yang mengutamakan papan kekunci, berisi perkara yang selalu anda capai. Taip untuk menapis, tekan 1 hingga 9 untuk terus menjalankan entri, Esc untuk menutup. Jika tiada apa-apa dalam senarai anda yang sepadan, palet mencari aplikasi yang dipasang pula, jadi ia sudah berfungsi sebagai pelancar sebelum anda menambah apa-apa. Palet juga boleh mengekalkan entri yang paling kerap anda gunakan di bahagian atas. Tindakan dijalankan selepas palet ditutup, jadi pintasan sampai ke tetingkap yang sebenarnya anda gunakan.
+
+SATU KEKUNCI, LEBIH DARIPADA SATU TUGAS
+
+Dua tekanan pantas boleh menjalankan tindakan yang berbeza daripada tekan sekali: perkara kedua pada kekunci yang sama, dengan harga penantian singkat sementara AntiPilot menentukan yang mana satu anda maksudkan. Ciri ini mati secara lalai dan tempoh menunggu boleh dilaraskan, kerana kelewatan itu nyata dan andalah yang patut memilih untuk menerimanya.
+
+Tekan lama juga boleh mempunyai tindakannya sendiri. Ia turut mati secara lalai: apabila dihidupkan, tekan singkat bertindak semasa anda melepaskan kekunci, bukan semasa anda menekannya.
+
+Peraturan juga boleh mengubah tugas kekunci mengikut aplikasi yang berada di hadapan: kekunci Menu di dalam editor anda, satu pintasan di dalam pelayar anda, dan aplikasi kebiasaan anda di tempat lain.
+
+TIDAK MENGGANGGU
+
+Satu tekanan kekunci memulakan AntiPilot, ia melakukan satu perkara itu, kemudian keluar. Tiada apa-apa yang menetap dalam memori menunggu ketukan kekunci, dan tiada tetingkap yang muncul melainkan anda belum menyediakan apa-apa. Jika anda lebih suka ia mudah dicapai, satu suis meletakkan ikon di kawasan pemberitahuan dan menghidupkannya semula apabila anda mendaftar masuk; klik pada ikon itu membuka palet. Suis ini mati secara lalai.
+
+Tetingkap tetapan dibina agar sepadan dengan Windows 11, dengan navigasi di sebelah kiri, kad tetapan dan warna aksen anda sendiri di seluruh paparan. Ia mengikut tema cerah dan gelap apabila anda bertukar, atau kekal cerah atau gelap jika itu pilihan anda, menunjukkan sepintas lalu sama ada kekunci itu sedang dihalakan kepada AntiPilot, dan membawa anda terus ke halaman Windows tempat perkara itu ditetapkan. Persediaan anda boleh dieksport ke fail dan diimport pada PC lain.
+
+DALAM BAHASA ANDA
+
+Inggeris, Rusia, Sepanyol, Cina Ringkas dan Tradisional, Portugis Brazil, Turki, Jepun, Korea, Arab, Indonesia, Yunani, Ukraine, Jerman, Perancis, Ibrani, Melayu, Thai dan Vietnam. AntiPilot mengikut bahasa Windows anda secara lalai, dan bagi bahasa Arab dan Ibrani seluruh tetingkap dicerminkan, bukan sekadar diterjemahkan.
+
+BERFUNGSI DENGAN WIN+C JUGA
+
+Tiada kekunci Copilot pada papan kekunci anda? Windows menghantar isyarat yang sama untuk Win+C, jadi AntiPilot menyahutnya juga.
+
+SUMBER TERBUKA
+
+Berlesen MIT. Teks lesen penuh disertakan dalam aplikasi, di bawah Perihal.
+
+KEPERLUAN
+
+Windows 11 versi 24H2 (binaan 26100) atau lebih baharu. Pilih AntiPilot sekali di bawah Tetapan > Bluetooth & peranti > Papan kekunci > Pintasan dan kekunci pintas > Sesuaikan kekunci Copilot pada papan kekunci > Tersuai.
+
+ELOK DIKETAHUI
+
+Windows menyekat ketukan kekunci simulasi yang ditujukan kepada tetingkap yang berjalan sebagai pentadbir, jadi tindakan kekunci Menu dan pintasan papan kekunci tidak melakukan apa-apa selagi tetingkap sedemikian berada di hadapan. Itu peraturan keselamatan Windows, bukan sesuatu yang boleh dielakkan oleh mana-mana aplikasi.
+
+AntiPilot hanya mengubah apa yang dilancarkan oleh kekunci Copilot. Ia tidak memetakan semula kekunci lain, dan tidak mengalih keluar Copilot daripada PC anda.
+
+[ReleaseNotes]
+Versi 2 ditulis semula sepenuhnya. AntiPilot kini lebih kecil, kira-kira 5 MB untuk dimuat turun, dan lebih berkemampuan.
+
+Tekan lama: menahan kekunci boleh menjalankan tindakannya sendiri, di samping tekan sekali dan tekan dua kali. Ia mati secara lalai, kerana apabila dihidupkan, tekan singkat bertindak semasa anda melepaskan kekunci.
+
+Tindakan sistem: main atau jeda, trek seterusnya dan sebelumnya, redam bunyi, redam mikrofon, kunci PC, ambil tangkapan skrin, tunjukkan desktop.
+
+Palet kini mencari aplikasi yang dipasang apabila tiada apa-apa dalam senarai anda yang sepadan, memaparkan ikon sebenar bagi fail, folder dan pautan, dan boleh mengekalkan entri yang paling kerap digunakan di atas. Klik pada ikon kawasan pemberitahuan untuk membukanya.
+
+Atur cara atau fail boleh dimulakan secara tersembunyi, sebagai pentadbir, atau kedua-duanya.
+
+Tema: sama seperti Windows, cerah atau gelap, untuk tetingkap tetapan, palet dan menu kawasan pemberitahuan.
+
+Enam bahasa baharu: Jerman, Perancis, Ibrani, Melayu, Thai dan Vietnam. Bahasa Arab dan Ibrani dicerminkan.
+
+Tetingkap tetapan direka semula, dan menu kawasan pemberitahuan kini mempunyai ikon serta mengikut tema.
+
+Dibaiki: menahan kekunci menjalankan tindakan dua kali. Dibaiki: satu pautan dalam tetingkap tetapan terpotong dalam beberapa bahasa.
+
+AntiPilot kini memerlukan Windows 11 versi 24H2 (binaan 26100) atau lebih baharu.
+
+[CopyrightTrademarkInformation]
+Hak cipta (c) 2026 Lambros Vasiliou. Windows, Windows 11 dan Microsoft Copilot ialah tanda dagangan Microsoft Corporation. AntiPilot tidak bergabung dengan atau disokong oleh Microsoft.
+
+[Feature1]
+Halakan kekunci Copilot kepada mana-mana aplikasi yang dipasang, termasuk aplikasi Microsoft Store
+
+[Feature2]
+Atau kepada mana-mana atur cara, fail, folder atau pautan, dengan argumen dan folder permulaan
+
+[Feature3]
+Atau hantar apa-apa pintasan papan kekunci: Ctrl+Shift+Esc, Win+V, Print Screen, kekunci media, F13 hingga F24
+
+[Feature4]
+Atau kembalikan kekunci itu sebagai kekunci Menu, untuk menu konteks bagi apa-apa yang sedang difokus
+
+[Feature5]
+Atau buka palet pelancar pantas: taip untuk menapis, tekan 1 hingga 9 untuk menjalankan entri, Esc untuk menutup
+
+[Feature6]
+Beri dua tekanan pantas, atau tekan lama, tindakannya sendiri
+
+[Feature7]
+Ubah tugas kekunci mengikut aplikasi yang berada di hadapan
+
+[Feature8]
+Bawa aplikasi yang sudah terbuka ke hadapan dan bukannya memulakan salinan kedua
+
+[Feature9]
+Menyahut Win+C juga, untuk papan kekunci tanpa kekunci Copilot
+
+[Feature10]
+Tiada apa-apa yang berjalan di latar belakang: tekanan kekunci memulakannya, ia bertindak, ia keluar
+
+[Feature11]
+Ikon kawasan pemberitahuan pilihan, mati secara lalai, dengan suis untuk bermula semasa daftar masuk
+
+[Feature12]
+Tetingkap tetapan yang dibina agar sepadan dengan Windows 11, dalam warna aksen anda sendiri
+
+[Feature13]
+Mengikut tema cerah dan gelap Windows, atau kekal cerah atau gelap jika itu pilihan anda
+
+[Feature14]
+Tersedia dalam 19 bahasa, mengikut bahasa Windows anda secara lalai
+
+[Feature15]
+Pemilih aplikasi yang boleh dicari, dengan ikon Windows yang sebenar
+
+[Feature16]
+Eksport dan import persediaan anda, untuk memindahkannya antara PC
+
+[Feature17]
+Menunjukkan sama ada kekunci Copilot sedang dihalakan kepada AntiPilot, dan memautkan ke tetapan itu
+
+[Feature18]
+Sumber terbuka, berlesen MIT
+
+[Feature19]
+Tindakan sistem: kekunci media, redam bunyi atau mikrofon, kunci PC, tangkapan skrin, tunjukkan desktop
+
+[Feature20]
+Mulakan atur cara secara tersembunyi atau sebagai pentadbir
+
+[DesktopScreenshotCaption1]
+Pilih apa yang dilakukan oleh kekunci Copilot: aplikasi, fail atau pautan, pintasan papan kekunci, atau kekunci Menu.
+
+[DesktopScreenshotCaption2]
+Pilih daripada semua aplikasi dalam menu Mula anda, termasuk aplikasi Microsoft Store.
+
+[DesktopScreenshotCaption3]
+Beri dua tekanan pantas tindakannya sendiri, dengan tempoh menunggu yang anda tentukan.
+
+[DesktopScreenshotCaption4]
+Ubah tugas kekunci mengikut aplikasi yang berada di hadapan.
+
+[DesktopScreenshotCaption5]
+Palet pelancar pantas: taip untuk menapis, tekan 1 hingga 9 untuk menjalankan entri.
+
+[DesktopScreenshotCaption6]
+Pilih bahasa dan tema anda, dan pindahkan persediaan anda antara PC.
+
+# Search terms: what people in Malaysia type into Store search, not literal translations.
+
+[SearchTerm1]
+kekunci copilot
+
+[SearchTerm2]
+tukar butang copilot
+
+[SearchTerm3]
+copilot key
+
+[SearchTerm4]
+remap copilot key
+
+[SearchTerm5]
+kekunci menu
+
+[SearchTerm6]
+pintasan papan kekunci
+
+[SearchTerm7]
+matikan copilot

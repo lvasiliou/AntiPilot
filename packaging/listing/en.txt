@@ -10,7 +10,7 @@
 # and blank lines separate paragraphs.
 
 [ShortDescription]
-Make the Copilot key do something you actually want. Point it at any installed app, a program, file, folder or link, a keyboard shortcut of your choice, or turn it back into the Menu key that keyboards dropped. Two quick presses can do something different from one, and the key can change its job depending on which app is in front. Nothing runs in the background: a press starts AntiPilot, does the one thing, and exits.
+Make the Copilot key do something you actually want. Point it at any installed app, a program, file, folder or link, a keyboard shortcut of your choice, or turn it back into the Menu key that keyboards dropped. Two quick presses or a long press can do something different from one, and the key can change its job depending on which app is in front. Nothing runs in the background: a press starts AntiPilot, does the one thing, and exits.
 
 [Description]
 Your Copilot key. Your app.
@@ -31,24 +31,29 @@ Any combination, into whatever you are using: Ctrl+Shift+Esc for Task Manager, W
 ACT AS THE MENU KEY
 The context-menu key that vanished from modern keyboards. AntiPilot sends the real thing, so the context menu opens for whatever has focus, exactly like a right-click.
 
+DO A SYSTEM THING
+Play or pause, next or previous track, mute the sound, mute the microphone, lock the PC, take a screenshot, or show the desktop.
+
 OPEN A QUICK-LAUNCH PALETTE
-A small, keyboard-first list of the things you reach for. Type to filter, press 1 to 9 to run an entry outright, Esc to dismiss. The action runs after the palette closes, so a shortcut lands on the window you were actually using.
+A small, keyboard-first list of the things you reach for. Type to filter, press 1 to 9 to run an entry outright, Esc to dismiss. If nothing in your list matches, it searches your installed apps instead, so it works as a launcher before you have added anything. It can keep the entries you use most at the top. The action runs after the palette closes, so a shortcut lands on the window you were actually using.
 
 ONE KEY, MORE THAN ONE JOB
 
 Two quick presses can run a different action from a single press: a second thing on the same key, for the cost of a short wait while AntiPilot works out which you meant. It is off by default and the wait is adjustable, because that delay is real and you should choose to accept it.
 
+A long press can have its own action too. It is off by default as well: with it on, a short press acts when you let go of the key rather than when you press it.
+
 Rules can also change what the key does depending on which app is in front: the Menu key inside your editor, a shortcut inside your browser, your usual app everywhere else.
 
 OUT OF YOUR WAY
 
-A key press starts AntiPilot, does the one thing, and exits. Nothing sits in memory waiting for a keystroke, and no window appears unless you have not set anything up yet. If you would rather have it in reach, one switch puts an icon in the notification area and brings it back at sign-in. It is off by default.
+A key press starts AntiPilot, does the one thing, and exits. Nothing sits in memory waiting for a keystroke, and no window appears unless you have not set anything up yet. If you would rather have it in reach, one switch puts an icon in the notification area and brings it back at sign-in; a click on it opens the palette. It is off by default.
 
-The settings window is built to match Windows 11, with navigation down the left, settings cards, and your own accent colour throughout. It follows light and dark as you switch, tells you at a glance whether the key is currently pointed at AntiPilot, and takes you straight to the Windows page where that is set. Your setup can be exported to a file and imported on another PC.
+The settings window is built to match Windows 11, with navigation down the left, settings cards, and your own accent colour throughout. It follows light and dark as you switch, or stays light or dark if you prefer, tells you at a glance whether the key is currently pointed at AntiPilot, and takes you straight to the Windows page where that is set. Your setup can be exported to a file and imported on another PC.
 
 IN YOUR LANGUAGE
 
-English, Russian, Spanish, Simplified and Traditional Chinese, Brazilian Portuguese, Turkish, Japanese, Korean, Arabic, Indonesian, Greek and Ukrainian. AntiPilot follows your Windows language by default, and Arabic mirrors the whole window rather than just translating it.
+English, Russian, Spanish, Simplified and Traditional Chinese, Brazilian Portuguese, Turkish, Japanese, Korean, Arabic, Indonesian, Greek, Ukrainian, German, French, Hebrew, Malay, Thai and Vietnamese. AntiPilot follows your Windows language by default, and Arabic and Hebrew mirror the whole window rather than just translating it.
 
 WORKS WITH WIN+C TOO
 
@@ -60,7 +65,7 @@ MIT licensed. The full licence text ships in the app under About.
 
 REQUIREMENTS
 
-Windows 11, build 26100 or newer. Select AntiPilot once under Settings > Bluetooth & devices > Keyboard > Shortcuts and hotkeys > Customize Copilot key on keyboard > Custom.
+Windows 11 version 24H2 (build 26100) or newer. Select AntiPilot once under Settings > Bluetooth & devices > Keyboard > Shortcuts and hotkeys > Customize Copilot key on keyboard > Custom.
 
 GOOD TO KNOW
 
@@ -69,17 +74,26 @@ Windows blocks simulated keystrokes aimed at windows running as administrator, s
 AntiPilot changes only what the Copilot key launches. It does not remap other keys, and it does not remove Copilot from your PC.
 
 [ReleaseNotes]
-The key is faster. A press now starts a small native program: about 50 milliseconds from key to action instead of 130, measured on the path Windows really takes. Anything that needs a window - the palette, the settings window on a first run, a message when an action fails - is still there, just started only when it is needed.
+Version 2 is a rewrite. AntiPilot is smaller, about 5 MB to download, and does more.
 
-The quick-launch palette is new: an acrylic window with rounded corners, the real icon of each app, program, folder or link, roomier rows that say what an entry runs, and a proper search field. Typing filters; 1-9 run an entry outright while the search is empty.
+Long press: holding the key can run its own action, next to single and double press. It is off by default, because with it on a short press acts when you let go of the key.
 
-Fixed: the Palette page in settings opened empty even with entries saved. Nothing was lost, but they could not be seen or edited until another was added.
+System actions: play or pause, next and previous track, mute the sound, mute the microphone, lock the PC, take a screenshot, show the desktop.
 
-Fixed: every app icon was upside down - in the app picker since the first release, and in the new palette. A calculator upside down still looks like a calculator; a wolf did not.
+The palette now searches your installed apps when nothing in your list matches, shows the real icon of files, folders and links, and can keep your most used entries at the top. A click on the notification-area icon opens it.
 
-AntiPilot no longer offers itself in the app picker. Pointing the key at AntiPilot would only have started AntiPilot.
+A program or file can be started hidden, as administrator, or both.
 
-Fixed: with the notification-area icon on, every update of AntiPilot stalled for 30 seconds while Windows waited for the icon to close, then reported it as not responding. The icon now closes when asked.
+Theme: the same as Windows, light, or dark, for the settings window, the palette and the notification-area menu.
+
+Six more languages: German, French, Hebrew, Malay, Thai and Vietnamese. Arabic and Hebrew are mirrored.
+
+The settings window is redesigned, and the notification-area menu has icons and follows the theme.
+
+Fixed: holding the key ran the action twice. Fixed: a link in the settings window was cut off in several languages.
+
+AntiPilot now needs Windows 11 version 24H2 (build 26100) or newer.
+
 [CopyrightTrademarkInformation]
 Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 and Microsoft Copilot are trademarks of Microsoft Corporation. AntiPilot is not affiliated with or endorsed by Microsoft.
 
@@ -99,7 +113,7 @@ Or turn the key back into the Menu key, for the context menu of whatever has foc
 Or open a quick-launch palette: type to filter, press 1 to 9 to run an entry, Esc to dismiss
 
 [Feature6]
-Give two quick presses their own action, separate from a single press
+Give two quick presses, or a long press, their own action
 
 [Feature7]
 Change what the key does depending on which app is in front
@@ -120,10 +134,10 @@ Optional notification-area icon, off by default, with a sign-in switch
 A settings window built to match Windows 11, in your own accent colour
 
 [Feature13]
-Follows the Windows light and dark theme, and keeps up when you switch
+Follows the Windows light and dark theme, or stays light or dark if you prefer
 
 [Feature14]
-Available in 13 languages, following your Windows language by default
+Available in 19 languages, following your Windows language by default
 
 [Feature15]
 Searchable app picker with real Windows icons
@@ -136,6 +150,12 @@ Shows whether the Copilot key currently points at AntiPilot, and links to that s
 
 [Feature18]
 Open source, MIT licensed
+
+[Feature19]
+System actions: media keys, mute sound or microphone, lock, screenshot, show desktop
+
+[Feature20]
+Start a program hidden or as administrator
 
 [DesktopScreenshotCaption1]
 Choose what the Copilot key does: an app, a file or link, a keyboard shortcut, or the Menu key.
@@ -153,7 +173,7 @@ Change what the key does depending on which app is in front.
 A quick-launch palette: type to filter, press 1 to 9 to run an entry.
 
 [DesktopScreenshotCaption6]
-Optional notification-area icon, and a switch to bring it back at sign-in.
+Choose your language and theme, and move your setup between PCs.
 
 # Search terms are never shown to customers; they only feed Store search. They are the one field
 # that must NOT be translated literally: each language needs the words people actually type there.

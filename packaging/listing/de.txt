@@ -1,0 +1,190 @@
+# German listing copy, translated from en.txt.
+
+[ShortDescription]
+Lassen Sie die Copilot-Taste endlich das tun, was Sie wirklich wollen. Legen Sie eine beliebige installierte App darauf, ein Programm, eine Datei, einen Ordner oder Link, eine Tastenkombination Ihrer Wahl – oder machen Sie sie wieder zur Menütaste, die von den Tastaturen verschwunden ist. Zwei schnelle Tastendrücke oder ein langer Druck können etwas anderes tun als ein einfacher, und die Taste kann ihre Aufgabe wechseln, je nachdem, welche App gerade im Vordergrund ist. Nichts läuft im Hintergrund: Ein Tastendruck startet AntiPilot, es erledigt die eine Sache und beendet sich wieder.
+
+[Description]
+Ihre Copilot-Taste. Ihre App.
+
+Windows 11 lässt Sie die Copilot-Taste anpassen – aber nur auf eine App, die als MSIX verpackt, signiert und als Anbieter für die Copilot-Hardwaretaste registriert ist. Kaum eine App macht sich diese Mühe, und deshalb ist die Auswahl unter Einstellungen > Bluetooth und Geräte > Tastatur meist leer, abgesehen von Copilot selbst.
+
+AntiPilot macht sich die Mühe. Wählen Sie es einmal in den Einstellungen aus und entscheiden Sie dann, was die Taste tut.
+
+EINE INSTALLIERTE APP STARTEN
+Alles aus der App-Liste des Startmenüs, auch Apps aus dem Microsoft Store. Wählen Sie die App aus einer durchsuchbaren Liste mit echten Symbolen, ganz ohne Suche nach Installationspfaden. Läuft die App bereits, kann AntiPilot ihr Fenster in den Vordergrund holen, statt eine zweite Instanz zu starten – oder es minimieren, wenn Sie es ohnehin gerade vor sich haben. So wird eine einzige Taste zum schnellen Weg in Ihr meistgenutztes Programm und wieder hinaus.
+
+EIN PROGRAMM, EINE DATEI, EINEN ORDNER ODER LINK ÖFFNEN
+Jeder Pfad und jede URL, auf Wunsch mit Argumenten und einem Arbeitsordner. Umgebungsvariablen wie %USERPROFILE% werden aufgelöst.
+
+EINE TASTENKOMBINATION SENDEN
+Jede beliebige Kombination, an das, was Sie gerade verwenden: Strg+Umschalt+Esc für den Task-Manager, Win+V für den Zwischenablageverlauf, die Druck-Taste, die Medientasten oder F13 bis F24 für Makrosoftware, die auf Tasten wartet, die keine Tastatur hat. Drücken Sie die Kombination, um sie aufzunehmen, oder greifen Sie zu einer der Vorlagen.
+
+ALS MENÜTASTE VERWENDEN
+Die Kontextmenütaste, die von modernen Tastaturen verschwunden ist. AntiPilot sendet die echte Taste, sodass sich das Kontextmenü des fokussierten Elements öffnet – genau wie bei einem Rechtsklick.
+
+ETWAS IN WINDOWS TUN
+Wiedergabe oder Pause, nächster oder vorheriger Titel, Ton stummschalten, Mikrofon stummschalten, PC sperren, Screenshot aufnehmen oder Desktop anzeigen.
+
+EINE SCHNELLSTARTPALETTE ÖFFNEN
+Eine kleine, ganz auf die Tastatur ausgelegte Liste der Dinge, die Sie ständig brauchen. Tippen Sie zum Filtern, drücken Sie 1 bis 9, um einen Eintrag sofort auszuführen, und Esc zum Schließen. Passt nichts aus Ihrer Liste, durchsucht die Palette stattdessen Ihre installierten Apps – sie taugt also als Launcher, noch bevor Sie etwas hinzugefügt haben. Auf Wunsch stehen die meistgenutzten Einträge oben. Die Aktion wird erst ausgeführt, nachdem sich die Palette geschlossen hat; eine Tastenkombination landet also in dem Fenster, in dem Sie tatsächlich gearbeitet haben.
+
+EINE TASTE, MEHR ALS EINE AUFGABE
+
+Zwei schnelle Tastendrücke können eine andere Aktion ausführen als ein einfacher Druck: eine zweite Funktion auf derselben Taste, zum Preis einer kurzen Wartezeit, in der AntiPilot herausfindet, was Sie gemeint haben. Das ist standardmäßig ausgeschaltet und die Wartezeit ist einstellbar – denn diese Verzögerung ist real, und Sie sollten sich bewusst dafür entscheiden.
+
+Auch ein langer Druck kann eine eigene Aktion bekommen. Er ist ebenfalls standardmäßig ausgeschaltet: Ist er eingeschaltet, wirkt ein kurzer Druck erst beim Loslassen der Taste statt beim Drücken.
+
+Regeln können außerdem ändern, was die Taste tut, je nachdem, welche App im Vordergrund ist: die Menütaste in Ihrem Editor, eine Tastenkombination in Ihrem Browser, überall sonst Ihre gewohnte App.
+
+AUS DEM WEG
+
+Ein Tastendruck startet AntiPilot, es erledigt die eine Sache und beendet sich wieder. Nichts wartet im Arbeitsspeicher auf einen Tastendruck, und es erscheint kein Fenster – außer Sie haben noch nichts eingerichtet. Wenn Sie es lieber griffbereit haben, legt ein einziger Schalter ein Symbol in den Infobereich und holt es bei der Anmeldung zurück; ein Klick darauf öffnet die Palette. Standardmäßig ist das ausgeschaltet.
+
+Das Einstellungsfenster ist so gebaut, dass es zu Windows 11 passt: Navigation am linken Rand, Einstellungskarten und durchgehend Ihre eigene Akzentfarbe. Es folgt dem hellen und dunklen Design, wenn Sie wechseln, oder bleibt auf Wunsch hell oder dunkel, zeigt auf einen Blick, ob die Taste gerade auf AntiPilot zeigt, und führt Sie direkt zu der Windows-Seite, auf der das festgelegt wird. Ihre Einrichtung lässt sich in eine Datei exportieren und auf einem anderen PC importieren.
+
+IN IHRER SPRACHE
+
+Englisch, Russisch, Spanisch, Chinesisch (vereinfacht und traditionell), brasilianisches Portugiesisch, Türkisch, Japanisch, Koreanisch, Arabisch, Indonesisch, Griechisch, Ukrainisch, Deutsch, Französisch, Hebräisch, Malaiisch, Thailändisch und Vietnamesisch. AntiPilot folgt standardmäßig Ihrer Windows-Sprache, und für Arabisch und Hebräisch wird das gesamte Fenster gespiegelt, nicht bloß übersetzt.
+
+FUNKTIONIERT AUCH MIT WIN+C
+
+Keine Copilot-Taste auf Ihrer Tastatur? Windows sendet für Win+C dasselbe Signal, also reagiert AntiPilot auch darauf.
+
+OPEN SOURCE
+
+MIT-lizenziert. Der vollständige Lizenztext steckt in der App unter „Info“.
+
+VORAUSSETZUNGEN
+
+Windows 11 Version 24H2 (Build 26100) oder neuer. Wählen Sie AntiPilot einmal aus unter Einstellungen > Bluetooth und Geräte > Tastatur > Tastenkombinationen und Hotkeys > Copilot-Taste auf der Tastatur anpassen > Benutzerdefiniert.
+
+GUT ZU WISSEN
+
+Windows blockiert simulierte Tastatureingaben an Fenster, die als Administrator ausgeführt werden. Die Aktionen „Menütaste“ und „Tastenkombination“ bewirken daher nichts, solange ein solches Fenster im Vordergrund ist. Das ist eine Sicherheitsregel von Windows, aus der sich keine App ausklinken kann.
+
+AntiPilot ändert nur, was die Copilot-Taste startet. Es belegt keine anderen Tasten neu und entfernt Copilot nicht von Ihrem PC.
+
+[ReleaseNotes]
+Version 2 ist von Grund auf neu geschrieben. AntiPilot ist kleiner, rund 5 MB im Download, und kann mehr.
+
+Langer Druck: Das Gedrückthalten der Taste kann eine eigene Aktion ausführen, neben einfachem und doppeltem Druck. Standardmäßig aus, denn sonst wirkt ein kurzer Druck erst beim Loslassen der Taste.
+
+Systemaktionen: Wiedergabe oder Pause, nächster und vorheriger Titel, Ton oder Mikrofon stummschalten, PC sperren, Screenshot aufnehmen, Desktop anzeigen.
+
+Die Palette durchsucht jetzt Ihre installierten Apps, wenn nichts aus Ihrer Liste passt, zeigt das echte Symbol von Dateien, Ordnern und Links und kann die meistgenutzten Einträge oben halten. Ein Klick auf das Infobereichssymbol öffnet sie.
+
+Programme und Dateien lassen sich ausgeblendet, als Administrator oder beides zugleich starten.
+
+Design: wie Windows, hell oder dunkel – für Einstellungsfenster, Palette und Infobereichsmenü.
+
+Sechs weitere Sprachen: Deutsch, Französisch, Hebräisch, Malaiisch, Thailändisch und Vietnamesisch. Arabisch und Hebräisch werden gespiegelt.
+
+Das Einstellungsfenster wurde neu gestaltet; das Infobereichsmenü hat Symbole und folgt dem Design.
+
+Behoben: Beim Gedrückthalten der Taste wurde die Aktion zweimal ausgeführt. Behoben: Ein Link im Einstellungsfenster war in mehreren Sprachen abgeschnitten.
+
+AntiPilot benötigt jetzt Windows 11 Version 24H2 (Build 26100) oder neuer.
+
+[CopyrightTrademarkInformation]
+Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 und Microsoft Copilot sind Marken der Microsoft Corporation. AntiPilot ist weder mit Microsoft verbunden noch von Microsoft unterstützt.
+
+[Feature1]
+Legen Sie jede installierte App auf die Copilot-Taste, auch Apps aus dem Microsoft Store
+
+[Feature2]
+Oder ein Programm, eine Datei, einen Ordner oder Link, mit Argumenten und Arbeitsordner
+
+[Feature3]
+Oder senden Sie eine Tastenkombination: Strg+Umschalt+Esc, Win+V, Druck, Medientasten, F13 bis F24
+
+[Feature4]
+Oder machen Sie die Taste wieder zur Menütaste, für das Kontextmenü des fokussierten Elements
+
+[Feature5]
+Oder öffnen Sie eine Schnellstartpalette: tippen zum Filtern, 1 bis 9 zum Ausführen, Esc zum Schließen
+
+[Feature6]
+Geben Sie zwei schnellen Tastendrücken oder einem langen Druck eine eigene Aktion
+
+[Feature7]
+Ändern Sie, was die Taste tut, je nachdem, welche App im Vordergrund ist
+
+[Feature8]
+Holt eine bereits geöffnete App in den Vordergrund, statt eine zweite Instanz zu starten
+
+[Feature9]
+Reagiert auch auf Win+C, für Tastaturen ohne Copilot-Taste
+
+[Feature10]
+Nichts läuft im Hintergrund: Der Tastendruck startet es, es handelt, es beendet sich
+
+[Feature11]
+Optionales Symbol im Infobereich, standardmäßig aus, mit Schalter für den Start bei der Anmeldung
+
+[Feature12]
+Ein Einstellungsfenster im Stil von Windows 11, in Ihrer eigenen Akzentfarbe
+
+[Feature13]
+Folgt dem hellen und dunklen Windows-Design oder bleibt auf Wunsch hell oder dunkel
+
+[Feature14]
+In 19 Sprachen verfügbar, standardmäßig in Ihrer Windows-Sprache
+
+[Feature15]
+Durchsuchbare App-Auswahl mit echten Windows-Symbolen
+
+[Feature16]
+Exportieren und importieren Sie Ihre Einrichtung, um sie auf andere PCs mitzunehmen
+
+[Feature17]
+Zeigt, ob die Copilot-Taste gerade auf AntiPilot zeigt, und verlinkt zu dieser Einstellung
+
+[Feature18]
+Open Source, MIT-lizenziert
+
+[Feature19]
+Systemaktionen: Medientasten, Ton oder Mikrofon stummschalten, sperren, Screenshot, Desktop anzeigen
+
+[Feature20]
+Programme ausgeblendet oder als Administrator starten
+
+[DesktopScreenshotCaption1]
+Legen Sie fest, was die Copilot-Taste tut: eine App, eine Datei oder ein Link, eine Tastenkombination oder die Menütaste.
+
+[DesktopScreenshotCaption2]
+Wählen Sie aus allen Apps Ihres Startmenüs, auch aus dem Microsoft Store.
+
+[DesktopScreenshotCaption3]
+Geben Sie zwei schnellen Tastendrücken eine eigene Aktion, mit einer Wartezeit, die Sie bestimmen.
+
+[DesktopScreenshotCaption4]
+Ändern Sie, was die Taste tut, je nachdem, welche App im Vordergrund ist.
+
+[DesktopScreenshotCaption5]
+Eine Schnellstartpalette: tippen zum Filtern, 1 bis 9 drücken, um einen Eintrag auszuführen.
+
+[DesktopScreenshotCaption6]
+Wählen Sie Sprache und Design und nehmen Sie Ihre Einrichtung auf andere PCs mit.
+
+# Search terms are not translations of the English ones: they are what people type in German.
+
+[SearchTerm1]
+Copilot Taste
+
+[SearchTerm2]
+Copilot Taste umbelegen
+
+[SearchTerm3]
+Copilot Taste ändern
+
+[SearchTerm4]
+Menütaste
+
+[SearchTerm5]
+Kontextmenü Taste
+
+[SearchTerm6]
+Copilot deaktivieren
+
+[SearchTerm7]
+Tastenbelegung ändern
