@@ -5,6 +5,10 @@ a desktop program or a Microsoft Store app, send a keyboard shortcut, open a sma
 as the old **Menu / context-menu key**. Two quick presses can do something different from one, and
 the key can change its mind depending on which app is in front.
 
+Needs **Windows 11 24H2 (build 26100) or later** and the Windows App Runtime 2.7.2 or later, which
+the Store installs with it. Earlier Windows 11 releases are past their end of updates and are no
+longer supported.
+
 ## Why a whole app is needed
 
 Settings → Bluetooth & devices → Keyboard → Shortcuts and hotkeys → *Customize Copilot key on
@@ -23,8 +27,8 @@ The documentation says providers are started through **URI activation** (`antipi
 and the manifest registers that scheme. In practice, on Windows 11 26200 the key simply **launches
 the provider's AUMID with no command line at all** — measured, not guessed. AntiPilot handles both.
 
-Because a bare launch carries no arguments, the .NET executable works out its job from
-`GetCurrentApplicationUserModelId()`. The key entry itself is a separate, native executable:
+Because a bare launch carries no arguments, `AntiPilot.exe` works out its job from
+`GetCurrentApplicationUserModelId()`. The key entry itself is a separate executable:
 
 | Entry       | Started by                        | Executable          | Behaviour                             |
 | ----------- | --------------------------------- | ------------------- | ------------------------------------- |
@@ -32,12 +36,13 @@ Because a bare launch carries no arguments, the .NET executable works out its jo
 | `Settings`  | **AntiPilot Settings** in Start   | `AntiPilot.exe`     | opens the settings window             |
 | `Tray`      | the sign-in shortcut, or settings | `AntiPilot.exe`     | notification-area icon                |
 
-`AntiPilot.Key.exe` is C++ with no dependencies, and exists because Windows starts a fresh process
-for every press: whatever that process costs to start is paid on every press, and starting the .NET
-runtime was most of it — 102 ms a press against 20 ms, measured on x64. It reads the settings file,
-decides what the press means and does it. Anything that needs a window — the palette, the settings
-window on a fresh install, a balloon saying an action failed — it hands to `AntiPilot.exe` next to
-it (`--palette`, `--settings`, `--notify`), so the .NET side only starts on the presses that need one.
+Both are Rust, on [windows-rs](https://github.com/microsoft/windows-rs). `AntiPilot.Key.exe` links
+nothing but the system and shows no window, and exists because Windows starts a fresh process for
+every press: whatever that process costs to start is paid on every press. It reads the settings
+file, decides what the press means and does it. Anything that needs a window (the palette, the
+settings window on a fresh install, a notification saying an action failed) it hands to
+`AntiPilot.exe` next to it (`--palette`, `--settings`, `--notify`), so WinUI only loads on the
+presses that need it.
 
 So the Start menu shows two entries. That is not tidiness losing an argument — it is forced:
 
@@ -59,8 +64,22 @@ The URI form still works where Windows uses it, and every state runs the same ac
 | `PressAndHoldStart` | `…?state=Down`               | runs the action                          |
 | `PressAndHoldStop`  | `…?state=Up`                 | ignored, so a long press acts only once  |
 
-There is no press-and-hold action. Telling a long press from a short one needs the URI states above,
-and the machines that matter never send them — a hold action would silently do nothing.
+Those states would be the obvious way to tell a long press from a short one, but the machines
+that matter never send them: every press arrives as a bare launch, however long the key is held.
+
+### A long press, without Windows' help
+
+AntiPilot offers a **long press** as its own action anyway, by looking at the keyboard instead. The
+Copilot key is Win+Shift+F23 underneath, the key process is running a few tens of milliseconds
+after the press, and F23 is still down when it starts. So the process watches the key
+(`GetAsyncKeyState`): if it comes up before the threshold (500 ms by default, adjustable) this was
+a short press; if not, the long-press action runs. While it watches it holds a named mutex, so a
+keyboard that repeats the key while held cannot start the action twice.
+
+The cost is the same kind as the double press: with it switched on, a short press acts when the
+key is *released* rather than when it goes down. It is **off by default** for that reason, and
+because it rests on the key really being F23 and still readable at that moment, which is true of
+the hardware tested and not promised by anything.
 
 ### Two presses, though, *are* distinguishable
 
@@ -82,7 +101,9 @@ Leave it off and there is no delay at all; the check is skipped entirely.
   apps go through `IApplicationActivationManager::ActivateApplication`; classic entries are handed
   to the shell as `shell:AppsFolder\…`.
 - **Launch a program, file, folder or link** — any path or URL, with optional arguments and working
-  directory. Environment variables are expanded.
+  directory. Environment variables are expanded. Two
+  checkboxes cover what a script usually wants: *Run hidden*, with no window, and *Run as
+  administrator*, which has Windows ask for consent each time.
 - **Send a keyboard shortcut** — any chord, into whatever has focus: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>,
   <kbd>Win</kbd>+<kbd>V</kbd>, Print Screen, the media keys, <kbd>F13</kbd>–<kbd>F24</kbd> for macro
   software. Capture it by pressing it, or pick one of the presets. Scan codes come from
@@ -91,9 +112,17 @@ Leave it off and there is no delay at all; the check is skipped entirely.
 - **Act as the Menu key** — synthesises `VK_APPS`, so the context menu of whatever is focused opens,
   exactly like a right-click. (A special case of the above, kept as its own mode because it is the
   reason a lot of people install this.)
+- **Do something in Windows** — play or pause media, next or previous track, mute the sound, mute
+  the microphone, lock the PC, take a screenshot, show the desktop. Muting the microphone changes
+  nothing on screen, so a notification says which way it went.
 - **Open a quick-launch palette** — a small keyboard-first list of your own entries. Type to filter,
   <kbd>1</kbd>–<kbd>9</kbd> to run one outright, <kbd>Esc</kbd> to dismiss. The chosen action runs
   *after* the palette closes, so a shortcut entry lands on the window you were actually using.
+  Apps, files, folders and links show the icon Explorer would show (a link borrows its handler's:
+  the default browser, for a web address). When what you type matches none of your entries, the
+  palette searches every installed app instead, so a miss is still a launch; with no entries at
+  all it is simply an app launcher. *Most used first* (off by default, because it moves the
+  numbers) orders the entries by how often you run them.
 
 Two more things shape what a press does:
 
@@ -108,29 +137,30 @@ Two more things shape what a press does:
 It follows the **Windows light/dark theme**, live: change the theme and open windows repaint rather
 than waiting to be reopened. The UI is translated into **twelve languages besides English**. It never
 opens a window on a key press unless nothing is configured yet, and when an action fails it says so
-with a notification-area balloon rather than a dialog that steals focus from whatever you were
+with a notification rather than a dialog that steals focus from whatever you were
 typing into. Nothing runs in the background: each press starts the app, does the thing, and exits.
 
 ## The settings window
 
-`AntiPilot.Shell.exe`, C++/WinRT on WinUI 3, in `src/AntiPilot.Shell`. Laid out the way Windows 11
-lays settings out: a navigation view down the left, a page of cards on the right, the commit
-buttons along the bottom, Mica behind it all and the app's own title bar rather than the system
-one. The cards, toggles, sliders and lists are WinUI's, so they come with the theme, the accent
-colour, the type ramp, high-DPI layout and an accessibility tree, none of which had to be written.
+WinUI 3, declared in Rust through [windows-reactor](https://crates.io/crates/windows-reactor), in
+`crates/app/src/settings`. Laid out the way Windows 11 lays settings out: a navigation view down
+the left, a titled page of cards on the right, the commit buttons along the bottom, Mica behind it
+all and the app's own title bar rather than the system one. Per-app rules and palette entries are
+cards too, each with its app's icon and its own edit, remove and reorder buttons. The cards,
+toggles, sliders and dialogs are WinUI's, so they come with the theme, the accent colour, the type
+ramp, high-DPI layout and an accessibility tree, none of which had to be written.
 
-It used to be WinForms with a hand-painted design system, on the argument that WinUI 3's runtime
-start would cost the key press. Measured, it does not: the App SDK window is on screen in about
-150 ms from activation where the WinForms one took 320, because the .NET runtime was the slow part.
-What the move did cost is the packaging, which is why `build.ps1` and the manifest carry the
-framework dependencies described under **Build**.
+Whether the key is actually pointed at AntiPilot is the one thing worth knowing before anything
+else, so when it is not, a card above every page says so and offers the Windows setting that fixes
+it; when it is, that shrinks to a line at the foot of the navigation pane.
 
-The window edits one config in place and writes it on **Save**, through the same C++ writer the
-key path reads with; **Cancel** discards; closing with edits asks. **Test it** runs the single-press
-action the way the key would. The shell is single-instance: starting it again brings the open
-window forward.
+The window edits one config in place and writes it on **Save**, through the same writer the key
+path reads with; **Cancel** discards; closing with edits asks. **Test it** runs the single-press
+action the way the key would. It is single-instance: starting it again brings the open window
+forward.
 
-An optional **notification-area icon** (settings, run the action, status) is **off by default** — a
+An optional **notification-area icon** (click for the palette, right-click for settings, run the
+action, status) is **off by default** — a
 resident process just to host one icon is a poor trade when the Start menu already opens the
 settings window. It has one checkbox for it, *"Show the tray icon, and start it when I sign in"*:
 ticking it puts the icon up immediately, unticking takes it away immediately. Since the icon lives in
@@ -157,103 +187,102 @@ and hide it again.
 
 ## Languages
 
-English plus twelve others, chosen from the Store acquisition report rather than from a list of big
+English plus eighteen others, chosen from the Store acquisition report rather than from a list of big
 languages: Russian, Spanish, Simplified Chinese, Brazilian Portuguese, Turkish, Japanese, Korean,
 Arabic, Indonesian, Traditional Chinese and Ukrainian, plus Greek because it is the author's own.
+Malay, Thai, Vietnamese, German, Hebrew and French came next, each between 0.4% and 0.9% of all
+installs: the largest markets that were still being served English.
 English covers 65% of installs on its own; the rest take it to about 97%. Ukrainian was the last
 added, at 1.2% of installs: until then those users were getting English, since Windows in uk-UA
 falls back to the package's first resource rather than to Russian.
+
+The **theme** is on the General page too: *Same as Windows* (the default), *Light* or *Dark*. It
+applies to the settings window, the palette and the tray menu.
 
 The language picker is on the **General** page of the settings window. Its default, and the value a
 fresh install has, is **"Same as Windows"** — stored as no value at all, so the app follows the
 system UI language and keeps following it if that changes. Picking a language pins it.
 
-**Arabic mirrors the window**, and getting that right needed a second attempt. The obvious lever,
-WinForms' `RightToLeftLayout`, sets `WS_EX_LAYOUTRTL`, which mirrors the whole device context — and
-every Fluent control paints into that context, so the first Arabic build came back with every card
-title and button label reversed letter by letter. The fix is to set `RightToLeft` alone, which flips
-the standard controls and scrollbars without touching what we draw, and to have the custom controls
-mirror their own geometry: icons and the accent pill move to the right edge, the toggle's "on"
-position flips, and text is drawn with the reading-order flag. Only a screenshot showed the problem;
-no test would have.
+**Arabic and Hebrew are mirrored**: the window, its dialogs and the palette lay out right to left, and the
+tray menu opens that way too. windows-reactor has no way to set a window's flow direction, so
+`mirror.rs` goes under it to WinUI itself, listens for focus changes, and sets `FlowDirection`
+at the top of whichever tree the focus lands in.
 
-All 157 strings live in `tools\strings\en.txt` as plain `Key = text` lines, with one file per
-translation. `tools\Update-Strings.ps1` turns them into the `.resx` files the app embeds *and* into
-`Strings.g.cs`, which has one property per key — so a mistyped string name is a compile error rather
-than a blank label found by a user. Adding a language is one new `<tag>.txt`, then the same tag in
-three places:
+All the strings live in `tools\strings\en.txt` as plain `Key = text` lines, with one file per
+translation. `crates\app\build.rs` embeds every table in the executable and turns each key into a
+variant of an enum, so a mistyped string name is a compile error rather than a blank label found
+by a user, and a key a translation leaves out falls back to English. `tools\Check-Strings.ps1`
+checks what the compiler cannot: a translated key English does not have, or a format string that
+has lost its placeholder. Adding a language is one new `<tag>.txt`, then the same tag in three
+places:
 
 | Where | Why |
 | ----- | --- |
 | `tools\strings\<tag>.txt`                       | the translation itself |
-| `SatelliteResourceLanguages` in the csproj      | anything unlisted is stripped from the build |
+| `LANGUAGES` in `crates\app\src\strings.rs`      | the picker on the General page, and its name for itself |
 | `<Resources>` in `AppxManifest.xml` and the makepri qualifier list in `build.ps1` | or the package reports itself as English-only |
 
-Miss one and the language disappears quietly, which is why a test asserts that every shipped
-language actually resolves to something other than the English text.
-
-Note that .NET ships its own translated WinForms strings for seven of the ten; Arabic and Indonesian
-are not among them, so a handful of framework-supplied strings stay English there.
+Unlike the earlier builds, a language pinned in settings applies to every window, the settings
+window included, because the strings no longer come from the package resource index, which only
+ever follows Windows.
 
 ## Build
 
-Needs the .NET 10 SDK, the Windows 10/11 SDK (for `makeappx`, `makepri` and `signtool`), and
-Visual Studio with the **Desktop development with C++** workload — the MSVC x64 and ARM64 build
-tools — for the native key path, plus its **Windows App SDK C++ Templates** component for the
-WinUI 3 shell.
+Needs [Rust](https://rustup.rs) (stable, MSVC toolchain), the Visual Studio C++ build tools it
+links with (x64, and ARM64 for the Store bundle), and the Windows 10/11 SDK for `makeappx`,
+`makepri` and `signtool`.
 
 ```powershell
 .\build.ps1
 ```
 
-This publishes the .NET app self-contained (logos included, see the `Content` item in the csproj),
-builds `AntiPilot.Key.exe` and `AntiPilot.Shell.exe` with MSBuild (found through `vswhere`, since
-`dotnet` cannot build a C++ project and neither is therefore in `AntiPilot.sln`), stages the three
-side by side, indexes resources with `makepri`, packs `build\out\AntiPilot.msix`, and signs it with
-a self-signed certificate created in `Cert:\CurrentUser\My` on first run.
+This builds both executables with `cargo build --release`, stages them under the names the
+manifest uses (Cargo cannot put a dot in a binary's name, so `antipilot-key.exe` becomes
+`AntiPilot.Key.exe` here), adds the logos, indexes resources with `makepri`, packs
+`build\out\AntiPilot.msix`, and signs it with a self-signed certificate created in
+`Cert:\CurrentUser\My` on first run. The script is PowerShell 7 (`pwsh`).
 
-The shell, `src/AntiPilot.Shell`, is the settings window being rewritten as a C++/WinRT WinUI 3
-app. It restores its NuGet packages from a `packages.config` — the only shape under which the
-Windows App SDK's XAML compiler runs for a native project — which needs `nuget.exe`; the script
-uses the one on `PATH` if there is one and otherwise fetches the official build once into `build\`.
-Its own build makes a dev package layout under `bin\`, registrable on its own while the window is
-being written, and the script lifts the executable and compiled XAML out of that. It is the one
-binary with framework dependencies: the Windows App Runtime and the C++ runtime, both declared in
-the manifest and both installed by the Store.
+It is a Cargo workspace of three crates:
 
-The key path is `src/AntiPilot.Key`: C++20, static CRT so the package picks up no framework
-dependency, about 460 KB. It is what makes a press cost 20 ms rather than 102 — Windows starts a
-fresh process for every press, and the .NET runtime's start was most of what the user waited for.
-Measured through the path the key really takes, activation by AUMID on the installed package, a
-press is 50 ms end to end, of which about 30 is Windows resolving the package and creating the
-process; the same measurement puts the old path at about 130. What is left is Windows' own floor.
-The .NET publish is still **ReadyToRun** for the paths it still owns (the palette, the settings
-window, a failure balloon), which are the other moments someone is waiting; it costs 0.2 MB.
+| Crate | Builds | What it is |
+| ----- | ------ | ---------- |
+| `crates/core` | a library | everything a key press needs: the config and its JSON, chords, one press or two, synthetic input, finding and focusing windows, launching, the log |
+| `crates/key`  | `AntiPilot.Key.exe` | a `main` that hands its arguments to `core::press`; about 430 KB |
+| `crates/app`  | `AntiPilot.exe` | settings, the palette, the tray icon, failure notifications; about 2.5 MB |
+
+Both link the C runtime statically (`.cargo\config.toml`), so the package's only framework
+dependency is the Windows App Runtime 2, for WinUI, which the Store installs alongside the app.
+The whole x64 package is about 5 MB.
+
+For working on a window without packaging anything:
+
+```powershell
+cargo run -p antipilot -- --settings
+cargo run -p antipilot -- --palette
+cargo run -p antipilot -- --tray
+```
+
+Unpackaged, the status card reads "Debug build" and the sign-in shortcut is unavailable, since
+both need the package identity; everything else behaves as installed.
 
 ### Tests
 
 ```powershell
-dotnet test
-msbuild tests\AntiPilot.Key.Tests\AntiPilot.Key.Tests.vcxproj /p:Configuration=Release /p:Platform=x64
-tests\AntiPilot.Key.Tests\bin\x64\Release\AntiPilot.Key.Tests.exe
+cargo test --workspace
 ```
 
-110 xunit tests, no UI automation: the parts worth testing are the parts that decide what a key
-press does. Chord parsing and formatting round-trip (including which keys need the extended-key
-prefix, where a mistake sends <kbd>Num4</kbd> instead of <kbd>←</kbd>); config load, save and the
-clamping that keeps a hand-edited double-press window from making the key look broken; rule
-matching and fall-through; target validation; that every string resolves in every shipped language.
-The double-press coordinator is tested too — it talks through named kernel objects, and threads see
-those exactly the way separate processes do, so a second thread stands in for the second press.
+No UI automation: the parts worth testing are the parts that decide what a key press does. Chord
+parsing and formatting round-trip (including which keys need the extended-key prefix, where a
+mistake sends <kbd>Num4</kbd> instead of <kbd>←</kbd>); config load, save and the clamping that
+keeps a hand-edited double-press window from making the key look broken; the JSON reader, checked
+against the exact text the settings window writes; rule matching and fall-through; target
+validation; that every string resolves in every shipped language; which role a process takes from
+its arguments and identity. The double-press coordinator is tested too: it talks through named
+kernel objects, and threads see those exactly the way separate processes do, so a second thread
+stands in for the second press.
 
-The native key path has 35 tests of its own, in `tests/AntiPilot.Key.Tests`: no framework, and the
-exit code is the failure count. They mirror the xunit cases for the logic both halves implement —
-chords, rules, what a press means, the double-press coordinator — so the two cannot quietly disagree,
-and add the JSON reader, checked against the exact text the settings window writes.
-
-CI runs all of it on `windows-latest`, plus a check that the generated `.resx` and `Strings.g.cs`
-match `tools\strings`, and builds the Store bundle on every run so a broken manifest is caught
-before an upload rather than after one.
+CI runs all of it on `windows-latest`, plus the string-table check, and builds the Store bundle on
+`main` so a broken manifest is caught before an upload rather than after one.
 
 ### Building for the Microsoft Store
 
@@ -340,58 +369,51 @@ To remove it again:
 ## Layout
 
 ```
-src/AntiPilot.Key/        the key press itself (C++20, static CRT, no dependencies): reads the
-                          config, decides what the press means, does it — 20 ms where .NET took 102
-  Main.cpp                the flow; Config, Json, Hotkey, Tap, Input, Focus and Launch do the same
-                          jobs as the .NET files of those names, and Launch::Delegate starts
-                          AntiPilot.exe for anything that needs a window
-src/AntiPilot.Shell/      the settings window: C++/WinRT, WinUI 3, the "Settings" entry
-  main.cpp                wWinMain: single-instance via AppInstance, then the XAML app
-  MainWindow.xaml         title bar, heading, key status card, NavigationView, footer; owns the
-                          config the pages edit, Save (with validation), Cancel, Test it, close prompt
-  *Page.xaml              Single press, Double press, Per-app rules, Palette, General
-  ActionEditor.xaml       "Do this:" and the six modes; reads and writes the shared KeyAction
-  SettingsCard.xaml       icon, title, description, action on the right — the Windows 11 row
-  AppPicker.cpp / Apps    the installed-apps list with icons, from shell:AppsFolder
-  Actions / Validate      describing an action for a list; checking it still points at something
-  KeyStatus / Startup     what the Copilot key points at; the sign-in shortcut and the tray process
-  Str.idl / Strings.cpp   {local:Str Key=…} in XAML and Strings::Get in code: the same keys as the
-                          .NET side, read from the package resource index
-                          Config, Json, Hotkey, Text, Paths, Log, Launch, Focus and Activation are
-                          compiled in from src/AntiPilot.Key, not copied: one reader and one
-                          writer of the settings file, and they are the same code
-  Strings/<lang>/         generated .resw, one folder per language, indexed by makepri
-  packages.config         the four Windows App SDK packages — must stay packages.config, see the
-                          note at the top of the .vcxproj
-  Package.appxmanifest    dev-only identity so the bin\ layout can be registered and run alone
-src/AntiPilot/            the .NET half: tray icon, the palette, failure balloons (WinForms)
-  Program.cs              entry point; picks settings / tray / palette / notify from args or AUMID
-                          (and the key press too, for running unpackaged with --key)
-  ActionRunner.cs         carries out a configured action
-  ActionValidator.cs      checks an action still points at something real, before it is saved
-  AppConfig.cs            settings model, stored as JSON
-  HotkeyDefinition.cs     parses and formats chords ("Ctrl+Shift+Escape"); no WinForms dependency
-  TapCoordinator.cs       tells one press from two, across processes
-  CopilotKeyStatus.cs     reads HKCU\…\Shell\BrandedKey to report the current key target
-  Strings.g.cs            generated: one property per user-visible string
-  Resources/              generated: Strings.resx and one satellite per language
-  Interop/                SendInput, app activation, Apps-folder enumeration and icons,
-                          window/foreground lookup for focus-or-launch and per-app rules
-  UI/                     the palette, the tray icon, the about dialog, the failure balloon
-  UI/Theme.cs             the design tokens the palette paints with: Fluent palette, accent, metrics
-  UI/Fluent/              type ramp and paint helpers for the palette
-tests/AntiPilot.Tests/    xunit; the decision-making parts, no UI automation
-tests/AntiPilot.Key.Tests/  the native side's tests, mirroring the above; exit code = failures
-tools/strings/            en.txt and one file per translation — the source of truth
-tools/Update-Strings.ps1  generates Resources\*.resx, Strings.g.cs and AntiPilot.Shell\Strings\*\
-                          Resources.resw from the above
-.github/workflows/ci.yml  build, test, string-table check, native key path build + tests, shell
-                          build, Store package
-packaging/AppxManifest.xml  three entry points across three executables, the key-provider extension,
-                          two framework dependencies, one capability
-packaging/Images/         logos shipped *inside* the MSIX — scale-* and targetsize-* variants,
-                          copied into the build by the Content item in AntiPilot.csproj and
-                          resolved from their base names by makepri
+Cargo.toml                the workspace: three crates, one version, one release profile
+.cargo/config.toml        static C runtime for the MSVC targets
+crates/core/              everything a key press needs, and nothing that needs a window
+  press.rs                one press, from "which state is this" to "done"
+  config.rs               the settings model and its JSON, read strictly and written in one shape
+  hotkey.rs               parses and formats chords ("Ctrl+Shift+Escape")
+  tap.rs                  tells one press from two, across processes
+  system.rs               the built-in Windows actions: media keys, microphone, lock, screenshot
+  hold.rs                 tells a long press from a short one, by watching the key
+  usage.rs                counts what the palette runs, for most-used ordering
+  input.rs                SendInput: the Menu key, chords, releasing stuck modifiers
+  focus.rs                window and foreground lookup, for focus-or-launch and per-app rules
+  launch.rs               Apps-folder items, files and links, and starting AntiPilot.exe
+  activation.rs paths.rs log.rs text.rs
+crates/key/               AntiPilot.Key.exe: what the Copilot key starts. No window, ever
+crates/app/               AntiPilot.exe: every window
+  main.rs                 picks settings / tray / palette / notify from arguments or AUMID
+  settings/               the settings window (windows-reactor, WinUI 3)
+    mod.rs                the state, the messages, Save (with validation), Cancel, Test it
+    pages.rs              navigation, the six pages, the footer
+    editor.rs             "Do this:" and the seven modes; one editor for every place an action is set
+    dialogs.rs            rule and entry editors, the app picker, confirmations, About
+    widgets.rs            the Windows 11 settings card and the other building blocks
+    close_guard.rs        asking before the title bar's close button throws edits away
+  palette.rs popup.rs     the quick-launch palette: frameless, acrylic, keyboard first
+  mirror.rs               right-to-left layout for Arabic and Hebrew, set on WinUI directly
+  theme.rs caption.rs     the System / Light / Dark setting, and caption buttons that match it
+  showcase.rs             debug builds only: the look the Store screenshots are taken in
+  tray.rs menu_look.rs    the notification-area icon and its menu (plain Win32), themed with icons
+  notify.rs               a failure, said as a notification that takes focus from nobody
+  shell_icon.rs           the icon, its hidden window and its balloons, shared by the two above
+  apps.rs                 the installed-apps list with icons, from shell:AppsFolder
+  startup.rs              the sign-in shortcut and the tray process's lifetime
+  key_status.rs           reads HKCU\…\Shell\BrandedKey to report the current key target
+  strings.rs build.rs     the string tables, embedded at build time; one enum variant per string
+  describe.rs validate.rs file_dialog.rs package.rs registry.rs png.rs single_instance.rs
+tools/strings/            en.txt and one file per translation: the source of truth
+tools/Check-Strings.ps1   checks the tables; writes the per-language .resw the package index needs
+tools/Verify-Package.ps1  says what is really inside a package, built or installed
+.github/workflows/ci.yml  build, test, string-table check, Store package
+packaging/AppxManifest.xml  three entry points across two executables, the key-provider extension,
+                          one framework dependency, one capability
+packaging/Images/         logos shipped *inside* the MSIX, scale-* and targetsize-* variants,
+                          resolved from their base names by makepri; AntiPilot.exe also embeds
+                          three of them for its windows and its tray icon
 packaging/store/          artwork uploaded to Partner Center, never packaged (listing icon,
                           and screenshots when you take them)
 packaging/design/         sources: master PNG, 1024px export, preview sheet, ICONS.md

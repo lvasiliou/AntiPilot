@@ -1,0 +1,228 @@
+# French. 0.4% of installs from France alone, more with Canada, Belgium and Switzerland.
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = Rien
+NoApp = (aucune application)
+NoAppChosen = (aucune application choisie)
+Ok = OK
+Cancel = Annuler
+Save = Enregistrer
+Remove = Supprimer
+Add = Ajouter
+Close = Fermer
+Edit = Modifier
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = Touche Menu
+PaletteShort = Palette de lancement rapide
+HotkeyShort = Raccourci clavier
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = Décidez de ce que fait vraiment la touche Copilot (et Win+C).
+OpenWindowsSettings = Ouvrir les paramètres Windows
+TabSinglePress = Appui simple
+TabDoublePress = Double appui
+TabPerApp = Par application
+TabPalette = Palette
+TabGeneral = Général
+GeneralGroupBehaviour = Démarrage et langue
+GeneralGroupTransfer = Fichier de paramètres
+GeneralGroupAbout = À propos
+OpenLogDescription = Chaque appui sur la touche, et la raison de chaque échec
+TrayDescription = Un moyen de revenir à cette fenêtre sans passer par le menu Démarrer
+DoThis = Faire ceci :
+TestIt = Tester
+OpenLog = Ouvrir le journal
+About = À propos
+ImportExport = Importer / exporter
+NothingHintTap = La touche ne fait rien du tout. Choisissez une action ci-dessus.
+NothingHintDouble = Un double appui fait la même chose qu'un appui simple.
+ShowTrayAndStart = Afficher l'icône dans la zone de notification et la lancer à l'ouverture de session
+TrayNeedsInstall = Icône à l'ouverture de session (nécessite la version installée)
+TrayBlocked = Icône à l'ouverture de session (désactivée dans le Gestionnaire des tâches)
+SaveBeforeClosing = Enregistrer vos modifications avant de fermer ?
+CouldNotSave = Impossible d'enregistrer les paramètres.
+NothingConfiguredYet = Rien n'est encore configuré.
+MenuKeyTestHint = L'action Touche Menu ne peut être testée qu'au clavier : fermez cette fenêtre, placez le focus ailleurs et appuyez sur la touche.
+HotkeyTestHint = Un raccourci clavier ne peut être testé qu'au clavier : fermez cette fenêtre, placez le focus ailleurs et appuyez sur la touche.
+Language = Langue
+LanguageSystem = Identique à Windows
+LanguageRestartHint = La nouvelle langue apparaîtra à la prochaine ouverture de la fenêtre.
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = Version de débogage — Windows ne voit que le MSIX installé.
+StatusActive = La touche Copilot et Win+C lancent AntiPilot.
+StatusSearch = La touche Copilot ouvre la Recherche — choisissez AntiPilot →
+StatusOtherApp = La touche Copilot ouvre une autre application — choisissez AntiPilot →
+StatusDefault = La touche Copilot fait toujours son action par défaut →
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = Rien
+ModeShellApp = Lancer une application installée  (menu Démarrer ou Microsoft Store)
+ModeFile = Lancer un programme, un fichier, un dossier ou un lien
+ModeMenuKey = Agir comme la touche Menu  (l'ancienne touche du menu contextuel)
+ModeHotkey = Envoyer un raccourci clavier
+ModePalette = Afficher la palette de lancement rapide
+ChooseApp = Choisir une application…
+Browse = Parcourir…
+AppHint = Tout ce qui figure dans la liste des applications du menu Démarrer fonctionne ici, y compris les applications du Microsoft Store.
+FileCaptionPath = Programme, fichier, dossier ou lien
+FileCaptionArgs = Arguments (facultatif)
+FileCaptionWorkDir = Démarrer dans (facultatif)
+FileHint = Les variables d'environnement telles que %USERPROFILE% sont développées.
+FilePlaceholder = C:\Windows\System32\notepad.exe   ou   https://example.com
+FileDialogTitle = Choisir un programme ou un fichier
+FileDialogFilter = Programmes et raccourcis|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Tous les fichiers|*.*
+MenuKeyBody = La touche envoie la touche Menu (VK_APPS) : le menu contextuel de l'élément qui a le focus s'ouvre, exactement comme avec un clic droit.
+ElevatedHint = Windows bloque les saisies simulées destinées aux fenêtres exécutées en tant qu'administrateur : cette action ne fait donc rien tant qu'une application avec élévation de privilèges est au premier plan.
+PaletteBody = La touche ouvre une courte liste des entrées de votre palette. Tapez pour filtrer, appuyez sur 1-9 pour lancer une entrée, sur Esc pour fermer.
+PaletteEmptyWarning = La palette ne contient encore aucune entrée ; elle affiche donc vos applications installées. Ajoutez les vôtres dans l'onglet Palette.
+WhenAlreadyRunning = Si elle est déjà en cours d'exécution :
+BehaviourAlways = Lancer une autre instance
+BehaviourFocus = Mettre la fenêtre existante au premier plan
+BehaviourToggle = La mettre au premier plan, ou la réduire si elle y est déjà
+BehaviourHint = Pour activer une fenêtre existante, l'application doit s'exécuter sous votre compte, et non en tant qu'administrateur.
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = Raccourci à envoyer
+HotkeyPlaceholder = Cliquez ici, puis appuyez sur le raccourci
+HotkeyRecording = Appuyez sur le raccourci maintenant…
+HotkeyClear = Effacer
+HotkeyHint = Envoyé à l'élément qui a le focus. Des touches de modification seules ne forment pas un raccourci — ajoutez une touche normale.
+HotkeyPresets = Préréglages :
+HotkeyInvalid = AntiPilot ne peut pas envoyer ce raccourci.
+PresetTaskManager = Gestionnaire des tâches
+PresetClipboard = Historique du Presse-papiers
+PresetSnip = Capture d'une zone de l'écran
+PresetExplorer = Explorateur de fichiers
+PresetEmoji = Panneau des emojis
+PresetPrintScreen = Impr. écran
+PresetLock = Verrouiller le PC
+PresetShowDesktop = Afficher le Bureau
+PresetPlayPause = Lecture / pause
+PresetMute = Muet
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = Choisir une application
+PickerSearch = Rechercher des applications
+PickerLoading = Lecture de la liste des applications…
+PickerCount = {0} applications
+PickerNoMatch = Aucun résultat.
+PickerColumnApp = Application
+PickerSelect = Sélectionner
+PickerFailed = Impossible de lire la liste des applications installées.
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = Donnez un autre rôle à la touche lorsqu'une application précise est au premier plan. Les règles sont testées de haut en bas ; si aucune ne correspond, l'action de l'appui simple s'applique.
+PerAppColumnApp = Quand ceci est au premier plan
+PerAppColumnAction = La touche fait ceci
+PerAppAdd = Ajouter une règle…
+PerAppEditAction = Changer l'action…
+PerAppProcess = Nom du processus
+PerAppProcessHint = Le nom de l'exécutable, avec ou sans .exe — par exemple chrome ou devenv.
+PerAppPickRunning = Choisir une application ouverte…
+PerAppNoRules = Aucune règle pour l'instant. La touche fait la même chose partout.
+PerAppDuplicate = Il existe déjà une règle pour cette application.
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = Entrées proposées lorsqu'une action est réglée sur « Afficher la palette de lancement rapide ». Les neuf premières se lancent en appuyant sur 1-9.
+PaletteColumnLabel = Nom
+PaletteColumnAction = Lance
+PaletteAdd = Ajouter une entrée…
+PaletteMoveUp = Monter
+PaletteMoveDown = Descendre
+PaletteNoEntries = Aucune entrée pour l'instant.
+PaletteLabelCaption = Nom (facultatif)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = Rechercher
+PaletteNoMatch = Aucun résultat.
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = Donner à deux appuis rapides leur propre action
+DoubleTapEnableDescription = Un second appui dans le délai ci-dessous lance l'action définie en bas de cette page.
+DoubleTapCostWarning = Un appui simple doit attendre {0} ms pour savoir si un second arrive : chaque appui paraît donc plus lent d'autant. Laissez cette option désactivée, sauf si vous voulez la seconde action.
+DoubleTapWindow = Attendre le second appui pendant
+DoubleTapMilliseconds = {0} ms
+DoubleTapDisabledHint = Deux appuis rapides lancent simplement deux fois l'action de l'appui simple.
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = Exporter les paramètres d'AntiPilot
+ImportTitle = Importer des paramètres d'AntiPilot
+ConfigFilter = Paramètres d'AntiPilot|*.json|Tous les fichiers|*.*
+ExportDone = Paramètres exportés.
+ImportFailed = Ce fichier n'est pas un fichier de paramètres AntiPilot lisible.
+ImportConfirm = Remplacer vos paramètres actuels par ceux de ce fichier ?
+ImportDone = Paramètres importés.
+ExportButton = Exporter…
+ImportButton = Importer…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = Paramètres…
+TrayRunAction = Lancer l'action de la touche
+TrayRunNamed = Lancer : {0}
+TrayNothingConfigured = Rien n'est configuré
+TrayCustomiseKey = Personnaliser la touche Copilot dans Windows…
+TrayStartWithSignIn = Lancer à l'ouverture de session
+TrayStartBlocked = Lancer à l'ouverture de session (désactivé dans le Gestionnaire des tâches)
+TrayAbout = À propos d'AntiPilot…
+TrayExit = Quitter
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = pas encore configuré
+TrayIntroTitle = AntiPilot se trouve dans la zone de notification
+TrayIntroBody = Windows masque les nouvelles icônes : cliquez sur le ^ à côté de l'horloge et faites glisser AntiPilot vers la barre des tâches pour qu'il reste visible.
+TrayMenuKeyOnly = L'action Touche Menu n'a de sens que si vous appuyez vous-même sur la touche.
+TrayStartupBlockedBody = Windows se souvient que cette option a été désactivée dans le Gestionnaire des tâches, et vous seul pouvez la réactiver : Gestionnaire des tâches → Applications de démarrage → « AntiPilot tray icon ».
+TrayStartupFailed = Windows a refusé d'activer la tâche de démarrage.
+TrayCouldNotStart = Impossible de lancer l'icône de la zone de notification.
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot n'a pas pu exécuter l'action
+ActionFailedBody = {0}
+TargetMissingApp = Cette application n'est plus installée.
+TargetMissingFile = Ce fichier ou ce dossier n'existe plus.
+ValidationTitle = À vérifier avant d'enregistrer
+ValidationContinue = Enregistrer quand même
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = À propos d'AntiPilot
+AboutVersion = Version {0}
+AboutVersionUnknown = Version inconnue
+AboutUnpackaged = Exécution hors package
+AboutTagline = Fait en sorte que la touche Copilot lance l'application de votre choix, envoie un raccourci ou agisse comme la touche Menu.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Appui long
+LongPressEnable = Donner à l'appui maintenu sa propre action
+LongPressEnableDescription = Maintenir la touche enfoncée pendant la durée ci-dessous lance l'action définie en bas de cette page.
+LongPressCostWarning = Un appui court agit désormais au relâchement de la touche plutôt qu'à l'appui : il peut donc paraître un peu plus lent. Laissez cette option désactivée, sauf si vous voulez l'action de l'appui maintenu.
+LongPressThreshold = Considérer comme un appui long après
+LongPressDisabledHint = Maintenir la touche fait la même chose qu'un simple appui.
+NothingHintLong = Un appui long fait la même chose qu'un appui court.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Faire quelque chose dans Windows
+SystemCaption = Action
+SystemPlayPause = Lire ou mettre en pause le média
+SystemNextTrack = Piste suivante
+SystemPreviousTrack = Piste précédente
+SystemMuteSound = Couper ou rétablir le son
+SystemMuteMicrophone = Couper ou rétablir le micro
+SystemLock = Verrouiller le PC
+SystemScreenshot = Prendre une capture d'écran
+SystemShowDesktop = Afficher le Bureau
+SystemHint = Ces actions s'appliquent à Windows lui-même, quelle que soit l'application au premier plan.
+MicMuted = Micro coupé
+MicUnmuted = Micro activé
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Exécuter en arrière-plan, sans fenêtre
+FileRunAsAdmin = Exécuter en tant qu'administrateur
+PaletteMostUsed = Les plus utilisées d'abord
+PaletteMostUsedDescription = Les entrées que vous lancez le plus souvent remontent en tête, et les numéros les suivent.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Thème
+ThemeLight = Clair
+ThemeDark = Sombre

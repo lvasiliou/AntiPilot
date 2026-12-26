@@ -70,7 +70,7 @@ FileDialogFilter = البرامج والاختصارات|*.exe;*.lnk;*.bat;*.cmd
 MenuKeyBody = يرسل المفتاح مفتاح القائمة (VK_APPS)، فتُفتح قائمة السياق لما هو قيد التركيز — تمامًا كالنقر بالزر الأيمن.
 ElevatedHint = يحجب Windows الإدخال المُصطنع الموجَّه إلى النوافذ التي تعمل كمسؤول، لذا لا يحدث شيء ما دامت إحداها في المقدمة.
 PaletteBody = يفتح المفتاح قائمة قصيرة بعناصر لوحتك. اكتب للتصفية، واضغط ٩-١ لتشغيل عنصر، و Esc للإغلاق.
-PaletteEmptyWarning = لا توجد عناصر في اللوحة بعد. أضِف بعضها من علامة التبويب "اللوحة".
+PaletteEmptyWarning = لا توجد عناصر في اللوحة بعد، لذا تعرض تطبيقاتك المثبّتة. أضِف عناصرك من علامة التبويب "اللوحة".
 WhenAlreadyRunning = عندما يكون قيد التشغيل بالفعل:
 BehaviourAlways = تشغيل نسخة أخرى
 BehaviourFocus = إحضار النافذة الموجودة إلى المقدمة
@@ -182,3 +182,38 @@ GeneralGroupAbout = حول
 OpenLogDescription = كل ضغطة مفتاح، وسبب فشل ما فشل
 TrayDescription = طريقة للعودة إلى هذه النافذة دون المرور بقائمة ابدأ
 DoubleTapEnableDescription = الضغطة الثانية خلال المدة أدناه تنفِّذ الإجراء المحدَّد في أسفل هذه الصفحة.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = ضغطة مطوّلة
+LongPressEnable = خصّص إجراءً للضغط المطوّل على المفتاح
+LongPressEnableDescription = الضغط المستمر على المفتاح للمدة أدناه يشغّل الإجراء المحدد في أسفل هذه الصفحة.
+LongPressCostWarning = الضغطة القصيرة تعمل الآن عند رفع الإصبع عن المفتاح لا عند الضغط عليه، لذا قد تبدو أبطأ قليلًا. اتركه متوقفًا ما لم ترغب في إجراء الضغط المطوّل.
+LongPressThreshold = اعتبرها ضغطة مطوّلة بعد
+LongPressDisabledHint = الضغط المطوّل على المفتاح يفعل ما تفعله الضغطة العادية.
+NothingHintLong = الضغطة المطوّلة تفعل ما تفعله الضغطة القصيرة.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = تنفيذ إجراء في Windows
+SystemCaption = ما المطلوب
+SystemPlayPause = تشغيل الوسائط أو إيقافها مؤقتًا
+SystemNextTrack = المقطع التالي
+SystemPreviousTrack = المقطع السابق
+SystemMuteSound = كتم الصوت أو إلغاء كتمه
+SystemMuteMicrophone = كتم الميكروفون أو إلغاء كتمه
+SystemLock = قفل الكمبيوتر
+SystemScreenshot = التقاط لقطة شاشة
+SystemShowDesktop = إظهار سطح المكتب
+SystemHint = تعمل هذه الإجراءات على Windows نفسه أيًّا كان التطبيق الظاهر في المقدمة.
+MicMuted = تم كتم الميكروفون
+MicUnmuted = الميكروفون يعمل
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = تشغيل مخفي، بلا نافذة
+FileRunAsAdmin = تشغيل كمسؤول
+PaletteMostUsed = الأكثر استخدامًا أولًا
+PaletteMostUsedDescription = العناصر التي تشغّلها أكثر تنتقل إلى الأعلى، والأرقام تتبعها.
+
+# ---- theme -------------------------------------------------------------------
+Theme = السمة
+ThemeLight = فاتح
+ThemeDark = داكن

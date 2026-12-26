@@ -1,6 +1,4 @@
-# Build output
-bin/
-obj/
+# Packaging output (build.ps1)
 build/
 
 # Signing material. The signing key itself lives in Cert:\CurrentUser\My and is never written
@@ -20,11 +18,9 @@ build/
 *.appxupload
 
 # Editor / tool local state
-*.user
 .vs/
 .idea/
 .claude/settings.local.json
 
-# NuGet packages restored for the C++ WinUI 3 project (packages.config, so no lock file)
-src/AntiPilot.Shell/packages/
-src/AntiPilot.Shell/Generated Files/
+# Cargo build output
+/target/

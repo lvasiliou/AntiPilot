@@ -67,7 +67,7 @@ FileDialogFilter = Program dan pintasan|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Semu
 MenuKeyBody = Tombol ini mengirim tombol Menu (VK_APPS), jadi menu konteks dari apa pun yang sedang fokus akan terbuka — persis seperti klik kanan.
 ElevatedHint = Windows memblokir masukan sintetis yang ditujukan ke jendela yang berjalan sebagai administrator, jadi ini tidak melakukan apa pun selama jendela seperti itu berada di depan.
 PaletteBody = Tombol ini membuka daftar singkat berisi entri palet Anda. Ketik untuk menyaring, tekan 1-9 untuk menjalankan entri, dan Esc untuk menutup.
-PaletteEmptyWarning = Palet belum berisi entri. Tambahkan di tab Palet.
+PaletteEmptyWarning = Palet belum berisi entri, jadi palet menampilkan aplikasi yang terpasang. Tambahkan entri Anda sendiri di tab Palet.
 WhenAlreadyRunning = Jika sudah berjalan:
 BehaviourAlways = Jalankan satu salinan lagi
 BehaviourFocus = Bawa jendela yang ada ke depan
@@ -179,3 +179,38 @@ GeneralGroupAbout = Tentang
 OpenLogDescription = Setiap tekanan tombol, dan alasan apa pun yang gagal
 TrayDescription = Cara kembali ke jendela ini tanpa lewat menu Start
 DoubleTapEnableDescription = Tekanan kedua dalam rentang waktu di bawah menjalankan tindakan yang diatur di bagian bawah halaman ini.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Tekan lama
+LongPressEnable = Beri tindakan sendiri saat tombol ditahan
+LongPressEnableDescription = Menahan tombol selama waktu di bawah ini menjalankan tindakan yang diatur di bagian bawah halaman ini.
+LongPressCostWarning = Tekan singkat sekarang bekerja saat tombol dilepas, bukan saat ditekan, sehingga bisa terasa sedikit lebih lambat. Biarkan nonaktif kecuali Anda menginginkan tindakan tahan.
+LongPressThreshold = Anggap sebagai tekan lama setelah
+LongPressDisabledHint = Menahan tombol sama saja dengan menekannya.
+NothingHintLong = Tekan lama melakukan hal yang sama dengan tekan singkat.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Lakukan sesuatu di Windows
+SystemCaption = Yang dilakukan
+SystemPlayPause = Putar atau jeda media
+SystemNextTrack = Trek berikutnya
+SystemPreviousTrack = Trek sebelumnya
+SystemMuteSound = Bisukan atau bunyikan suara
+SystemMuteMicrophone = Bisukan atau aktifkan mikrofon
+SystemLock = Kunci PC
+SystemScreenshot = Ambil tangkapan layar
+SystemShowDesktop = Tampilkan desktop
+SystemHint = Tindakan ini bekerja pada Windows sendiri, apa pun aplikasi yang sedang di depan.
+MicMuted = Mikrofon dibisukan
+MicUnmuted = Mikrofon aktif
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Jalankan tersembunyi, tanpa jendela
+FileRunAsAdmin = Jalankan sebagai administrator
+PaletteMostUsed = Yang paling sering dipakai lebih dulu
+PaletteMostUsedDescription = Entri yang paling sering Anda jalankan naik ke atas, dan nomornya mengikuti.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Tema
+ThemeLight = Terang
+ThemeDark = Gelap

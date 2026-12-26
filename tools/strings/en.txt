@@ -87,7 +87,7 @@ FileDialogFilter = Programs and shortcuts|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Al
 MenuKeyBody = The key sends the Menu key (VK_APPS), so the context menu of whatever is focused opens — exactly like a right-click.
 ElevatedHint = Windows blocks synthetic input aimed at windows running as administrator, so this does nothing while an elevated app is in the foreground.
 PaletteBody = The key opens a small list of your palette entries. Type to filter, press 1-9 to run an entry, Esc to dismiss.
-PaletteEmptyWarning = The palette has no entries yet. Add some on the Palette tab.
+PaletteEmptyWarning = The palette has no entries yet, so it shows your installed apps. Add your own on the Palette tab.
 WhenAlreadyRunning = When it is already running:
 BehaviourAlways = Start another copy
 BehaviourFocus = Bring the existing window to the front
@@ -200,3 +200,38 @@ AboutVersion = Version {0}
 AboutVersionUnknown = Version unknown
 AboutUnpackaged = Running unpackaged
 AboutTagline = Makes the Copilot key launch an app of your choice, send a shortcut, or act as the Menu key.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Long press
+LongPressEnable = Give holding the key its own action
+LongPressEnableDescription = Holding the key down for the time below runs the action set at the bottom of this page.
+LongPressCostWarning = A short press now acts when you let go of the key rather than when you press it, so it can feel a touch slower. Leave this off unless you want the hold action.
+LongPressThreshold = Count it as a long press after
+LongPressDisabledHint = Holding the key does the same as pressing it.
+NothingHintLong = A long press does the same as a short one.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Do something in Windows
+SystemCaption = What to do
+SystemPlayPause = Play or pause media
+SystemNextTrack = Next track
+SystemPreviousTrack = Previous track
+SystemMuteSound = Mute or unmute sound
+SystemMuteMicrophone = Mute or unmute the microphone
+SystemLock = Lock the PC
+SystemScreenshot = Take a screenshot
+SystemShowDesktop = Show the desktop
+SystemHint = These act on Windows itself, whichever app is in front.
+MicMuted = Microphone muted
+MicUnmuted = Microphone on
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Run hidden, with no window
+FileRunAsAdmin = Run as administrator
+PaletteMostUsed = Most used first
+PaletteMostUsedDescription = Entries you run most often move to the top, and the numbers follow them.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Theme
+ThemeLight = Light
+ThemeDark = Dark

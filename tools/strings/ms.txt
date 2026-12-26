@@ -1,0 +1,228 @@
+# Malay. 0.9% of installs, from Malaysia.
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = Tiada
+NoApp = (tiada aplikasi)
+NoAppChosen = (tiada aplikasi dipilih)
+Ok = OK
+Cancel = Batal
+Save = Simpan
+Remove = Alih keluar
+Add = Tambah
+Close = Tutup
+Edit = Edit
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = Kekunci Menu
+PaletteShort = Palet pelancar pantas
+HotkeyShort = Pintasan papan kekunci
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = Tentukan apa yang sebenarnya dilakukan oleh kekunci Copilot (dan Win+C).
+OpenWindowsSettings = Buka tetapan Windows
+TabSinglePress = Tekan sekali
+TabDoublePress = Tekan dua kali
+TabPerApp = Ikut aplikasi
+TabPalette = Palet
+TabGeneral = Umum
+GeneralGroupBehaviour = Permulaan dan bahasa
+GeneralGroupTransfer = Fail tetapan
+GeneralGroupAbout = Perihal
+OpenLogDescription = Setiap tekanan kekunci, dan sebab sesuatu itu gagal
+TrayDescription = Jalan kembali ke tetingkap ini tanpa perlu melalui menu Mula
+DoThis = Lakukan ini:
+TestIt = Uji
+OpenLog = Buka log
+About = Perihal
+ImportExport = Import / eksport
+NothingHintTap = Kekunci ini tidak melakukan apa-apa. Pilih sesuatu di atas.
+NothingHintDouble = Tekan dua kali melakukan perkara yang sama seperti tekan sekali.
+ShowTrayAndStart = Tunjukkan ikon dulang, dan mulakannya apabila saya mendaftar masuk
+TrayNeedsInstall = Ikon dulang semasa daftar masuk (memerlukan versi yang dipasang)
+TrayBlocked = Ikon dulang semasa daftar masuk (dimatikan dalam Pengurus Tugas)
+SaveBeforeClosing = Simpan perubahan anda sebelum menutup?
+CouldNotSave = Tidak dapat menyimpan tetapan.
+NothingConfiguredYet = Belum ada apa-apa yang dikonfigurasikan.
+MenuKeyTestHint = Tindakan kekunci Menu hanya boleh diuji dari papan kekunci: tutup tetingkap ini, fokus pada sesuatu yang lain dan tekan kekunci itu.
+HotkeyTestHint = Pintasan papan kekunci hanya boleh diuji dari papan kekunci: tutup tetingkap ini, fokus pada sesuatu yang lain dan tekan kekunci itu.
+Language = Bahasa
+LanguageSystem = Sama seperti Windows
+LanguageRestartHint = Bahasa baharu akan muncul apabila tetingkap dibuka semula.
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = Binaan nyahpepijat — Windows hanya melihat MSIX yang dipasang.
+StatusActive = Kekunci Copilot dan Win+C menjalankan AntiPilot.
+StatusSearch = Kekunci Copilot membuka Carian — pilih AntiPilot →
+StatusOtherApp = Kekunci Copilot membuka aplikasi lain — pilih AntiPilot →
+StatusDefault = Kekunci Copilot masih melakukan tindakan lalainya →
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = Tiada
+ModeShellApp = Lancarkan aplikasi yang dipasang  (menu Mula atau Microsoft Store)
+ModeFile = Lancarkan atur cara, fail, folder atau pautan
+ModeMenuKey = Bertindak sebagai kekunci Menu  (kekunci menu konteks yang lama)
+ModeHotkey = Hantar pintasan papan kekunci
+ModePalette = Tunjukkan palet pelancar pantas
+ChooseApp = Pilih aplikasi…
+Browse = Semak imbas…
+AppHint = Apa-apa sahaja dalam senarai aplikasi menu Mula boleh digunakan di sini, termasuk aplikasi Microsoft Store.
+FileCaptionPath = Atur cara, fail, folder atau pautan
+FileCaptionArgs = Argumen (pilihan)
+FileCaptionWorkDir = Mula dalam (pilihan)
+FileHint = Pemboleh ubah persekitaran seperti %USERPROFILE% akan dikembangkan.
+FilePlaceholder = C:\Windows\System32\notepad.exe   atau   https://example.com
+FileDialogTitle = Pilih atur cara atau fail
+FileDialogFilter = Atur cara dan pintasan|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Semua fail|*.*
+MenuKeyBody = Kekunci ini menghantar kekunci Menu (VK_APPS), jadi menu konteks bagi apa-apa yang sedang difokus akan terbuka — sama seperti klik kanan.
+ElevatedHint = Windows menyekat input sintetik yang ditujukan kepada tetingkap yang berjalan sebagai pentadbir, jadi ini tidak melakukan apa-apa selagi aplikasi sedemikian berada di hadapan.
+PaletteBody = Kekunci ini membuka senarai kecil entri palet anda. Taip untuk menapis, tekan 1-9 untuk menjalankan entri, Esc untuk menutup.
+PaletteEmptyWarning = Palet belum mempunyai entri, jadi palet memaparkan aplikasi yang dipasang. Tambahkan entri anda sendiri pada tab Palet.
+WhenAlreadyRunning = Apabila sudah berjalan:
+BehaviourAlways = Mulakan satu salinan lagi
+BehaviourFocus = Bawa tetingkap sedia ada ke hadapan
+BehaviourToggle = Bawa ke hadapan, atau minimumkan jika sudah di hadapan
+BehaviourHint = Untuk memfokus tetingkap sedia ada, aplikasi itu mesti berjalan sebagai anda, bukan sebagai pentadbir.
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = Pintasan untuk dihantar
+HotkeyPlaceholder = Klik di sini, kemudian tekan pintasan
+HotkeyRecording = Tekan pintasan sekarang…
+HotkeyClear = Kosongkan
+HotkeyHint = Dihantar kepada apa-apa yang sedang difokus. Kekunci pengubah suai sahaja bukan pintasan — tambah satu kekunci biasa.
+HotkeyPresets = Pratetap:
+HotkeyInvalid = Itu bukan pintasan yang boleh dihantar oleh AntiPilot.
+PresetTaskManager = Pengurus Tugas
+PresetClipboard = Sejarah papan klip
+PresetSnip = Guntingan skrin
+PresetExplorer = Penjelajah Fail
+PresetEmoji = Panel emoji
+PresetPrintScreen = Print screen
+PresetLock = Kunci PC
+PresetShowDesktop = Tunjukkan desktop
+PresetPlayPause = Main / jeda
+PresetMute = Redam
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = Pilih aplikasi
+PickerSearch = Cari aplikasi
+PickerLoading = Membaca senarai aplikasi…
+PickerCount = {0} aplikasi
+PickerNoMatch = Tiada yang sepadan.
+PickerColumnApp = Aplikasi
+PickerSelect = Pilih
+PickerFailed = Tidak dapat membaca senarai aplikasi yang dipasang.
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = Beri kekunci ini tugas lain semasa aplikasi tertentu berada di hadapan. Peraturan dicuba dari atas ke bawah; apa-apa yang tidak sepadan akan menggunakan tindakan tekan sekali.
+PerAppColumnApp = Apabila ini di hadapan
+PerAppColumnAction = Kekunci melakukan ini
+PerAppAdd = Tambah peraturan…
+PerAppEditAction = Tukar tindakan…
+PerAppProcess = Nama proses
+PerAppProcessHint = Nama fail boleh laku, dengan atau tanpa .exe — contohnya chrome atau devenv.
+PerAppPickRunning = Pilih aplikasi yang sedang berjalan…
+PerAppNoRules = Belum ada peraturan. Kekunci melakukan perkara yang sama di mana-mana.
+PerAppDuplicate = Sudah ada peraturan untuk aplikasi itu.
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = Entri yang ditawarkan apabila sesuatu tindakan ditetapkan kepada "Tunjukkan palet pelancar pantas". Sembilan yang pertama boleh dijalankan dengan menekan 1-9.
+PaletteColumnLabel = Nama
+PaletteColumnAction = Menjalankan
+PaletteAdd = Tambah entri…
+PaletteMoveUp = Alih ke atas
+PaletteMoveDown = Alih ke bawah
+PaletteNoEntries = Belum ada entri.
+PaletteLabelCaption = Nama (pilihan)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = Cari
+PaletteNoMatch = Tiada yang sepadan.
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = Beri dua tekanan pantas tindakannya sendiri
+DoubleTapEnableDescription = Tekanan kedua dalam tempoh di bawah menjalankan tindakan yang ditetapkan di bahagian bawah halaman ini.
+DoubleTapCostWarning = Satu tekanan perlu menunggu {0} ms untuk mengetahui sama ada tekanan kedua akan menyusul, jadi setiap tekanan terasa selambat itu. Biarkan ini mati melainkan anda mahukan tindakan kedua.
+DoubleTapWindow = Tunggu tekanan kedua selama
+DoubleTapMilliseconds = {0} ms
+DoubleTapDisabledHint = Dua tekanan pantas hanya menjalankan tindakan tekan sekali sebanyak dua kali.
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = Eksport tetapan AntiPilot
+ImportTitle = Import tetapan AntiPilot
+ConfigFilter = Tetapan AntiPilot|*.json|Semua fail|*.*
+ExportDone = Tetapan dieksport.
+ImportFailed = Fail itu bukan fail tetapan AntiPilot yang boleh dibaca.
+ImportConfirm = Gantikan tetapan semasa anda dengan tetapan dalam fail ini?
+ImportDone = Tetapan diimport.
+ExportButton = Eksport…
+ImportButton = Import…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = Tetapan…
+TrayRunAction = Jalankan tindakan kekunci
+TrayRunNamed = Jalankan: {0}
+TrayNothingConfigured = Tiada yang dikonfigurasikan
+TrayCustomiseKey = Sesuaikan kekunci Copilot dalam Windows…
+TrayStartWithSignIn = Mulakan apabila saya mendaftar masuk
+TrayStartBlocked = Mulakan apabila saya mendaftar masuk (mati dalam Pengurus Tugas)
+TrayAbout = Perihal AntiPilot…
+TrayExit = Keluar
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = belum disediakan
+TrayIntroTitle = AntiPilot berada di kawasan pemberitahuan
+TrayIntroBody = Windows menyembunyikan ikon baharu: klik ^ di sebelah jam dan seret AntiPilot ke bar tugas supaya ia kekal kelihatan.
+TrayMenuKeyOnly = Tindakan kekunci Menu hanya bermakna apabila anda sendiri menekan kekunci itu.
+TrayStartupBlockedBody = Windows ingat bahawa ini telah dimatikan dalam Pengurus Tugas, dan hanya anda boleh menghidupkannya semula: Pengurus Tugas → Aplikasi permulaan → "AntiPilot tray icon".
+TrayStartupFailed = Windows tidak membenarkan tugas permulaan didayakan.
+TrayCouldNotStart = Tidak dapat memulakan ikon dulang.
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot tidak dapat menjalankan tindakan
+ActionFailedBody = {0}
+TargetMissingApp = Aplikasi itu tidak lagi dipasang.
+TargetMissingFile = Fail atau folder itu sudah tiada.
+ValidationTitle = Semak ini sebelum menyimpan
+ValidationContinue = Simpan juga
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = Perihal AntiPilot
+AboutVersion = Versi {0}
+AboutVersionUnknown = Versi tidak diketahui
+AboutUnpackaged = Berjalan tanpa pakej
+AboutTagline = Menjadikan kekunci Copilot melancarkan aplikasi pilihan anda, menghantar pintasan, atau bertindak sebagai kekunci Menu.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Tekan lama
+LongPressEnable = Beri tindakan tersendiri apabila kekunci ditahan
+LongPressEnableDescription = Menahan kekunci selama tempoh di bawah menjalankan tindakan yang ditetapkan di bahagian bawah halaman ini.
+LongPressCostWarning = Tekan singkat kini bertindak apabila anda melepaskan kekunci, bukan semasa menekannya, jadi ia mungkin terasa sedikit lebih lambat. Biarkan ini mati melainkan anda mahukan tindakan tahan.
+LongPressThreshold = Kira sebagai tekan lama selepas
+LongPressDisabledHint = Menahan kekunci sama seperti menekannya.
+NothingHintLong = Tekan lama melakukan perkara yang sama seperti tekan singkat.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Lakukan sesuatu dalam Windows
+SystemCaption = Apa yang perlu dilakukan
+SystemPlayPause = Main atau jeda media
+SystemNextTrack = Trek seterusnya
+SystemPreviousTrack = Trek sebelumnya
+SystemMuteSound = Redam atau nyahredam bunyi
+SystemMuteMicrophone = Redam atau nyahredam mikrofon
+SystemLock = Kunci PC
+SystemScreenshot = Ambil tangkapan skrin
+SystemShowDesktop = Tunjukkan desktop
+SystemHint = Tindakan ini bertindak pada Windows itu sendiri, tidak kira aplikasi mana yang di hadapan.
+MicMuted = Mikrofon diredam
+MicUnmuted = Mikrofon hidup
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Jalankan tersembunyi, tanpa tetingkap
+FileRunAsAdmin = Jalankan sebagai pentadbir
+PaletteMostUsed = Paling kerap digunakan dahulu
+PaletteMostUsedDescription = Entri yang paling kerap anda jalankan naik ke atas, dan nombornya turut mengikut.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Tema
+ThemeLight = Cerah
+ThemeDark = Gelap

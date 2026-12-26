@@ -1,0 +1,228 @@
+# German. 0.5% of installs, across Germany and Austria.
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = Nichts
+NoApp = (keine App)
+NoAppChosen = (keine App ausgewählt)
+Ok = OK
+Cancel = Abbrechen
+Save = Speichern
+Remove = Entfernen
+Add = Hinzufügen
+Close = Schließen
+Edit = Bearbeiten
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = Menütaste
+PaletteShort = Schnellstartpalette
+HotkeyShort = Tastenkombination
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = Legen Sie fest, was die Copilot-Taste (und Win+C) wirklich tut.
+OpenWindowsSettings = Windows-Einstellungen öffnen
+TabSinglePress = Einfacher Druck
+TabDoublePress = Doppelter Druck
+TabPerApp = Pro App
+TabPalette = Palette
+TabGeneral = Allgemein
+GeneralGroupBehaviour = Start und Sprache
+GeneralGroupTransfer = Einstellungsdatei
+GeneralGroupAbout = Info
+OpenLogDescription = Jeder Tastendruck, und warum etwas fehlgeschlagen ist
+TrayDescription = Ein Weg zurück zu diesem Fenster, ohne das Startmenü zu brauchen
+DoThis = Aktion:
+TestIt = Testen
+OpenLog = Protokoll öffnen
+About = Info
+ImportExport = Importieren / exportieren
+NothingHintTap = Die Taste tut gar nichts. Wählen Sie oben etwas aus.
+NothingHintDouble = Ein doppelter Druck bewirkt dasselbe wie ein einfacher.
+ShowTrayAndStart = Symbol im Infobereich anzeigen und bei der Anmeldung starten
+TrayNeedsInstall = Infobereichssymbol bei der Anmeldung (erfordert die installierte Version)
+TrayBlocked = Infobereichssymbol bei der Anmeldung (im Task-Manager deaktiviert)
+SaveBeforeClosing = Änderungen vor dem Schließen speichern?
+CouldNotSave = Die Einstellungen konnten nicht gespeichert werden.
+NothingConfiguredYet = Noch nichts konfiguriert.
+MenuKeyTestHint = Die Menütasten-Aktion lässt sich nur über die Tastatur testen: Schließen Sie dieses Fenster, wechseln Sie zu etwas anderem und drücken Sie die Taste.
+HotkeyTestHint = Eine Tastenkombination lässt sich nur über die Tastatur testen: Schließen Sie dieses Fenster, wechseln Sie zu etwas anderem und drücken Sie die Taste.
+Language = Sprache
+LanguageSystem = Wie Windows
+LanguageRestartHint = Die neue Sprache erscheint, wenn das Fenster das nächste Mal geöffnet wird.
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = Debugbuild – Windows sieht nur das installierte MSIX.
+StatusActive = Die Copilot-Taste und Win+C starten AntiPilot.
+StatusSearch = Die Copilot-Taste öffnet die Suche – AntiPilot auswählen →
+StatusOtherApp = Die Copilot-Taste öffnet eine andere App – AntiPilot auswählen →
+StatusDefault = Die Copilot-Taste macht noch das Übliche →
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = Nichts
+ModeShellApp = Installierte App starten  (Startmenü oder Microsoft Store)
+ModeFile = Programm, Datei, Ordner oder Link öffnen
+ModeMenuKey = Als Menütaste verwenden  (die alte Kontextmenütaste)
+ModeHotkey = Tastenkombination senden
+ModePalette = Schnellstartpalette anzeigen
+ChooseApp = App auswählen…
+Browse = Durchsuchen…
+AppHint = Alles aus der App-Liste des Startmenüs funktioniert hier, auch Apps aus dem Microsoft Store.
+FileCaptionPath = Programm, Datei, Ordner oder Link
+FileCaptionArgs = Argumente (optional)
+FileCaptionWorkDir = Ausführen in (optional)
+FileHint = Umgebungsvariablen wie %USERPROFILE% werden aufgelöst.
+FilePlaceholder = C:\Windows\System32\notepad.exe   oder   https://example.com
+FileDialogTitle = Programm oder Datei auswählen
+FileDialogFilter = Programme und Verknüpfungen|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Alle Dateien|*.*
+MenuKeyBody = Die Taste sendet die Menütaste (VK_APPS), sodass sich das Kontextmenü des fokussierten Elements öffnet – genau wie bei einem Rechtsklick.
+ElevatedHint = Windows blockiert simulierte Eingaben an Fenster, die als Administrator ausgeführt werden. Solange eine solche App im Vordergrund ist, passiert daher nichts.
+PaletteBody = Die Taste öffnet eine kleine Liste Ihrer Paletteneinträge. Tippen Sie zum Filtern, drücken Sie 1-9, um einen Eintrag auszuführen, und Esc zum Schließen.
+PaletteEmptyWarning = Die Palette hat noch keine Einträge und zeigt daher Ihre installierten Apps. Fügen Sie auf der Registerkarte „Palette“ eigene hinzu.
+WhenAlreadyRunning = Wenn es bereits ausgeführt wird:
+BehaviourAlways = Weitere Instanz starten
+BehaviourFocus = Vorhandenes Fenster in den Vordergrund holen
+BehaviourToggle = In den Vordergrund holen oder minimieren, wenn es schon dort ist
+BehaviourHint = Um ein vorhandenes Fenster zu fokussieren, muss die App unter Ihrem Konto ausgeführt werden, nicht als Administrator.
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = Zu sendende Tastenkombination
+HotkeyPlaceholder = Hier klicken, dann die Tastenkombination drücken
+HotkeyRecording = Jetzt die Tastenkombination drücken…
+HotkeyClear = Löschen
+HotkeyHint = Wird an das fokussierte Element gesendet. Zusatztasten allein sind keine Tastenkombination – fügen Sie eine normale Taste hinzu.
+HotkeyPresets = Vorlagen:
+HotkeyInvalid = Diese Tastenkombination kann AntiPilot nicht senden.
+PresetTaskManager = Task-Manager
+PresetClipboard = Zwischenablageverlauf
+PresetSnip = Bildschirmausschnitt
+PresetExplorer = Datei-Explorer
+PresetEmoji = Emoji-Bereich
+PresetPrintScreen = Bildschirm drucken
+PresetLock = PC sperren
+PresetShowDesktop = Desktop anzeigen
+PresetPlayPause = Wiedergabe / Pause
+PresetMute = Stummschalten
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = App auswählen
+PickerSearch = Apps suchen
+PickerLoading = App-Liste wird gelesen…
+PickerCount = {0} Apps
+PickerNoMatch = Keine Treffer.
+PickerColumnApp = App
+PickerSelect = Auswählen
+PickerFailed = Die Liste der installierten Apps konnte nicht gelesen werden.
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = Geben Sie der Taste eine andere Aufgabe, solange eine bestimmte App im Vordergrund ist. Die Regeln werden von oben nach unten geprüft; trifft keine zu, gilt die Aktion für den einfachen Druck.
+PerAppColumnApp = Wenn dies im Vordergrund ist
+PerAppColumnAction = Die Taste tut dies
+PerAppAdd = Regel hinzufügen…
+PerAppEditAction = Aktion ändern…
+PerAppProcess = Prozessname
+PerAppProcessHint = Der Name der ausführbaren Datei, mit oder ohne .exe – zum Beispiel chrome oder devenv.
+PerAppPickRunning = Laufende App auswählen…
+PerAppNoRules = Noch keine Regeln. Die Taste tut überall dasselbe.
+PerAppDuplicate = Für diese App gibt es bereits eine Regel.
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = Einträge, die angeboten werden, wenn eine Aktion auf „Schnellstartpalette anzeigen“ eingestellt ist. Die ersten neun lassen sich mit 1-9 ausführen.
+PaletteColumnLabel = Name
+PaletteColumnAction = Führt aus
+PaletteAdd = Eintrag hinzufügen…
+PaletteMoveUp = Nach oben
+PaletteMoveDown = Nach unten
+PaletteNoEntries = Noch keine Einträge.
+PaletteLabelCaption = Name (optional)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = Suchen
+PaletteNoMatch = Keine Treffer.
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = Zwei schnellen Tastendrücken eine eigene Aktion geben
+DoubleTapEnableDescription = Ein zweiter Druck innerhalb der Zeitspanne unten führt die Aktion aus, die am Ende dieser Seite festgelegt ist.
+DoubleTapCostWarning = Ein einfacher Druck muss {0} ms warten, um zu erfahren, ob ein zweiter folgt – jeder Druck wirkt also um so viel langsamer. Lassen Sie dies ausgeschaltet, wenn Sie die zweite Aktion nicht brauchen.
+DoubleTapWindow = Auf den zweiten Druck warten für
+DoubleTapMilliseconds = {0} ms
+DoubleTapDisabledHint = Zwei schnelle Tastendrücke führen einfach zweimal die Aktion für den einfachen Druck aus.
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = AntiPilot-Einstellungen exportieren
+ImportTitle = AntiPilot-Einstellungen importieren
+ConfigFilter = AntiPilot-Einstellungen|*.json|Alle Dateien|*.*
+ExportDone = Einstellungen exportiert.
+ImportFailed = Diese Datei ist keine lesbare AntiPilot-Einstellungsdatei.
+ImportConfirm = Aktuelle Einstellungen durch die aus dieser Datei ersetzen?
+ImportDone = Einstellungen importiert.
+ExportButton = Exportieren…
+ImportButton = Importieren…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = Einstellungen…
+TrayRunAction = Tastenaktion ausführen
+TrayRunNamed = Ausführen: {0}
+TrayNothingConfigured = Nichts konfiguriert
+TrayCustomiseKey = Copilot-Taste in Windows anpassen…
+TrayStartWithSignIn = Bei der Anmeldung starten
+TrayStartBlocked = Bei der Anmeldung starten (im Task-Manager deaktiviert)
+TrayAbout = Info zu AntiPilot…
+TrayExit = Beenden
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = noch nicht eingerichtet
+TrayIntroTitle = AntiPilot befindet sich im Infobereich
+TrayIntroBody = Windows blendet neue Symbole aus: Klicken Sie auf das ^ neben der Uhr und ziehen Sie AntiPilot auf die Taskleiste, damit es sichtbar bleibt.
+TrayMenuKeyOnly = Die Menütasten-Aktion ist nur sinnvoll, wenn Sie die Taste selbst drücken.
+TrayStartupBlockedBody = Windows merkt sich, dass dies im Task-Manager deaktiviert wurde, und nur Sie können es wieder aktivieren: Task-Manager → Autostart-Apps → „AntiPilot tray icon“.
+TrayStartupFailed = Windows hat die Autostart-Aufgabe nicht aktiviert.
+TrayCouldNotStart = Das Infobereichssymbol konnte nicht gestartet werden.
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot konnte die Aktion nicht ausführen
+ActionFailedBody = {0}
+TargetMissingApp = Diese App ist nicht mehr installiert.
+TargetMissingFile = Diese Datei oder dieser Ordner ist nicht mehr vorhanden.
+ValidationTitle = Vor dem Speichern prüfen
+ValidationContinue = Trotzdem speichern
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = Info zu AntiPilot
+AboutVersion = Version {0}
+AboutVersionUnknown = Version unbekannt
+AboutUnpackaged = Wird ohne Paket ausgeführt
+AboutTagline = Lässt die Copilot-Taste eine App Ihrer Wahl starten, eine Tastenkombination senden oder als Menütaste arbeiten.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Langer Druck
+LongPressEnable = Dem Gedrückthalten der Taste eine eigene Aktion geben
+LongPressEnableDescription = Wird die Taste für die Dauer unten gedrückt gehalten, wird die Aktion ausgeführt, die am Ende dieser Seite festgelegt ist.
+LongPressCostWarning = Ein kurzer Druck wirkt jetzt beim Loslassen der Taste statt beim Drücken und kann sich daher etwas langsamer anfühlen. Lassen Sie dies ausgeschaltet, wenn Sie die Halteaktion nicht brauchen.
+LongPressThreshold = Als langen Druck werten nach
+LongPressDisabledHint = Das Gedrückthalten der Taste bewirkt dasselbe wie das Drücken.
+NothingHintLong = Ein langer Druck bewirkt dasselbe wie ein kurzer.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Etwas in Windows tun
+SystemCaption = Aktion
+SystemPlayPause = Medien wiedergeben oder anhalten
+SystemNextTrack = Nächster Titel
+SystemPreviousTrack = Vorheriger Titel
+SystemMuteSound = Ton stummschalten oder wieder einschalten
+SystemMuteMicrophone = Mikrofon stummschalten oder wieder einschalten
+SystemLock = PC sperren
+SystemScreenshot = Screenshot aufnehmen
+SystemShowDesktop = Desktop anzeigen
+SystemHint = Diese Aktionen wirken auf Windows selbst, egal welche App im Vordergrund ist.
+MicMuted = Mikrofon stummgeschaltet
+MicUnmuted = Mikrofon eingeschaltet
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Ausgeblendet ausführen, ohne Fenster
+FileRunAsAdmin = Als Administrator ausführen
+PaletteMostUsed = Meistgenutzte zuerst
+PaletteMostUsedDescription = Einträge, die Sie am häufigsten ausführen, rücken nach oben, und die Nummern wandern mit.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Design
+ThemeLight = Hell
+ThemeDark = Dunkel

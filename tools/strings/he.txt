@@ -1,0 +1,231 @@
+# Hebrew. 0.4% of installs, from Israel.
+#
+# Right-to-left: the arrows in the status strings point the other way on purpose, and the
+# windows flip their layout (see crates/app/src/mirror.rs).
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = כלום
+NoApp = (אין אפליקציה)
+NoAppChosen = (לא נבחרה אפליקציה)
+Ok = אישור
+Cancel = ביטול
+Save = שמירה
+Remove = הסרה
+Add = הוספה
+Close = סגירה
+Edit = עריכה
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = מקש התפריט
+PaletteShort = לוח הפעלה מהירה
+HotkeyShort = קיצור מקשים
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = אתם מחליטים מה מקש Copilot (ו-Win+C) עושה בפועל.
+OpenWindowsSettings = פתיחת הגדרות Windows
+TabSinglePress = לחיצה אחת
+TabDoublePress = לחיצה כפולה
+TabPerApp = לפי אפליקציה
+TabPalette = לוח
+TabGeneral = כללי
+GeneralGroupBehaviour = הפעלה ושפה
+GeneralGroupTransfer = קובץ הגדרות
+GeneralGroupAbout = אודות
+OpenLogDescription = כל לחיצת מקש, והסיבה לכל דבר שנכשל
+TrayDescription = דרך לחזור לחלון הזה בלי לעבור בתפריט התחל
+DoThis = הפעולה לביצוע:
+TestIt = בדיקה
+OpenLog = פתיחת היומן
+About = אודות
+ImportExport = ייבוא / ייצוא
+NothingHintTap = המקש לא עושה דבר. בחרו משהו למעלה.
+NothingHintDouble = לחיצה כפולה עושה מה שעושה לחיצה אחת.
+ShowTrayAndStart = הצגת הסמל במגש המערכת והפעלתו בעת הכניסה
+TrayNeedsInstall = סמל במגש המערכת בעת הכניסה (נדרשת הגרסה המותקנת)
+TrayBlocked = סמל במגש המערכת בעת הכניסה (כבוי במנהל המשימות)
+SaveBeforeClosing = לשמור את השינויים לפני הסגירה?
+CouldNotSave = לא ניתן היה לשמור את ההגדרות.
+NothingConfiguredYet = עדיין לא הוגדר דבר.
+MenuKeyTestHint = את פעולת מקש התפריט אפשר לבדוק רק מהמקלדת: סגרו את החלון הזה, העבירו את המוקד למקום אחר ולחצו על המקש.
+HotkeyTestHint = קיצור מקשים אפשר לבדוק רק מהמקלדת: סגרו את החלון הזה, העבירו את המוקד למקום אחר ולחצו על המקש.
+Language = שפה
+LanguageSystem = כמו ב-Windows
+LanguageRestartHint = השפה החדשה תופיע בפעם הבאה שהחלון ייפתח.
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = גרסת ניפוי באגים — Windows רואה רק את חבילת ה-MSIX המותקנת.
+StatusActive = מקש Copilot ו-Win+C מפעילים את AntiPilot.
+StatusSearch = מקש Copilot פותח את החיפוש — בחרו ב-AntiPilot ←
+StatusOtherApp = מקש Copilot פותח אפליקציה אחרת — בחרו ב-AntiPilot ←
+StatusDefault = מקש Copilot עדיין עושה את פעולת ברירת המחדל שלו ←
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = כלום
+ModeShellApp = הפעלת אפליקציה מותקנת  (תפריט התחל או Microsoft Store)
+ModeFile = פתיחת תוכנית, קובץ, תיקייה או קישור
+ModeMenuKey = לפעול כמקש התפריט  (מקש תפריט ההקשר הישן)
+ModeHotkey = שליחת קיצור מקשים
+ModePalette = הצגת לוח ההפעלה המהירה
+ChooseApp = בחירת אפליקציה…
+Browse = עיון…
+AppHint = כל מה שמופיע ברשימת האפליקציות של תפריט התחל מתאים כאן, כולל אפליקציות מ-Microsoft Store.
+FileCaptionPath = תוכנית, קובץ, תיקייה או קישור
+FileCaptionArgs = ארגומנטים (אופציונלי)
+FileCaptionWorkDir = התחל ב (אופציונלי)
+FileHint = משתני סביבה כגון %USERPROFILE% מורחבים.
+FilePlaceholder = C:\Windows\System32\notepad.exe   או   https://example.com
+FileDialogTitle = בחירת תוכנית או קובץ
+FileDialogFilter = תוכניות וקיצורי דרך|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|כל הקבצים|*.*
+MenuKeyBody = המקש שולח את מקש התפריט (VK_APPS), כך שנפתח תפריט ההקשר של מה שנמצא במוקד — בדיוק כמו לחיצה ימנית.
+ElevatedHint = Windows חוסם קלט מלאכותי שמכוון לחלונות הפועלים כמנהל מערכת, ולכן לא קורה דבר כשאפליקציה כזו נמצאת בחזית.
+PaletteBody = המקש פותח רשימה קצרה של פריטי הלוח שלכם. הקלידו כדי לסנן, לחצו 1-9 כדי להפעיל פריט, ו-Esc כדי לסגור.
+PaletteEmptyWarning = בלוח אין עדיין פריטים, ולכן הוא מציג את האפליקציות המותקנות. הוסיפו פריטים משלכם בכרטיסייה "לוח".
+WhenAlreadyRunning = כשהיא כבר פועלת:
+BehaviourAlways = הפעלת עותק נוסף
+BehaviourFocus = הבאת החלון הקיים לחזית
+BehaviourToggle = הבאה לחזית, או מזעור אם היא כבר שם
+BehaviourHint = כדי להביא חלון קיים לחזית, האפליקציה צריכה לפעול תחת המשתמש שלכם ולא כמנהל מערכת.
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = הקיצור לשליחה
+HotkeyPlaceholder = לחצו כאן ואז הקישו את הקיצור
+HotkeyRecording = הקישו את הקיצור עכשיו…
+HotkeyClear = ניקוי
+HotkeyHint = נשלח למה שנמצא במוקד. מקשי צירוף לבדם אינם קיצור — הוסיפו מקש רגיל.
+HotkeyPresets = קיצורים מוכנים:
+HotkeyInvalid = זה לא קיצור ש-AntiPilot יכול לשלוח.
+PresetTaskManager = מנהל המשימות
+PresetClipboard = היסטוריית הלוח
+PresetSnip = חיתוך מסך
+PresetExplorer = סייר הקבצים
+PresetEmoji = לוח האמוג'י
+PresetPrintScreen = הדפסת מסך
+PresetLock = נעילת המחשב
+PresetShowDesktop = הצגת שולחן העבודה
+PresetPlayPause = הפעלה / השהיה
+PresetMute = השתקה
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = בחירת אפליקציה
+PickerSearch = חיפוש אפליקציות
+PickerLoading = קורא את רשימת האפליקציות…
+PickerCount = {0} אפליקציות
+PickerNoMatch = אין התאמות.
+PickerColumnApp = אפליקציה
+PickerSelect = בחירה
+PickerFailed = לא ניתן היה לקרוא את רשימת האפליקציות המותקנות.
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = תנו למקש תפקיד אחר כשאפליקציה מסוימת נמצאת בחזית. הכללים נבדקים מלמעלה למטה; מה שלא מתאים לאף כלל מקבל את פעולת הלחיצה האחת.
+PerAppColumnApp = כשזה בחזית
+PerAppColumnAction = המקש עושה את זה
+PerAppAdd = הוספת כלל…
+PerAppEditAction = שינוי הפעולה…
+PerAppProcess = שם התהליך
+PerAppProcessHint = שם קובץ ההפעלה, עם הסיומת exe או בלעדיה — לדוגמה chrome או devenv.
+PerAppPickRunning = בחירת אפליקציה פועלת…
+PerAppNoRules = אין עדיין כללים. המקש עושה אותו דבר בכל מקום.
+PerAppDuplicate = כבר קיים כלל לאפליקציה הזו.
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = הפריטים שמוצעים כשפעולה מוגדרת ל"הצגת לוח ההפעלה המהירה". את תשעת הראשונים אפשר להפעיל בלחיצה על 1-9.
+PaletteColumnLabel = שם
+PaletteColumnAction = מפעיל
+PaletteAdd = הוספת פריט…
+PaletteMoveUp = הזזה למעלה
+PaletteMoveDown = הזזה למטה
+PaletteNoEntries = אין עדיין פריטים.
+PaletteLabelCaption = שם (אופציונלי)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = חיפוש
+PaletteNoMatch = אין התאמות.
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = פעולה נפרדת לשתי לחיצות מהירות
+DoubleTapEnableDescription = לחיצה שנייה בתוך פרק הזמן שלהלן מפעילה את הפעולה שמוגדרת בתחתית הדף הזה.
+DoubleTapCostWarning = לחיצה אחת צריכה להמתין {0} אלפיות שנייה כדי לדעת אם מגיעה לחיצה שנייה, ולכן כל לחיצה מורגשת איטית יותר בשיעור הזה. השאירו את זה כבוי אלא אם אתם רוצים את הפעולה השנייה.
+DoubleTapWindow = המתנה ללחיצה השנייה למשך
+DoubleTapMilliseconds = {0} אלפיות שנייה
+DoubleTapDisabledHint = שתי לחיצות מהירות פשוט מפעילות את פעולת הלחיצה האחת פעמיים.
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = ייצוא הגדרות AntiPilot
+ImportTitle = ייבוא הגדרות AntiPilot
+ConfigFilter = הגדרות AntiPilot|*.json|כל הקבצים|*.*
+ExportDone = ההגדרות יוצאו.
+ImportFailed = הקובץ הזה אינו קובץ הגדרות קריא של AntiPilot.
+ImportConfirm = להחליף את ההגדרות הנוכחיות באלה שבקובץ הזה?
+ImportDone = ההגדרות יובאו.
+ExportButton = ייצוא…
+ImportButton = ייבוא…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = הגדרות…
+TrayRunAction = הפעלת פעולת המקש
+TrayRunNamed = הפעלה: {0}
+TrayNothingConfigured = לא הוגדר דבר
+TrayCustomiseKey = התאמה אישית של מקש Copilot ב-Windows…
+TrayStartWithSignIn = הפעלה בעת הכניסה
+TrayStartBlocked = הפעלה בעת הכניסה (כבוי במנהל המשימות)
+TrayAbout = אודות AntiPilot…
+TrayExit = יציאה
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = עדיין לא הוגדר
+TrayIntroTitle = AntiPilot נמצא באזור ההודעות
+TrayIntroBody = Windows מסתיר סמלים חדשים: לחצו על ^ ליד השעון וגררו את AntiPilot אל שורת המשימות כדי שיישאר גלוי.
+TrayMenuKeyOnly = לפעולת מקש התפריט יש משמעות רק כשלוחצים על המקש בעצמכם.
+TrayStartupBlockedBody = Windows זוכר שזה כובה במנהל המשימות, ורק אתם יכולים להפעיל זאת מחדש: מנהל המשימות ← אפליקציות אתחול ← "AntiPilot tray icon".
+TrayStartupFailed = Windows לא אפשר להפעיל את משימת האתחול.
+TrayCouldNotStart = לא ניתן היה להפעיל את הסמל במגש המערכת.
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot לא הצליח לבצע את הפעולה
+ActionFailedBody = {0}
+TargetMissingApp = האפליקציה הזו כבר לא מותקנת.
+TargetMissingFile = הקובץ או התיקייה כבר לא נמצאים שם.
+ValidationTitle = כדאי לבדוק לפני השמירה
+ValidationContinue = לשמור בכל זאת
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = אודות AntiPilot
+AboutVersion = גרסה {0}
+AboutVersionUnknown = גרסה לא ידועה
+AboutUnpackaged = פועל ללא חבילה
+AboutTagline = גורם למקש Copilot להפעיל אפליקציה לבחירתכם, לשלוח קיצור מקשים או לפעול כמקש התפריט.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = לחיצה ארוכה
+LongPressEnable = פעולה נפרדת להחזקת המקש
+LongPressEnableDescription = החזקת המקש למשך הזמן שלהלן מפעילה את הפעולה שמוגדרת בתחתית הדף הזה.
+LongPressCostWarning = לחיצה קצרה פועלת עכשיו כשמשחררים את המקש ולא כשלוחצים עליו, ולכן היא עשויה להרגיש מעט איטית יותר. השאירו את זה כבוי אלא אם אתם רוצים את פעולת ההחזקה.
+LongPressThreshold = להחשיב כלחיצה ארוכה אחרי
+LongPressDisabledHint = החזקת המקש עושה מה שעושה לחיצה עליו.
+NothingHintLong = לחיצה ארוכה עושה מה שעושה לחיצה קצרה.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = ביצוע פעולה ב-Windows
+SystemCaption = מה לעשות
+SystemPlayPause = הפעלה או השהיה של מדיה
+SystemNextTrack = הרצועה הבאה
+SystemPreviousTrack = הרצועה הקודמת
+SystemMuteSound = השתקה או ביטול השתקה של הצליל
+SystemMuteMicrophone = השתקה או ביטול השתקה של המיקרופון
+SystemLock = נעילת המחשב
+SystemScreenshot = צילום מסך
+SystemShowDesktop = הצגת שולחן העבודה
+SystemHint = הפעולות האלה חלות על Windows עצמו, בלי קשר לאפליקציה שבחזית.
+MicMuted = המיקרופון מושתק
+MicUnmuted = המיקרופון פועל
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = הפעלה מוסתרת, ללא חלון
+FileRunAsAdmin = הפעלה כמנהל מערכת
+PaletteMostUsed = הנפוצים ביותר תחילה
+PaletteMostUsedDescription = הפריטים שאתם מפעילים הכי הרבה עוברים לראש הרשימה, והמספרים עוברים איתם.
+
+# ---- theme -------------------------------------------------------------------
+Theme = ערכת נושא
+ThemeLight = בהיר
+ThemeDark = כהה

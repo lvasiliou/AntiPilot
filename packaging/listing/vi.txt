@@ -1,0 +1,191 @@
+# Vietnamese listing copy, translated from en.txt.
+
+[ShortDescription]
+Bắt phím Copilot làm đúng việc bạn muốn. Trỏ nó tới bất kỳ ứng dụng đã cài đặt nào, một chương trình, tệp, thư mục hay liên kết, một phím tắt do bạn chọn, hoặc biến nó trở lại thành phím Menu mà bàn phím đời mới đã bỏ đi. Hai lần nhấn nhanh hoặc một lần nhấn giữ có thể làm việc khác với một lần nhấn, và phím còn có thể đổi nhiệm vụ tùy theo ứng dụng đang ở phía trước. Không có gì chạy nền: một lần nhấn khởi động AntiPilot, nó làm đúng một việc đó rồi thoát.
+
+[Description]
+Phím Copilot của bạn. Ứng dụng của bạn.
+
+Windows 11 cho phép bạn tùy chỉnh phím Copilot, nhưng chỉ với những ứng dụng được đóng gói MSIX, có chữ ký và đã đăng ký làm nhà cung cấp cho phím cứng Copilot. Hầu như chẳng ứng dụng nào chịu bỏ công, vì thế danh sách chọn trong Cài đặt > Bluetooth & thiết bị > Bàn phím thường trống trơn, ngoài chính Copilot.
+
+AntiPilot thì chịu bỏ công. Chọn nó một lần trong Cài đặt, rồi phím làm gì là do bạn quyết định.
+
+MỞ MỘT ỨNG DỤNG ĐÃ CÀI ĐẶT
+Mọi thứ trong danh sách ứng dụng của menu Bắt đầu, kể cả ứng dụng Microsoft Store. Chọn từ một danh sách tìm kiếm được, có biểu tượng thật, không phải lần mò đường dẫn cài đặt. Nếu ứng dụng đang mở sẵn, AntiPilot có thể đưa cửa sổ đó lên phía trước thay vì mở thêm một bản nữa, hoặc thu nhỏ nó nếu bạn đang nhìn vào nó. Nhờ vậy, một phím trở thành cách ra vào thật nhanh thứ bạn dùng nhiều nhất.
+
+MỞ MỘT CHƯƠNG TRÌNH, TỆP, THƯ MỤC HOẶC LIÊN KẾT
+Bất kỳ đường dẫn hay URL nào, kèm đối số và thư mục bắt đầu nếu cần. Các biến môi trường như %USERPROFILE% sẽ được mở rộng.
+
+GỬI MỘT PHÍM TẮT
+Bất kỳ tổ hợp nào, gửi thẳng vào thứ bạn đang dùng: Ctrl+Shift+Esc để mở Trình quản lý Tác vụ, Win+V để mở lịch sử bảng tạm, Print Screen, các phím đa phương tiện, hoặc F13 đến F24 cho phần mềm macro chờ những phím không bàn phím nào có. Nhấn phím tắt để ghi lại, hoặc chọn một mẫu có sẵn.
+
+HOẠT ĐỘNG NHƯ PHÍM MENU
+Phím menu ngữ cảnh đã biến mất khỏi bàn phím hiện đại. AntiPilot gửi đúng phím thật, nên menu ngữ cảnh của thứ đang được chọn sẽ mở ra, hệt như khi bấm chuột phải.
+
+LÀM MỘT VIỆC TRONG WINDOWS
+Phát hoặc tạm dừng, bài tiếp theo hoặc bài trước, tắt tiếng, tắt micrô, khóa máy tính, chụp ảnh màn hình, hoặc hiện màn hình nền.
+
+MỞ BẢNG KHỞI CHẠY NHANH
+Một danh sách nhỏ, ưu tiên bàn phím, gồm những thứ bạn hay dùng. Gõ để lọc, nhấn 1 đến 9 để chạy ngay một mục, Esc để đóng. Nếu không mục nào của bạn khớp, bảng sẽ tìm trong các ứng dụng đã cài đặt, nên nó dùng được như một trình khởi chạy ngay cả khi bạn chưa thêm gì. Bảng có thể giữ những mục bạn dùng nhiều nhất ở trên cùng. Hành động chỉ chạy sau khi bảng đã đóng, nên phím tắt sẽ tới đúng cửa sổ bạn đang dùng.
+
+MỘT PHÍM, NHIỀU HƠN MỘT VIỆC
+
+Hai lần nhấn nhanh có thể chạy một hành động khác với một lần nhấn: thêm một việc nữa trên cùng một phím, đổi lại là một quãng chờ ngắn để AntiPilot biết bạn muốn kiểu nào. Tính năng này tắt theo mặc định và thời gian chờ chỉnh được, vì độ trễ đó là có thật và bạn mới là người quyết định có chấp nhận nó hay không.
+
+Nhấn giữ cũng có thể có hành động riêng. Nó cũng tắt theo mặc định: khi bật, một lần nhấn ngắn sẽ có tác dụng lúc bạn nhả phím chứ không phải lúc bạn nhấn.
+
+Các quy tắc còn có thể đổi việc của phím tùy theo ứng dụng đang ở phía trước: phím Menu trong trình soạn thảo, một phím tắt trong trình duyệt, và ứng dụng quen thuộc của bạn ở mọi nơi khác.
+
+KHÔNG VƯỚNG CHÂN BẠN
+
+Một lần nhấn phím khởi động AntiPilot, nó làm đúng một việc đó rồi thoát. Không có gì nằm trong bộ nhớ để chờ phím, và không cửa sổ nào hiện ra trừ khi bạn chưa thiết lập gì. Nếu muốn có nó trong tầm tay, chỉ một công tắc là có biểu tượng ở khu vực thông báo, tự khởi động lại mỗi khi bạn đăng nhập; bấm vào biểu tượng để mở bảng. Mặc định là tắt.
+
+Cửa sổ cài đặt được làm cho hợp với Windows 11: điều hướng ở bên trái, các thẻ cài đặt, và màu chủ đề của chính bạn ở khắp nơi. Nó đổi theo chế độ sáng và tối của Windows, hoặc luôn sáng hay luôn tối nếu bạn thích, cho bạn thấy ngay phím có đang trỏ tới AntiPilot hay không, và đưa bạn thẳng tới trang Windows nơi thiết lập điều đó. Bạn có thể xuất cài đặt ra tệp rồi nhập vào một máy tính khác.
+
+BẰNG NGÔN NGỮ CỦA BẠN
+
+Tiếng Anh, Nga, Tây Ban Nha, Trung giản thể và phồn thể, Bồ Đào Nha (Brazil), Thổ Nhĩ Kỳ, Nhật, Hàn, Ả Rập, Indonesia, Hy Lạp, Ukraina, Đức, Pháp, Do Thái, Mã Lai, Thái và tiếng Việt. Theo mặc định, AntiPilot dùng ngôn ngữ Windows của bạn; với tiếng Ả Rập và tiếng Do Thái, cả cửa sổ được lật từ phải sang trái chứ không chỉ dịch chữ.
+
+DÙNG ĐƯỢC CẢ VỚI WIN+C
+
+Bàn phím của bạn không có phím Copilot? Windows gửi cùng một tín hiệu khi nhấn Win+C, nên AntiPilot cũng đáp lại tổ hợp đó.
+
+MÃ NGUỒN MỞ
+
+Giấy phép MIT. Toàn văn giấy phép có sẵn trong ứng dụng, ở mục Giới thiệu.
+
+YÊU CẦU
+
+Windows 11 phiên bản 24H2 (bản dựng 26100) trở lên. Chọn AntiPilot một lần tại Cài đặt > Bluetooth & thiết bị > Bàn phím > Lối tắt và phím nóng > Tùy chỉnh phím Copilot trên bàn phím > Tùy chỉnh.
+
+NÊN BIẾT
+
+Windows chặn các thao tác phím giả lập gửi tới cửa sổ chạy với tư cách quản trị viên, nên hành động phím Menu và phím tắt không có tác dụng khi một cửa sổ như vậy đang ở phía trước. Đó là quy tắc bảo mật của Windows, không phải thứ một ứng dụng có thể tự bỏ qua.
+
+AntiPilot chỉ thay đổi thứ mà phím Copilot khởi chạy. Nó không gán lại các phím khác, và không gỡ Copilot khỏi máy tính của bạn.
+
+[ReleaseNotes]
+Phiên bản 2 được viết lại từ đầu. AntiPilot nhỏ hơn, tải về chỉ khoảng 5 MB, và làm được nhiều hơn.
+
+Nhấn giữ: giữ phím có thể chạy hành động riêng, bên cạnh nhấn một lần và nhấn hai lần. Mặc định là tắt, vì khi bật, một lần nhấn ngắn sẽ có tác dụng lúc bạn nhả phím.
+
+Hành động hệ thống: phát hoặc tạm dừng, bài tiếp theo và bài trước, tắt tiếng, tắt micrô, khóa máy tính, chụp ảnh màn hình, hiện màn hình nền.
+
+Bảng giờ tìm trong các ứng dụng đã cài đặt khi không mục nào của bạn khớp, hiện biểu tượng thật của tệp, thư mục và liên kết, và có thể giữ những mục dùng nhiều nhất ở trên cùng. Bấm vào biểu tượng ở khu vực thông báo để mở bảng.
+
+Chương trình hoặc tệp có thể chạy ẩn, chạy với tư cách quản trị viên, hoặc cả hai.
+
+Chủ đề: giống Windows, sáng, hoặc tối, cho cửa sổ cài đặt, bảng và menu ở khu vực thông báo.
+
+Thêm sáu ngôn ngữ: Đức, Pháp, Do Thái, Mã Lai, Thái và tiếng Việt. Tiếng Ả Rập và tiếng Do Thái hiển thị từ phải sang trái.
+
+Cửa sổ cài đặt được thiết kế lại, và menu ở khu vực thông báo có biểu tượng và đổi theo chủ đề.
+
+Đã sửa: giữ phím làm hành động chạy hai lần. Đã sửa: một liên kết trong cửa sổ cài đặt bị cắt mất ở một số ngôn ngữ.
+
+AntiPilot giờ cần Windows 11 phiên bản 24H2 (bản dựng 26100) trở lên.
+
+[CopyrightTrademarkInformation]
+Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 và Microsoft Copilot là nhãn hiệu của Microsoft Corporation. AntiPilot không liên kết với Microsoft và không được Microsoft bảo trợ.
+
+[Feature1]
+Trỏ phím Copilot tới bất kỳ ứng dụng đã cài đặt nào, kể cả ứng dụng Microsoft Store
+
+[Feature2]
+Hoặc tới một chương trình, tệp, thư mục hay liên kết, kèm đối số và thư mục bắt đầu
+
+[Feature3]
+Hoặc gửi bất kỳ phím tắt nào: Ctrl+Shift+Esc, Win+V, Print Screen, phím đa phương tiện, F13 đến F24
+
+[Feature4]
+Hoặc biến phím trở lại thành phím Menu, mở menu ngữ cảnh của thứ đang được chọn
+
+[Feature5]
+Hoặc mở bảng khởi chạy nhanh: gõ để lọc, nhấn 1 đến 9 để chạy một mục, Esc để đóng
+
+[Feature6]
+Đặt hành động riêng cho hai lần nhấn nhanh, hoặc cho nhấn giữ
+
+[Feature7]
+Đổi việc của phím tùy theo ứng dụng đang ở phía trước
+
+[Feature8]
+Đưa ứng dụng đang mở sẵn lên phía trước thay vì mở thêm một bản nữa
+
+[Feature9]
+Đáp lại cả Win+C, dành cho bàn phím không có phím Copilot
+
+[Feature10]
+Không có gì chạy nền: nhấn phím là nó khởi động, làm việc, rồi thoát
+
+[Feature11]
+Biểu tượng ở khu vực thông báo là tùy chọn, mặc định tắt, có công tắc khởi động khi đăng nhập
+
+[Feature12]
+Cửa sổ cài đặt hợp với Windows 11, theo màu chủ đề của chính bạn
+
+[Feature13]
+Đổi theo chế độ sáng và tối của Windows, hoặc luôn sáng hay luôn tối nếu bạn thích
+
+[Feature14]
+Có 19 ngôn ngữ, mặc định theo ngôn ngữ Windows của bạn
+
+[Feature15]
+Trình chọn ứng dụng tìm kiếm được, với biểu tượng Windows thật
+
+[Feature16]
+Xuất và nhập cài đặt để chuyển sang máy tính khác
+
+[Feature17]
+Cho biết phím Copilot có đang trỏ tới AntiPilot hay không, kèm liên kết tới cài đặt đó
+
+[Feature18]
+Mã nguồn mở, giấy phép MIT
+
+[Feature19]
+Hành động hệ thống: phím đa phương tiện, tắt tiếng hoặc micrô, khóa máy, chụp màn hình, hiện màn hình nền
+
+[Feature20]
+Chạy chương trình ở chế độ ẩn hoặc với tư cách quản trị viên
+
+[DesktopScreenshotCaption1]
+Chọn việc phím Copilot làm: một ứng dụng, một tệp hay liên kết, một phím tắt, hoặc phím Menu.
+
+[DesktopScreenshotCaption2]
+Chọn từ mọi ứng dụng trong menu Bắt đầu, kể cả ứng dụng Microsoft Store.
+
+[DesktopScreenshotCaption3]
+Đặt hành động riêng cho hai lần nhấn nhanh, với thời gian chờ do bạn chỉnh.
+
+[DesktopScreenshotCaption4]
+Đổi việc của phím tùy theo ứng dụng đang ở phía trước.
+
+[DesktopScreenshotCaption5]
+Bảng khởi chạy nhanh: gõ để lọc, nhấn 1 đến 9 để chạy một mục.
+
+[DesktopScreenshotCaption6]
+Chọn ngôn ngữ và chủ đề, và chuyển cài đặt của bạn sang máy tính khác.
+
+# Search terms: what Vietnamese users actually type, not literal translations.
+# Limits: 7 terms, 40 characters each, 21 words in total across all seven.
+
+[SearchTerm1]
+phím copilot
+
+[SearchTerm2]
+đổi phím copilot
+
+[SearchTerm3]
+tắt copilot
+
+[SearchTerm4]
+phím tắt
+
+[SearchTerm5]
+phím menu
+
+[SearchTerm6]
+gán phím
+
+[SearchTerm7]
+copilot key remap

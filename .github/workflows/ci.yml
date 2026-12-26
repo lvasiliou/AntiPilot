@@ -11,74 +11,41 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
   build:
-    # Windows only, and not just because the app is: the project targets net10.0-windows and the
+    # Windows only, and not just because the app is: both crates link Win32 and WinRT, and the
     # packaging steps below need makeappx and makepri from the Windows SDK.
     runs-on: windows-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+      # The runner image ships rustup; this only makes sure stable is new enough for the
+      # rust-version the workspace declares.
+      - name: Update Rust
+        run: rustup update stable --no-self-update
 
       - name: Check the string tables
         shell: pwsh
-        run: ./tools/Update-Strings.ps1 -CheckOnly
-
-      - name: Check the generated strings are up to date
-        shell: pwsh
-        run: |
-          ./tools/Update-Strings.ps1
-          git diff --exit-code -- src/AntiPilot/Resources src/AntiPilot/Strings.g.cs src/AntiPilot.Shell/Strings
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "::error::Resources\Strings*.resx, Strings.g.cs or AntiPilot.Shell\Strings\*.resw is stale. Run tools\Update-Strings.ps1 and commit the result."
-            exit 1
-          }
-
-      - name: Restore
-        run: dotnet restore AntiPilot.sln
+        run: ./tools/Check-Strings.ps1
 
       - name: Build
-        run: dotnet build AntiPilot.sln -c Release --no-restore
+        run: cargo build --workspace --locked
 
       - name: Test
-        run: dotnet test AntiPilot.sln -c Release --no-build --verbosity normal
-
-      # The native key path is C++ and is not in the solution, because dotnet cannot build it.
-      - uses: microsoft/setup-msbuild@v2
-
-      - name: Build the key path
-        run: msbuild src\AntiPilot.Key\AntiPilot.Key.vcxproj /nologo /v:minimal /p:Configuration=Release /p:Platform=x64
-
-      # The WinUI 3 shell is C++ too, and packages.config, which only nuget.exe can restore.
-      - name: Build the shell
-        shell: pwsh
-        run: |
-          nuget restore src\AntiPilot.Shell\packages.config -PackagesDirectory src\AntiPilot.Shell\packages
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msbuild src\AntiPilot.Shell\AntiPilot.Shell.vcxproj /nologo /v:minimal /p:Configuration=Release /p:Platform=x64
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Test the key path
-        shell: pwsh
-        run: |
-          msbuild tests\AntiPilot.Key.Tests\AntiPilot.Key.Tests.vcxproj /nologo /v:minimal /p:Configuration=Release /p:Platform=x64
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & tests\AntiPilot.Key.Tests\bin\x64\Release\AntiPilot.Key.Tests.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: cargo test --workspace --locked
 
   package:
-    # The MSIX is what actually gets installed, and it can break in ways a dotnet build never
-    # sees — a manifest typo, a logo missing from the layout — so it is still built before
-    # anything could be uploaded.
+    # The MSIX is what actually gets installed, and it can break in ways cargo never sees (a
+    # manifest typo, a logo missing from the layout), so it is still built before anything could
+    # be uploaded.
     #
-    # It is not built on pull requests. This job is two self-contained ReadyToRun publishes, x64
-    # and arm64, and is the overwhelming majority of the run: on a public repository that is only
-    # slow feedback, but on a private one it is most of the Actions minutes. Everything that can
-    # fail on a PR — build, tests, string tables — is already covered by the job above.
+    # It is not built on pull requests. This job is two optimised builds, x64 and arm64, and is
+    # the overwhelming majority of the run. Everything that can fail on a PR (build, tests,
+    # string tables) is already covered by the job above.
     needs: build
     if: >-
       github.event_name == 'workflow_dispatch' ||
@@ -89,13 +56,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+      - name: Update Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup target add aarch64-pc-windows-msvc
 
       - name: Build the Store package
         shell: pwsh
         run: ./build.ps1 -Target Store
+
+      - name: Check what is in it
+        shell: pwsh
+        run: ./tools/Verify-Package.ps1 -Path build/out/AntiPilot.Store.msixbundle
 
       - uses: actions/upload-artifact@v4
         with:

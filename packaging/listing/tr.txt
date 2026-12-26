@@ -1,7 +1,7 @@
 # Turkish listing copy. 2.0% of installs.
 
 [ShortDescription]
-Copilot tuşuna gerçekten istediğiniz işi yaptırın. Onu kurulu herhangi bir uygulamaya, bir programa, dosyaya, klasöre ya da bağlantıya, kendi seçtiğiniz bir klavye kısayoluna yönlendirin — ya da klavyelerden kaldırılan Menü tuşuna geri döndürün. İki hızlı basış, tek basıştan farklı bir şey yapabilir ve tuş, önde hangi uygulama varsa ona göre görevini değiştirebilir. Arka planda hiçbir şey durmaz: bir basış AntiPilot'u başlatır, o tek işi yapar ve kapanır.
+Copilot tuşuna gerçekten istediğiniz işi yaptırın. Onu kurulu herhangi bir uygulamaya, bir programa, dosyaya, klasöre ya da bağlantıya, kendi seçtiğiniz bir klavye kısayoluna yönlendirin — ya da klavyelerden kaldırılan Menü tuşuna geri döndürün. İki hızlı basış ya da uzun bir basış, tek basıştan farklı bir şey yapabilir ve tuş, önde hangi uygulama varsa ona göre görevini değiştirebilir. Arka planda hiçbir şey durmaz: bir basış AntiPilot'u başlatır, o tek işi yapar ve kapanır.
 
 [Description]
 Sizin Copilot tuşunuz. Sizin uygulamanız.
@@ -22,24 +22,29 @@ Hangi uygulamayı kullanıyorsanız ona, herhangi bir tuş birleşimi: Görev Y�
 MENÜ TUŞU GİBİ DAVRANSIN
 Modern klavyelerden kaybolan bağlam menüsü tuşu. AntiPilot gerçek tuşu gönderir, böylece odaktaki neyse onun bağlam menüsü açılır — tıpkı sağ tıklamada olduğu gibi.
 
+BİR SİSTEM İŞLEMİ YAPSIN
+Oynat ya da duraklat, sonraki ya da önceki parça, sesi kapat, mikrofonu kapat, bilgisayarı kilitle, ekran görüntüsü al ya da masaüstünü göster.
+
 HIZLI BAŞLATMA PALETİNİ AÇIN
-Sık uzandığınız şeylerden oluşan, klavye öncelikli kısa bir liste. Filtrelemek için yazın, bir girdiyi hemen çalıştırmak için 1-9 tuşlarına basın, kapatmak için Esc. Eylem palet kapandıktan sonra çalışır, böylece bir kısayol gerçekten kullandığınız pencereye ulaşır.
+Sık uzandığınız şeylerden oluşan, klavye öncelikli kısa bir liste. Filtrelemek için yazın, bir girdiyi hemen çalıştırmak için 1-9 tuşlarına basın, kapatmak için Esc. Listenizde eşleşen bir şey yoksa bunun yerine kurulu uygulamalarınızda arar; böylece siz henüz hiçbir şey eklemeden de bir başlatıcı olarak iş görür. En çok kullandığınız girdileri en üstte tutabilir. Eylem palet kapandıktan sonra çalışır, böylece bir kısayol gerçekten kullandığınız pencereye ulaşır.
 
 TEK TUŞ, BİRDEN FAZLA GÖREV
 
 İki hızlı basış, tek basıştan farklı bir eylem çalıştırabilir: aynı tuş üzerinde ikinci bir iş — AntiPilot hangisini kastettiğinizi anlarken geçen kısa bir bekleme karşılığında. Varsayılan olarak kapalıdır ve bekleme süresi ayarlanabilir; çünkü o gecikme gerçektir ve onu kabul etmeye siz karar vermelisiniz.
 
+Uzun basışın da kendi eylemi olabilir. O da varsayılan olarak kapalıdır: açıkken kısa bir basış, tuşa bastığınızda değil, tuşu bıraktığınızda çalışır.
+
 Kurallar da, önde hangi uygulama varsa ona göre tuşun işini değiştirebilir: düzenleyicinizde Menü tuşu, tarayıcınızda bir kısayol, geri kalan her yerde her zamanki uygulamanız.
 
 YOLUNUZDAN ÇEKİLİR
 
-Bir basış AntiPilot'u başlatır, o tek işi yapar ve kapanır. Bellekte tuş bekleyen hiçbir şey kalmaz ve henüz bir şey ayarlamadıysanız dışında hiçbir pencere açılmaz. Elinizin altında olmasını isterseniz, tek bir anahtar bildirim alanına bir simge koyar ve oturum açtığınızda geri getirir. Varsayılan olarak kapalıdır.
+Bir basış AntiPilot'u başlatır, o tek işi yapar ve kapanır. Bellekte tuş bekleyen hiçbir şey kalmaz ve henüz bir şey ayarlamadıysanız dışında hiçbir pencere açılmaz. Elinizin altında olmasını isterseniz, tek bir anahtar bildirim alanına bir simge koyar ve oturum açtığınızda geri getirir; simgeye tıklamak paleti açar. Varsayılan olarak kapalıdır.
 
-Ayarlar penceresi Windows 11'e uyacak şekilde tasarlandı: solda gezinme, ayar kartları ve baştan sona sizin vurgu renginiz. Açık ve koyu temayı siz değiştirdikçe takip eder, tuşun şu anda AntiPilot'a yönlendirilmiş olup olmadığını bir bakışta gösterir ve bunun ayarlandığı Windows sayfasına doğrudan götürür. Yapılandırmanız bir dosyaya aktarılabilir ve başka bir bilgisayarda içe aktarılabilir.
+Ayarlar penceresi Windows 11'e uyacak şekilde tasarlandı: solda gezinme, ayar kartları ve baştan sona sizin vurgu renginiz. Açık ve koyu temayı siz değiştirdikçe takip eder ya da isterseniz hep açık veya hep koyu kalır, tuşun şu anda AntiPilot'a yönlendirilmiş olup olmadığını bir bakışta gösterir ve bunun ayarlandığı Windows sayfasına doğrudan götürür. Yapılandırmanız bir dosyaya aktarılabilir ve başka bir bilgisayarda içe aktarılabilir.
 
 KENDİ DİLİNİZDE
 
-İngilizce, Rusça, İspanyolca, Basitleştirilmiş ve Geleneksel Çince, Brezilya Portekizcesi, Türkçe, Japonca, Korece, Arapça, Endonezce, Yunanca ve Ukraynaca. AntiPilot varsayılan olarak Windows dilinizi izler; Arapçada ise metni çevirmekle kalmaz, pencerenin tamamını yansıtır.
+İngilizce, Rusça, İspanyolca, Basitleştirilmiş ve Geleneksel Çince, Brezilya Portekizcesi, Türkçe, Japonca, Korece, Arapça, Endonezce, Yunanca, Ukraynaca, Almanca, Fransızca, İbranice, Malayca, Tayca ve Vietnamca. AntiPilot varsayılan olarak Windows dilinizi izler; Arapça ve İbranicede ise metni çevirmekle kalmaz, pencerenin tamamını yansıtır.
 
 WIN+C İLE DE ÇALIŞIR
 
@@ -51,7 +56,7 @@ MIT lisanslı. Lisansın tam metni uygulamayla birlikte gelir, Hakkında bölüm
 
 GEREKSİNİMLER
 
-Windows 11, derleme 22621 veya daha yenisi. AntiPilot'u bir kez Ayarlar > Bluetooth ve cihazlar > Klavye > Kısayollar ve erişim tuşları > Klavyedeki Copilot tuşunu özelleştir > Özel altından seçin.
+Windows 11 sürüm 24H2 (derleme 26100) veya daha yenisi. AntiPilot'u bir kez Ayarlar > Bluetooth ve cihazlar > Klavye > Kısayollar ve erişim tuşları > Klavyedeki Copilot tuşunu özelleştir > Özel altından seçin.
 
 BİLİNMESİ GEREKENLER
 
@@ -60,17 +65,26 @@ Windows, yönetici olarak çalışan pencerelere yönelik yapay tuş vuruşları
 AntiPilot yalnızca Copilot tuşunun neyi başlattığını değiştirir. Başka tuşları yeniden atamaz ve Copilot'u bilgisayarınızdan kaldırmaz.
 
 [ReleaseNotes]
-Tuş artık daha hızlı. Bir basış artık .NET çalışma zamanı yerine küçük bir yerel program başlatıyor: tuştan eyleme 130 yerine yaklaşık 50 milisaniye; Windows'un gerçekten izlediği yolda ölçüldü. Pencere gerektiren her şey - palet, ilk çalıştırmadaki ayarlar penceresi, bir eylem başarısız olduğunda gösterilen ileti - yerinde duruyor, yalnızca gerektiğinde başlatılıyor.
+Sürüm 2 baştan yazıldı. AntiPilot artık daha küçük, indirmesi yaklaşık 5 MB, ve daha fazlasını yapıyor.
 
-Hızlı başlatma paleti yenilendi: yuvarlatılmış köşeli akrilik bir pencere, her uygulamanın, programın, klasörün veya bağlantının gerçek simgesi, girişin neyi çalıştırdığını söyleyen daha ferah satırlar ve gerçek bir arama alanı. Yazmak filtreler; arama boşken 1-9 bir girişi doğrudan çalıştırır.
+Uzun basış: tuşu basılı tutmak, tek ve çift basışın yanında kendi eylemini çalıştırabilir. Varsayılan olarak kapalıdır, çünkü açıkken kısa bir basış tuşu bıraktığınızda çalışır.
 
-Düzeltildi: ayarlardaki Palet sayfası, kayıtlı girişler olsa bile boş açılıyordu. Hiçbir şey kaybolmuyordu, ancak bir tane daha eklenene kadar girişler görülemiyor ve düzenlenemiyordu.
+Sistem eylemleri: oynat ya da duraklat, sonraki ve önceki parça, sesi kapat, mikrofonu kapat, bilgisayarı kilitle, ekran görüntüsü al, masaüstünü göster.
 
-Düzeltildi: tüm uygulama simgeleri baş aşağı görünüyordu - uygulama seçicide ilk sürümden beri, yeni palette de. Baş aşağı bir hesap makinesi yine hesap makinesine benziyor; bir kurt benzemiyordu.
+Palet artık listenizde eşleşen bir şey olmadığında kurulu uygulamalarınızda arıyor, dosyaların, klasörlerin ve bağlantıların gerçek simgesini gösteriyor ve en çok kullandığınız girişleri en üstte tutabiliyor. Bildirim alanı simgesine tıklamak onu açıyor.
 
-AntiPilot artık uygulama seçicide kendisini sunmuyor. Tuşu AntiPilot'a yöneltmek yalnızca AntiPilot'u başlatırdı.
+Bir program ya da dosya gizli, yönetici olarak ya da her ikisi birden başlatılabilir.
 
-Düzeltildi: bildirim alanı simgesi açıkken AntiPilot'un her güncellemesi, Windows simgenin kapanmasını beklerken 30 saniye takılıyor ve ardından yanıt vermiyor olarak bildiriliyordu. Simge artık istendiğinde kapanıyor.
+Tema: Windows ile aynı, açık ya da koyu; ayarlar penceresi, palet ve bildirim alanı menüsü için.
+
+Altı dil daha: Almanca, Fransızca, İbranice, Malayca, Tayca ve Vietnamca. Arapça ve İbranice yansıtılmış olarak gelir.
+
+Ayarlar penceresi yeniden tasarlandı; bildirim alanı menüsünde artık simgeler var ve menü temayı izliyor.
+
+Düzeltildi: tuşu basılı tutmak eylemi iki kez çalıştırıyordu. Düzeltildi: ayarlar penceresindeki bir bağlantı birkaç dilde kesik görünüyordu.
+
+AntiPilot artık Windows 11 sürüm 24H2 (derleme 26100) veya daha yenisini gerektiriyor.
+
 [CopyrightTrademarkInformation]
 Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 ve Microsoft Copilot, Microsoft Corporation'ın ticari markalarıdır. AntiPilot, Microsoft ile bağlantılı değildir ve onaylanmamıştır.
 
@@ -90,7 +104,7 @@ Ya da Menü tuşuna geri döndürün; odaktakinin bağlam menüsü açılsın
 Ya da hızlı başlatma paletini açın: yazarak filtreleyin, 1-9 ile çalıştırın, Esc ile kapatın
 
 [Feature6]
-İki hızlı basışa, tek basıştan ayrı kendi eylemini verin
+İki hızlı basışa ya da uzun basışa kendi eylemini verin
 
 [Feature7]
 Önde hangi uygulama varsa ona göre tuşun işini değiştirin
@@ -111,10 +125,10 @@ Arka planda hiçbir şey çalışmaz: basış onu başlatır, iş yapar ve kapan
 Windows 11'e uyacak şekilde tasarlanmış, sizin vurgu renginizde bir ayarlar penceresi
 
 [Feature13]
-Windows açık ve koyu temasını izler, siz değiştirdiğinizde de uyum sağlar
+Windows açık ve koyu temasını izler ya da isterseniz açık veya koyu kalır
 
 [Feature14]
-13 dilde mevcut; varsayılan olarak Windows dilinizi izler
+19 dilde mevcut; varsayılan olarak Windows dilinizi izler
 
 [Feature15]
 Gerçek Windows simgeleriyle, aramalı uygulama seçici
@@ -127,6 +141,12 @@ Copilot tuşunun AntiPilot'a yönelip yönelmediğini gösterir ve o ayara bağl
 
 [Feature18]
 Açık kaynak, MIT lisanslı
+
+[Feature19]
+Sistem eylemleri: medya tuşları, sesi veya mikrofonu kapatma, kilitleme, ekran görüntüsü, masaüstünü gösterme
+
+[Feature20]
+Bir programı gizli ya da yönetici olarak başlatın
 
 [DesktopScreenshotCaption1]
 Copilot tuşunun ne yapacağını seçin: bir uygulama, dosya ya da bağlantı, bir kısayol veya Menü tuşu.
@@ -144,7 +164,7 @@ Başlat menüsündeki tüm uygulamalar arasından seçin, Microsoft Store dahil.
 Hızlı başlatma paleti: filtrelemek için yazın, çalıştırmak için 1-9 tuşlarına basın.
 
 [DesktopScreenshotCaption6]
-İsteğe bağlı bildirim alanı simgesi ve oturum açmada geri getiren anahtar.
+Dilinizi ve temanızı seçin, yapılandırmanızı bilgisayarlar arasında taşıyın.
 
 [SearchTerm1]
 Copilot tuşu

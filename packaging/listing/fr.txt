@@ -1,0 +1,190 @@
+# French listing copy, translated from en.txt.
+
+[ShortDescription]
+Faites enfin faire à la touche Copilot ce que vous voulez vraiment. Associez-la à n'importe quelle application installée, à un programme, un fichier, un dossier ou un lien, au raccourci clavier de votre choix, ou rendez-lui le rôle de la touche Menu que les claviers ont abandonnée. Deux appuis rapides ou un appui long peuvent faire autre chose qu'un appui simple, et la touche peut changer de rôle selon l'application au premier plan. Rien ne tourne en arrière-plan : un appui lance AntiPilot, qui fait cette seule chose puis se ferme.
+
+[Description]
+Votre touche Copilot. Votre application.
+
+Windows 11 vous laisse personnaliser la touche Copilot, mais uniquement vers une application empaquetée en MSIX, signée et enregistrée comme fournisseur de la touche matérielle Copilot. Presque aucune application ne s'en donne la peine : voilà pourquoi la liste proposée dans Paramètres > Bluetooth et appareils > Clavier est le plus souvent vide, à l'exception de Copilot lui-même.
+
+AntiPilot, lui, s'en donne la peine. Choisissez-le une fois dans les Paramètres, puis décidez de ce que fait la touche.
+
+LANCER UNE APPLICATION INSTALLÉE
+Tout ce qui figure dans la liste des applications du menu Démarrer, y compris les applications du Microsoft Store. Choisissez-la dans une liste avec recherche et vraies icônes, sans partir à la chasse aux chemins d'installation. Si l'application est déjà ouverte, AntiPilot peut mettre sa fenêtre au premier plan au lieu d'en lancer une seconde instance, ou la réduire si vous l'avez déjà sous les yeux : une seule touche suffit alors pour entrer et sortir de l'outil que vous utilisez le plus.
+
+LANCER UN PROGRAMME, UN FICHIER, UN DOSSIER OU UN LIEN
+N'importe quel chemin ou URL, avec des arguments facultatifs et un dossier de démarrage. Les variables d'environnement telles que %USERPROFILE% sont développées.
+
+ENVOYER UN RACCOURCI CLAVIER
+N'importe quelle combinaison, vers ce que vous êtes en train d'utiliser : Ctrl+Maj+Échap pour le Gestionnaire des tâches, Win+V pour l'historique du Presse-papiers, Impr. écran, les touches multimédias, ou F13 à F24 pour les logiciels de macros qui guettent des touches qu'aucun clavier ne possède. Appuyez sur le raccourci pour l'enregistrer, ou prenez l'un des préréglages.
+
+AGIR COMME LA TOUCHE MENU
+La touche du menu contextuel, disparue des claviers modernes. AntiPilot envoie la vraie touche : le menu contextuel de l'élément qui a le focus s'ouvre, exactement comme avec un clic droit.
+
+FAIRE QUELQUE CHOSE DANS WINDOWS
+Lire ou mettre en pause, passer à la piste suivante ou précédente, couper le son, couper le micro, verrouiller le PC, prendre une capture d'écran ou afficher le Bureau.
+
+OUVRIR UNE PALETTE DE LANCEMENT RAPIDE
+Une courte liste, pensée pour le clavier, de ce dont vous vous servez sans cesse. Tapez pour filtrer, appuyez sur 1 à 9 pour lancer directement une entrée, sur Échap pour fermer. Si rien dans votre liste ne correspond, elle cherche parmi vos applications installées : elle sert donc de lanceur avant même que vous n'y ayez ajouté quoi que ce soit. Elle peut garder en tête les entrées que vous utilisez le plus. L'action s'exécute une fois la palette refermée, si bien qu'un raccourci arrive dans la fenêtre que vous utilisiez réellement.
+
+UNE TOUCHE, PLUSIEURS RÔLES
+
+Deux appuis rapides peuvent lancer une autre action qu'un appui simple : une seconde fonction sur la même touche, au prix d'une courte attente pendant qu'AntiPilot détermine ce que vous vouliez. L'option est désactivée par défaut et le délai est réglable, car cette attente est bien réelle et c'est à vous de choisir de l'accepter.
+
+L'appui long peut lui aussi avoir sa propre action. Il est également désactivé par défaut : une fois activé, un appui court agit au relâchement de la touche plutôt qu'à l'appui.
+
+Des règles peuvent aussi changer le rôle de la touche selon l'application au premier plan : la touche Menu dans votre éditeur, un raccourci dans votre navigateur, votre application habituelle partout ailleurs.
+
+SANS VOUS ENCOMBRER
+
+Un appui lance AntiPilot, qui fait cette seule chose puis se ferme. Rien ne reste en mémoire à attendre une frappe, et aucune fenêtre n'apparaît, sauf si vous n'avez encore rien configuré. Si vous préférez l'avoir sous la main, une seule option place une icône dans la zone de notification et la relance à l'ouverture de session ; un clic dessus ouvre la palette. Elle est désactivée par défaut.
+
+La fenêtre des paramètres est conçue pour s'accorder à Windows 11 : navigation à gauche, cartes de paramètres et votre couleur d'accentuation partout. Elle suit les thèmes clair et sombre quand vous en changez, ou reste claire ou sombre si vous préférez, vous indique d'un coup d'œil si la touche pointe actuellement vers AntiPilot et vous conduit tout droit à la page de Windows où cela se règle. Votre configuration peut être exportée dans un fichier et importée sur un autre PC.
+
+DANS VOTRE LANGUE
+
+Anglais, russe, espagnol, chinois simplifié et traditionnel, portugais du Brésil, turc, japonais, coréen, arabe, indonésien, grec, ukrainien, allemand, français, hébreu, malais, thaï et vietnamien. AntiPilot suit par défaut la langue de Windows, et en arabe comme en hébreu, toute la fenêtre est inversée en miroir, pas seulement traduite.
+
+FONCTIONNE AUSSI AVEC WIN+C
+
+Pas de touche Copilot sur votre clavier ? Windows envoie le même signal pour Win+C : AntiPilot y répond donc aussi.
+
+OPEN SOURCE
+
+Sous licence MIT. Le texte complet de la licence est fourni dans l'application, sous À propos.
+
+CONFIGURATION REQUISE
+
+Windows 11 version 24H2 (build 26100) ou ultérieure. Sélectionnez AntiPilot une fois dans Paramètres > Bluetooth et appareils > Clavier > Raccourcis et touches d'accès rapide > Personnaliser la touche Copilot sur le clavier > Personnalisé.
+
+BON À SAVOIR
+
+Windows bloque les frappes simulées destinées aux fenêtres exécutées en tant qu'administrateur : les actions Touche Menu et Raccourci clavier ne font donc rien tant qu'une telle fenêtre est au premier plan. C'est une règle de sécurité de Windows, à laquelle aucune application ne peut se soustraire.
+
+AntiPilot ne change que ce que lance la touche Copilot. Il ne réaffecte aucune autre touche et ne supprime pas Copilot de votre PC.
+
+[ReleaseNotes]
+La version 2 est une réécriture complète. AntiPilot est plus léger, environ 5 Mo à télécharger, et en fait davantage.
+
+Appui long : maintenir la touche peut lancer sa propre action, en plus de l'appui simple et du double appui. Désactivé par défaut, car une fois activé, un appui court agit au relâchement de la touche.
+
+Actions système : lecture ou pause, piste suivante et précédente, couper le son, couper le micro, verrouiller le PC, prendre une capture d'écran, afficher le Bureau.
+
+La palette cherche désormais parmi vos applications installées quand rien dans votre liste ne correspond, affiche la vraie icône des fichiers, dossiers et liens, et peut garder en tête vos entrées les plus utilisées. Un clic sur l'icône de la zone de notification l'ouvre.
+
+Un programme ou un fichier peut être lancé en arrière-plan sans fenêtre, en tant qu'administrateur, ou les deux.
+
+Thème : identique à Windows, clair ou sombre, pour la fenêtre des paramètres, la palette et le menu de la zone de notification.
+
+Six langues de plus : allemand, français, hébreu, malais, thaï et vietnamien. L'arabe et l'hébreu sont affichés en miroir.
+
+La fenêtre des paramètres a été repensée, et le menu de la zone de notification a des icônes et suit le thème.
+
+Corrigé : maintenir la touche lançait l'action deux fois. Corrigé : un lien de la fenêtre des paramètres était tronqué dans plusieurs langues.
+
+AntiPilot nécessite désormais Windows 11 version 24H2 (build 26100) ou ultérieure.
+
+[CopyrightTrademarkInformation]
+Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 et Microsoft Copilot sont des marques de Microsoft Corporation. AntiPilot n'est ni affilié à Microsoft ni approuvé par Microsoft.
+
+[Feature1]
+Associez la touche Copilot à n'importe quelle application installée, y compris celles du Microsoft Store
+
+[Feature2]
+Ou à un programme, un fichier, un dossier ou un lien, avec arguments et dossier de démarrage
+
+[Feature3]
+Ou envoyez un raccourci clavier : Ctrl+Maj+Échap, Win+V, Impr. écran, touches multimédias, F13 à F24
+
+[Feature4]
+Ou rendez-lui le rôle de la touche Menu, pour le menu contextuel de l'élément qui a le focus
+
+[Feature5]
+Ou ouvrez une palette de lancement rapide : tapez pour filtrer, 1 à 9 pour lancer, Échap pour fermer
+
+[Feature6]
+Donnez à deux appuis rapides, ou à un appui long, leur propre action
+
+[Feature7]
+Changez le rôle de la touche selon l'application au premier plan
+
+[Feature8]
+Met au premier plan une application déjà ouverte au lieu d'en lancer une seconde instance
+
+[Feature9]
+Répond aussi à Win+C, pour les claviers sans touche Copilot
+
+[Feature10]
+Rien ne tourne en arrière-plan : l'appui le lance, il agit, il se ferme
+
+[Feature11]
+Icône facultative dans la zone de notification, désactivée par défaut, avec lancement à l'ouverture de session
+
+[Feature12]
+Une fenêtre des paramètres dans l'esprit de Windows 11, à votre couleur d'accentuation
+
+[Feature13]
+Suit les thèmes clair et sombre de Windows, ou reste clair ou sombre si vous préférez
+
+[Feature14]
+Disponible en 19 langues ; suit par défaut la langue de Windows
+
+[Feature15]
+Sélecteur d'applications avec recherche et vraies icônes Windows
+
+[Feature16]
+Exportez et importez votre configuration pour la transporter d'un PC à l'autre
+
+[Feature17]
+Indique si la touche Copilot pointe actuellement vers AntiPilot, avec un lien vers ce réglage
+
+[Feature18]
+Open source, sous licence MIT
+
+[Feature19]
+Actions système : touches multimédias, couper le son ou le micro, verrouiller, capture d'écran, afficher le Bureau
+
+[Feature20]
+Lancez un programme en arrière-plan sans fenêtre ou en tant qu'administrateur
+
+[DesktopScreenshotCaption1]
+Choisissez ce que fait la touche Copilot : une application, un fichier ou un lien, un raccourci clavier ou la touche Menu.
+
+[DesktopScreenshotCaption2]
+Choisissez parmi toutes les applications du menu Démarrer, y compris celles du Microsoft Store.
+
+[DesktopScreenshotCaption3]
+Donnez à deux appuis rapides leur propre action, avec un délai que vous maîtrisez.
+
+[DesktopScreenshotCaption4]
+Changez le rôle de la touche selon l'application au premier plan.
+
+[DesktopScreenshotCaption5]
+Une palette de lancement rapide : tapez pour filtrer, appuyez sur 1 à 9 pour lancer une entrée.
+
+[DesktopScreenshotCaption6]
+Choisissez votre langue et votre thème, et transportez votre configuration d'un PC à l'autre.
+
+# Search terms are not translations of the English ones: they are what people type in French.
+
+[SearchTerm1]
+touche Copilot
+
+[SearchTerm2]
+changer touche Copilot
+
+[SearchTerm3]
+remapper touche Copilot
+
+[SearchTerm4]
+touche Menu
+
+[SearchTerm5]
+menu contextuel
+
+[SearchTerm6]
+désactiver Copilot
+
+[SearchTerm7]
+raccourci clavier

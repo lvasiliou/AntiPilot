@@ -1,0 +1,228 @@
+# Vietnamese. 0.6% of installs.
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = Không làm gì
+NoApp = (không có ứng dụng)
+NoAppChosen = (chưa chọn ứng dụng)
+Ok = OK
+Cancel = Hủy
+Save = Lưu
+Remove = Xóa
+Add = Thêm
+Close = Đóng
+Edit = Sửa
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = Phím Menu
+PaletteShort = Bảng khởi chạy nhanh
+HotkeyShort = Phím tắt
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = Quyết định phím Copilot (và Win+C) thực sự làm gì.
+OpenWindowsSettings = Mở Cài đặt Windows
+TabSinglePress = Nhấn một lần
+TabDoublePress = Nhấn hai lần
+TabPerApp = Theo ứng dụng
+TabPalette = Bảng
+TabGeneral = Chung
+GeneralGroupBehaviour = Khởi động và ngôn ngữ
+GeneralGroupTransfer = Tệp cài đặt
+GeneralGroupAbout = Giới thiệu
+OpenLogDescription = Mọi lần nhấn phím, và lý do của những gì không thành công
+TrayDescription = Một lối quay lại cửa sổ này mà không cần menu Bắt đầu
+DoThis = Làm việc này:
+TestIt = Thử
+OpenLog = Mở nhật ký
+About = Giới thiệu
+ImportExport = Nhập / xuất
+NothingHintTap = Phím không làm gì cả. Hãy chọn một mục ở trên.
+NothingHintDouble = Nhấn hai lần cũng giống như nhấn một lần.
+ShowTrayAndStart = Hiện biểu tượng khay và khởi động nó khi tôi đăng nhập
+TrayNeedsInstall = Biểu tượng khay khi đăng nhập (cần bản đã cài đặt)
+TrayBlocked = Biểu tượng khay khi đăng nhập (đã tắt trong Trình quản lý Tác vụ)
+SaveBeforeClosing = Lưu thay đổi trước khi đóng?
+CouldNotSave = Không thể lưu cài đặt.
+NothingConfiguredYet = Chưa có gì được thiết lập.
+MenuKeyTestHint = Hành động phím Menu chỉ thử được từ bàn phím: đóng cửa sổ này, chuyển sang một cửa sổ khác rồi nhấn phím.
+HotkeyTestHint = Phím tắt chỉ thử được từ bàn phím: đóng cửa sổ này, chuyển sang một cửa sổ khác rồi nhấn phím.
+Language = Ngôn ngữ
+LanguageSystem = Giống Windows
+LanguageRestartHint = Ngôn ngữ mới sẽ xuất hiện vào lần mở cửa sổ tiếp theo.
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = Bản dựng gỡ lỗi — Windows chỉ thấy bản MSIX đã cài đặt.
+StatusActive = Phím Copilot và Win+C chạy AntiPilot.
+StatusSearch = Phím Copilot đang mở Tìm kiếm — hãy chọn AntiPilot →
+StatusOtherApp = Phím Copilot đang mở một ứng dụng khác — hãy chọn AntiPilot →
+StatusDefault = Phím Copilot vẫn làm việc mặc định của nó →
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = Không làm gì
+ModeShellApp = Mở một ứng dụng đã cài đặt  (menu Bắt đầu hoặc Microsoft Store)
+ModeFile = Mở một chương trình, tệp, thư mục hoặc liên kết
+ModeMenuKey = Hoạt động như phím Menu  (phím menu ngữ cảnh cũ)
+ModeHotkey = Gửi một phím tắt
+ModePalette = Hiện bảng khởi chạy nhanh
+ChooseApp = Chọn ứng dụng…
+Browse = Duyệt…
+AppHint = Mọi thứ trong danh sách ứng dụng của menu Bắt đầu đều dùng được ở đây, kể cả ứng dụng Microsoft Store.
+FileCaptionPath = Chương trình, tệp, thư mục hoặc liên kết
+FileCaptionArgs = Đối số (tùy chọn)
+FileCaptionWorkDir = Bắt đầu trong (tùy chọn)
+FileHint = Các biến môi trường như %USERPROFILE% sẽ được mở rộng.
+FilePlaceholder = C:\Windows\System32\notepad.exe   hoặc   https://example.com
+FileDialogTitle = Chọn một chương trình hoặc tệp
+FileDialogFilter = Chương trình và lối tắt|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Tất cả tệp|*.*
+MenuKeyBody = Phím này gửi phím Menu (VK_APPS), nên menu ngữ cảnh của thứ đang được chọn sẽ mở ra — hệt như khi bấm chuột phải.
+ElevatedHint = Windows chặn đầu vào giả lập gửi tới các cửa sổ chạy với tư cách quản trị viên, nên việc này không có tác dụng khi một ứng dụng như vậy đang ở phía trước.
+PaletteBody = Phím này mở một danh sách nhỏ gồm các mục trong bảng của bạn. Gõ để lọc, nhấn 1-9 để chạy một mục, Esc để đóng.
+PaletteEmptyWarning = Bảng chưa có mục nào nên sẽ hiển thị các ứng dụng đã cài đặt. Hãy thêm mục của riêng bạn ở thẻ Bảng.
+WhenAlreadyRunning = Khi nó đang chạy sẵn:
+BehaviourAlways = Mở thêm một bản nữa
+BehaviourFocus = Đưa cửa sổ hiện có lên phía trước
+BehaviourToggle = Đưa nó lên phía trước, hoặc thu nhỏ nếu nó đã ở đó
+BehaviourHint = Để đưa cửa sổ hiện có lên phía trước, ứng dụng phải chạy bằng tài khoản của bạn, không phải với tư cách quản trị viên.
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = Phím tắt cần gửi
+HotkeyPlaceholder = Bấm vào đây rồi nhấn phím tắt
+HotkeyRecording = Nhấn phím tắt ngay bây giờ…
+HotkeyClear = Xóa
+HotkeyHint = Được gửi tới thứ đang được chọn. Chỉ riêng phím bổ trợ thì chưa phải là phím tắt — hãy thêm một phím thường.
+HotkeyPresets = Mẫu có sẵn:
+HotkeyInvalid = Đó không phải là phím tắt mà AntiPilot gửi được.
+PresetTaskManager = Trình quản lý Tác vụ
+PresetClipboard = Lịch sử bảng tạm
+PresetSnip = Cắt màn hình
+PresetExplorer = Trình khám phá Tệp
+PresetEmoji = Bảng biểu tượng cảm xúc
+PresetPrintScreen = Chụp màn hình
+PresetLock = Khóa máy tính
+PresetShowDesktop = Hiện màn hình nền
+PresetPlayPause = Phát / tạm dừng
+PresetMute = Tắt tiếng
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = Chọn một ứng dụng
+PickerSearch = Tìm ứng dụng
+PickerLoading = Đang đọc danh sách ứng dụng…
+PickerCount = {0} ứng dụng
+PickerNoMatch = Không có kết quả phù hợp.
+PickerColumnApp = Ứng dụng
+PickerSelect = Chọn
+PickerFailed = Không thể đọc danh sách ứng dụng đã cài đặt.
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = Giao cho phím một việc khác khi một ứng dụng cụ thể đang ở phía trước. Các quy tắc được thử từ trên xuống dưới; trường hợp không khớp quy tắc nào sẽ dùng hành động nhấn một lần.
+PerAppColumnApp = Khi ứng dụng này ở phía trước
+PerAppColumnAction = Phím làm việc này
+PerAppAdd = Thêm quy tắc…
+PerAppEditAction = Đổi hành động…
+PerAppProcess = Tên tiến trình
+PerAppProcessHint = Tên tệp thực thi, có hoặc không có .exe — ví dụ chrome hoặc devenv.
+PerAppPickRunning = Chọn một ứng dụng đang chạy…
+PerAppNoRules = Chưa có quy tắc nào. Phím làm cùng một việc ở mọi nơi.
+PerAppDuplicate = Đã có quy tắc cho ứng dụng đó.
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = Các mục được đưa ra khi một hành động được đặt là "Hiện bảng khởi chạy nhanh". Chín mục đầu tiên có thể chạy bằng cách nhấn 1-9.
+PaletteColumnLabel = Tên
+PaletteColumnAction = Chạy
+PaletteAdd = Thêm mục…
+PaletteMoveUp = Chuyển lên
+PaletteMoveDown = Chuyển xuống
+PaletteNoEntries = Chưa có mục nào.
+PaletteLabelCaption = Tên (tùy chọn)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = Tìm kiếm
+PaletteNoMatch = Không có kết quả phù hợp.
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = Đặt hành động riêng cho hai lần nhấn nhanh
+DoubleTapEnableDescription = Lần nhấn thứ hai trong khoảng thời gian bên dưới sẽ chạy hành động được đặt ở cuối trang này.
+DoubleTapCostWarning = Một lần nhấn phải chờ {0} ms để biết có lần nhấn thứ hai hay không, nên mỗi lần nhấn sẽ chậm đi chừng ấy. Hãy để tắt trừ khi bạn cần hành động thứ hai.
+DoubleTapWindow = Chờ lần nhấn thứ hai trong
+DoubleTapMilliseconds = {0} ms
+DoubleTapDisabledHint = Hai lần nhấn nhanh chỉ chạy hành động nhấn một lần hai lần.
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = Xuất cài đặt AntiPilot
+ImportTitle = Nhập cài đặt AntiPilot
+ConfigFilter = Cài đặt AntiPilot|*.json|Tất cả tệp|*.*
+ExportDone = Đã xuất cài đặt.
+ImportFailed = Tệp đó không phải là tệp cài đặt AntiPilot đọc được.
+ImportConfirm = Thay cài đặt hiện tại của bạn bằng cài đặt trong tệp này?
+ImportDone = Đã nhập cài đặt.
+ExportButton = Xuất…
+ImportButton = Nhập…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = Cài đặt…
+TrayRunAction = Chạy hành động của phím
+TrayRunNamed = Chạy: {0}
+TrayNothingConfigured = Chưa thiết lập gì
+TrayCustomiseKey = Tùy chỉnh phím Copilot trong Windows…
+TrayStartWithSignIn = Khởi động khi tôi đăng nhập
+TrayStartBlocked = Khởi động khi tôi đăng nhập (đã tắt trong Trình quản lý Tác vụ)
+TrayAbout = Giới thiệu về AntiPilot…
+TrayExit = Thoát
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = chưa được thiết lập
+TrayIntroTitle = AntiPilot đang ở khu vực thông báo
+TrayIntroBody = Windows ẩn các biểu tượng mới: bấm vào dấu ^ cạnh đồng hồ rồi kéo AntiPilot lên thanh tác vụ để nó luôn hiển thị.
+TrayMenuKeyOnly = Hành động phím Menu chỉ có ý nghĩa khi bạn tự nhấn phím.
+TrayStartupBlockedBody = Windows ghi nhớ rằng mục này đã bị tắt trong Trình quản lý Tác vụ, và chỉ bạn mới bật lại được: Trình quản lý Tác vụ → Ứng dụng khởi động → "AntiPilot tray icon".
+TrayStartupFailed = Windows không cho bật tác vụ khởi động.
+TrayCouldNotStart = Không thể khởi động biểu tượng khay.
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot không thể chạy hành động
+ActionFailedBody = {0}
+TargetMissingApp = Ứng dụng đó không còn được cài đặt.
+TargetMissingFile = Tệp hoặc thư mục đó không còn ở đó.
+ValidationTitle = Kiểm tra mục này trước khi lưu
+ValidationContinue = Vẫn lưu
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = Giới thiệu về AntiPilot
+AboutVersion = Phiên bản {0}
+AboutVersionUnknown = Không rõ phiên bản
+AboutUnpackaged = Đang chạy không đóng gói
+AboutTagline = Khiến phím Copilot mở ứng dụng bạn chọn, gửi một phím tắt, hoặc hoạt động như phím Menu.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Nhấn giữ
+LongPressEnable = Đặt hành động riêng cho việc giữ phím
+LongPressEnableDescription = Giữ phím trong khoảng thời gian bên dưới sẽ chạy hành động được đặt ở cuối trang này.
+LongPressCostWarning = Giờ đây một lần nhấn ngắn sẽ có tác dụng khi bạn nhả phím thay vì khi bạn nhấn, nên có thể hơi chậm hơn một chút. Hãy để tắt trừ khi bạn cần hành động nhấn giữ.
+LongPressThreshold = Tính là nhấn giữ sau
+LongPressDisabledHint = Giữ phím cũng giống như nhấn phím.
+NothingHintLong = Nhấn giữ cũng giống như nhấn ngắn.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Làm một việc trong Windows
+SystemCaption = Việc cần làm
+SystemPlayPause = Phát hoặc tạm dừng phương tiện
+SystemNextTrack = Bài tiếp theo
+SystemPreviousTrack = Bài trước
+SystemMuteSound = Tắt hoặc bật tiếng
+SystemMuteMicrophone = Tắt hoặc bật micrô
+SystemLock = Khóa máy tính
+SystemScreenshot = Chụp ảnh màn hình
+SystemShowDesktop = Hiện màn hình nền
+SystemHint = Các hành động này tác động lên chính Windows, bất kể ứng dụng nào đang ở phía trước.
+MicMuted = Đã tắt micrô
+MicUnmuted = Đã bật micrô
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Chạy ẩn, không có cửa sổ
+FileRunAsAdmin = Chạy với tư cách quản trị viên
+PaletteMostUsed = Dùng nhiều nhất lên trước
+PaletteMostUsedDescription = Các mục bạn chạy thường xuyên nhất sẽ chuyển lên đầu, và các số đi theo chúng.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Chủ đề
+ThemeLight = Sáng
+ThemeDark = Tối

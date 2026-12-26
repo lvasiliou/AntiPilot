@@ -67,7 +67,7 @@ FileDialogFilter = 程序和快捷方式|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|所
 MenuKeyBody = 此键会发送菜单键 (VK_APPS)，因此会打开当前焦点所在位置的上下文菜单，与右键单击完全一样。
 ElevatedHint = Windows 会阻止发往以管理员身份运行的窗口的模拟输入，因此当此类窗口位于前台时不会有任何反应。
 PaletteBody = 此键会打开一个包含面板条目的小列表。输入可筛选，按 1-9 可运行条目，按 Esc 可关闭。
-PaletteEmptyWarning = 面板中还没有条目。请在“面板”选项卡中添加。
+PaletteEmptyWarning = 面板中还没有条目，因此会显示已安装的应用。请在“面板”选项卡中添加自己的条目。
 WhenAlreadyRunning = 当它已在运行时：
 BehaviourAlways = 再启动一个副本
 BehaviourFocus = 将现有窗口置于前台
@@ -179,3 +179,38 @@ GeneralGroupAbout = 关于
 OpenLogDescription = 每一次按键，以及失败的原因
 TrayDescription = 无需经过“开始”菜单即可回到此窗口的方式
 DoubleTapEnableDescription = 在下方时间窗口内按下的第二次会执行本页底部设置的操作。
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = 长按
+LongPressEnable = 为长按按键设置单独的操作
+LongPressEnableDescription = 按住按键达到下面的时间后，将运行本页底部设置的操作。
+LongPressCostWarning = 短按现在会在松开按键时而不是按下时生效，因此可能感觉稍慢。除非需要长按操作，否则请保持关闭。
+LongPressThreshold = 按住多久算作长按
+LongPressDisabledHint = 长按按键与按一下的效果相同。
+NothingHintLong = 长按与短按的效果相同。
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = 执行 Windows 操作
+SystemCaption = 要执行的操作
+SystemPlayPause = 播放或暂停媒体
+SystemNextTrack = 下一曲
+SystemPreviousTrack = 上一曲
+SystemMuteSound = 静音或取消静音
+SystemMuteMicrophone = 麦克风静音或取消静音
+SystemLock = 锁定电脑
+SystemScreenshot = 截取屏幕截图
+SystemShowDesktop = 显示桌面
+SystemHint = 无论哪个应用在前台，这些操作都作用于 Windows 本身。
+MicMuted = 麦克风已静音
+MicUnmuted = 麦克风已开启
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = 隐藏运行，不显示窗口
+FileRunAsAdmin = 以管理员身份运行
+PaletteMostUsed = 最常用的排在前面
+PaletteMostUsedDescription = 你最常运行的条目会移到顶部，编号也随之变化。
+
+# ---- theme -------------------------------------------------------------------
+Theme = 主题
+ThemeLight = 浅色
+ThemeDark = 深色

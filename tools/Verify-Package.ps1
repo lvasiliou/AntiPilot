@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-    Reports what is actually inside an AntiPilot package: version, languages, and which features
-    the binary contains.
+    Reports what is actually inside an AntiPilot package: version, languages, and whether the
+    executables its manifest names are really there.
 
 .DESCRIPTION
     "Is this the build I think it is?" is a question that comes up every release and is miserable
@@ -25,53 +25,37 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-# Types that only exist in a given release. Absence is the useful signal: it says the binary
-# predates that work, whatever the version number claims.
-$markers = [ordered]@{
-    'HotkeyDefinition'  = 'keyboard shortcut action'
-    'TapCoordinator'    = 'double press'
-    'WindowFinder'      = 'launch-or-focus and per-app rules'
-    'AccentFromPalette' = 'accent colour fix (RGBA)'
-    'OutcomeFor'        = 'issue #1 fix: Nothing does nothing'
-    'ShowFailure'       = 'entry points the native key path delegates to (--palette, --notify)'
+# Both halves have to be there and the manifest has to point at them: an entry naming an exe that is
+# not in the package is a dead key or a dead Start menu tile, and the key entry naming AntiPilot.exe
+# is a key press that pays for a window it never shows.
+$expected = [ordered]@{
+    'AntiPilot' = 'AntiPilot.Key.exe'
+    'Settings'  = 'AntiPilot.exe'
+    'Tray'      = 'AntiPilot.exe'
 }
 
-# The key press starts AntiPilot.Key.exe, not the .NET executable, and the two halves have to
-# agree: a package with the manifest pointing at an exe that is not in it is a dead key, and one
-# with the exe but a manifest still naming AntiPilot.exe is the old 100 ms key path shipped again.
-function Show-KeyPath([bool]$exePresent, [long]$exeBytes, [string]$manifestTarget) {
-    $ok = $exePresent -and $manifestTarget -eq 'AntiPilot.Key.exe'
-    $mark = if ($ok) { 'yes' } else { 'NO ' }
-    $colour = if ($ok) { 'Green' } else { 'Red' }
-    $detail = if ($exePresent) { "AntiPilot.Key.exe present ($([math]::Round($exeBytes / 1KB)) KB), manifest key entry -> $manifestTarget" }
-              else { "AntiPilot.Key.exe missing, manifest key entry -> $manifestTarget" }
-    Write-Host ("      {0}  native key path: {1}" -f $mark, $detail) -ForegroundColor $colour
-}
+# Leftovers of the C++ and .NET builds. Any of them in a package means it was staged over an old
+# layout, and is carrying megabytes nothing loads.
+$stale = 'AntiPilot.dll', 'AntiPilot.Shell.exe', 'MainWindow.xbf', 'coreclr.dll', 'hostfxr.dll'
 
-function Get-KeyEntryTarget([xml]$manifest) {
-    $entry = @($manifest.Package.Applications.Application) | Where-Object { $_.Id -eq 'AntiPilot' } | Select-Object -First 1
-    if ($entry) { return [string]$entry.Executable }
-    return '(no AntiPilot entry)'
-}
+function Show-Entries([xml]$manifest, [scriptblock]$sizeOf, [scriptblock]$exists) {
+    foreach ($id in $expected.Keys) {
+        $entry = @($manifest.Package.Applications.Application) | Where-Object { $_.Id -eq $id } | Select-Object -First 1
+        $target = if ($entry) { [string]$entry.Executable } else { '(no entry)' }
+        $present = & $exists $target
+        $ok = $present -and $target -eq $expected[$id]
+        $detail = if ($present) { "$target ($([math]::Round((& $sizeOf $target) / 1KB)) KB)" } else { "$target, which is missing" }
+        Write-Host ("      {0}  {1,-9} -> {2}" -f $(if ($ok) { 'yes' } else { 'NO ' }), $id, $detail) -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
+    }
 
-# The WinUI 3 shell ships as a second window executable with its compiled XAML beside it. A manifest
-# entry pointing at an exe that is not there is a dead Start menu tile; the exe without its .xbf is a
-# window that dies before it opens.
-function Show-Shell([bool]$exePresent, [long]$exeBytes, [bool]$xamlPresent, [string]$manifestTarget) {
-    $ok = $exePresent -and $xamlPresent -and $manifestTarget -eq 'AntiPilot.Shell.exe'
-    $mark = if ($ok) { 'yes' } else { 'NO ' }
-    $colour = if ($ok) { 'Green' } else { 'Red' }
-    $parts = @()
-    $parts += if ($exePresent) { "AntiPilot.Shell.exe present ($([math]::Round($exeBytes / 1KB)) KB)" } else { 'AntiPilot.Shell.exe missing' }
-    $parts += if ($xamlPresent) { 'compiled XAML present' } else { 'compiled XAML missing' }
-    $parts += "manifest Settings entry -> $manifestTarget"
-    Write-Host ("      {0}  WinUI 3 shell: {1}" -f $mark, ($parts -join ', ')) -ForegroundColor $colour
-}
+    $runtime = @($manifest.Package.Dependencies.PackageDependency) | Where-Object { $_.Name -like 'Microsoft.WindowsAppRuntime.*' } | Select-Object -First 1
+    $text = if ($runtime) { "$($runtime.Name) $($runtime.MinVersion) or later" } else { 'not declared: WinUI will not load from a clean Store install' }
+    Write-Host ("      {0}  WinUI runtime: {1}" -f $(if ($runtime) { 'yes' } else { 'NO ' }), $text) -ForegroundColor $(if ($runtime) { 'Green' } else { 'Red' })
 
-function Get-ShellEntryTarget([xml]$manifest) {
-    $entry = @($manifest.Package.Applications.Application) | Where-Object { $_.Id -eq 'Settings' } | Select-Object -First 1
-    if ($entry) { return [string]$entry.Executable }
-    return '(no Settings entry)'
+    $found = @($stale | Where-Object { & $exists $_ })
+    if ($found.Count -gt 0) {
+        Write-Host ("      NO   leftovers of the old build: {0}" -f ($found -join ', ')) -ForegroundColor Red
+    }
 }
 
 function Show-Payload([string]$msix, [string]$label) {
@@ -88,31 +72,11 @@ function Show-Payload([string]$msix, [string]$label) {
         Write-Host "    Version   : $($id.Version)"
         Write-Host "    Arch      : $($id.ProcessorArchitecture)"
         Write-Host "    Languages : $(($xml.Package.Resources.Resource.Language) -join ', ')"
-
-        $dll = $zip.Entries | Where-Object { $_.FullName -eq 'AntiPilot.dll' }
-        if (-not $dll) { Write-Host "    AntiPilot.dll not found" -ForegroundColor Red; return }
-
-        $stream = $dll.Open()
-        $memory = New-Object IO.MemoryStream
-        $stream.CopyTo($memory)
-        $stream.Dispose()
-        $text = [Text.Encoding]::UTF8.GetString($memory.ToArray())
-        $memory.Dispose()
-
         Write-Host "    Contains:"
-        foreach ($m in $markers.Keys) {
-            $present = $text -like "*$m*"
-            $mark = if ($present) { 'yes' } else { 'NO ' }
-            $colour = if ($present) { 'Green' } else { 'Red' }
-            Write-Host ("      {0}  {1}" -f $mark, $markers[$m]) -ForegroundColor $colour
-        }
 
-        $keyExe = $zip.Entries | Where-Object { $_.FullName -eq 'AntiPilot.Key.exe' }
-        Show-KeyPath ($null -ne $keyExe) $(if ($keyExe) { $keyExe.Length } else { 0 }) (Get-KeyEntryTarget $xml)
-
-        $shellExe = $zip.Entries | Where-Object { $_.FullName -eq 'AntiPilot.Shell.exe' }
-        $shellXaml = $zip.Entries | Where-Object { $_.FullName -eq 'MainWindow.xbf' }
-        Show-Shell ($null -ne $shellExe) $(if ($shellExe) { $shellExe.Length } else { 0 }) ($null -ne $shellXaml) (Get-ShellEntryTarget $xml)
+        $entries = @{}
+        foreach ($entry in $zip.Entries) { $entries[$entry.FullName] = $entry.Length }
+        Show-Entries $xml { param($name) $entries[$name] } { param($name) $entries.ContainsKey($name) }
     }
     finally { $zip.Dispose() }
 }
@@ -159,24 +123,8 @@ foreach ($p in $installed) {
     Write-Host "    Signature : $($p.SignatureKind)   (Store = came from the Store)"
     Write-Host "    Installed : $($p.InstallDate)"
 
-    $dll = Join-Path $p.InstallLocation 'AntiPilot.dll'
-    if (-not (Test-Path $dll)) { Write-Host "    AntiPilot.dll not found" -ForegroundColor Red; continue }
-
-    $text = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($dll))
     Write-Host "    Contains:"
-    foreach ($m in $markers.Keys) {
-        $present = $text -like "*$m*"
-        $mark = if ($present) { 'yes' } else { 'NO ' }
-        $colour = if ($present) { 'Green' } else { 'Red' }
-        Write-Host ("      {0}  {1}" -f $mark, $markers[$m]) -ForegroundColor $colour
-    }
-
-    $keyExePath = Join-Path $p.InstallLocation 'AntiPilot.Key.exe'
-    $installedManifest = [xml](Get-Content (Join-Path $p.InstallLocation 'AppxManifest.xml') -Raw)
-    $keyBytes = if (Test-Path $keyExePath) { (Get-Item $keyExePath).Length } else { 0 }
-    Show-KeyPath (Test-Path $keyExePath) $keyBytes (Get-KeyEntryTarget $installedManifest)
-
-    $shellExePath = Join-Path $p.InstallLocation 'AntiPilot.Shell.exe'
-    $shellBytes = if (Test-Path $shellExePath) { (Get-Item $shellExePath).Length } else { 0 }
-    Show-Shell (Test-Path $shellExePath) $shellBytes (Test-Path (Join-Path $p.InstallLocation 'MainWindow.xbf')) (Get-ShellEntryTarget $installedManifest)
+    $location = $p.InstallLocation
+    $installedManifest = [xml](Get-Content (Join-Path $location 'AppxManifest.xml') -Raw)
+    Show-Entries $installedManifest { param($name) (Get-Item (Join-Path $location $name)).Length } { param($name) Test-Path (Join-Path $location $name) }
 }

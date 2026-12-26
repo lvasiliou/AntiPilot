@@ -1,7 +1,7 @@
 # Brazilian Portuguese listing copy. 3.2% of installs.
 
 [ShortDescription]
-Faça a tecla Copilot fazer algo que você realmente queira. Aponte-a para qualquer aplicativo instalado, um programa, arquivo, pasta ou link, um atalho de teclado à sua escolha, ou devolva a ela o papel da tecla Menu que os teclados perderam. Dois toques rápidos podem fazer algo diferente de um só, e a tecla pode mudar de função conforme o aplicativo que estiver na frente. Nada fica rodando em segundo plano: um toque abre o AntiPilot, ele faz aquela única coisa e encerra.
+Faça a tecla Copilot fazer algo que você realmente queira. Aponte-a para qualquer aplicativo instalado, um programa, arquivo, pasta ou link, um atalho de teclado à sua escolha, ou devolva a ela o papel da tecla Menu que os teclados perderam. Dois toques rápidos ou um toque longo podem fazer algo diferente de um só, e a tecla pode mudar de função conforme o aplicativo que estiver na frente. Nada fica rodando em segundo plano: um toque abre o AntiPilot, ele faz aquela única coisa e encerra.
 
 [Description]
 Sua tecla Copilot. Seu aplicativo.
@@ -22,24 +22,29 @@ Qualquer combinação, para o que você estiver usando: Ctrl+Shift+Esc para o Ge
 FUNCIONAR COMO A TECLA MENU
 A tecla de menu de contexto que sumiu dos teclados modernos. O AntiPilot envia a tecla de verdade, então o menu de contexto abre para o que estiver em foco, exatamente como um clique com o botão direito.
 
+FAZER ALGO DO SISTEMA
+Reproduzir ou pausar, faixa seguinte ou anterior, silenciar o som, silenciar o microfone, bloquear o PC, fazer uma captura de tela ou mostrar a área de trabalho.
+
 ABRIR UMA PALETA DE ACESSO RÁPIDO
-Uma lista curta, pensada para o teclado, com as coisas que você mais usa. Digite para filtrar, pressione de 1 a 9 para executar uma entrada na hora, Esc para fechar. A ação é executada depois que a paleta fecha, então um atalho chega na janela que você estava realmente usando.
+Uma lista curta, pensada para o teclado, com as coisas que você mais usa. Digite para filtrar, pressione de 1 a 9 para executar uma entrada na hora, Esc para fechar. Se nada na sua lista corresponder, ela busca nos seus aplicativos instalados, então funciona como um inicializador antes mesmo de você adicionar qualquer coisa. Ela pode manter no topo as entradas que você mais usa. A ação é executada depois que a paleta fecha, então um atalho chega na janela que você estava realmente usando.
 
 UMA TECLA, MAIS DE UMA FUNÇÃO
 
 Dois toques rápidos podem executar uma ação diferente de um único toque: uma segunda função na mesma tecla, ao custo de uma breve espera enquanto o AntiPilot descobre qual você quis dizer. Vem desativado e a espera é ajustável, porque esse atraso é real e a escolha de aceitá-lo é sua.
 
+Um toque longo também pode ter sua própria ação. Também vem desativado: com ele ativado, um toque curto age quando você solta a tecla, e não quando a pressiona.
+
 Regras também podem mudar o que a tecla faz conforme o aplicativo que estiver na frente: a tecla Menu dentro do seu editor, um atalho dentro do navegador, seu aplicativo de sempre no resto.
 
 FORA DO SEU CAMINHO
 
-Um toque abre o AntiPilot, ele faz aquela única coisa e encerra. Nada fica na memória esperando uma tecla, e nenhuma janela aparece a menos que você ainda não tenha configurado nada. Se preferir tê-lo por perto, uma chave coloca um ícone na área de notificação e o traz de volta ao entrar. Vem desativada.
+Um toque abre o AntiPilot, ele faz aquela única coisa e encerra. Nada fica na memória esperando uma tecla, e nenhuma janela aparece a menos que você ainda não tenha configurado nada. Se preferir tê-lo por perto, uma chave coloca um ícone na área de notificação e o traz de volta ao entrar; um clique nele abre a paleta. Vem desativada.
 
-A janela de configurações foi feita para combinar com o Windows 11: navegação à esquerda, cartões de ajustes e a sua própria cor de destaque. Ela acompanha os temas claro e escuro conforme você troca, mostra num relance se a tecla está apontada para o AntiPilot e leva direto à página do Windows onde isso é definido. Sua configuração pode ser exportada para um arquivo e importada em outro PC.
+A janela de configurações foi feita para combinar com o Windows 11: navegação à esquerda, cartões de ajustes e a sua própria cor de destaque. Ela acompanha os temas claro e escuro conforme você troca, ou fica no claro ou no escuro se você preferir, mostra num relance se a tecla está apontada para o AntiPilot e leva direto à página do Windows onde isso é definido. Sua configuração pode ser exportada para um arquivo e importada em outro PC.
 
 NO SEU IDIOMA
 
-Inglês, russo, espanhol, chinês simplificado e tradicional, português do Brasil, turco, japonês, coreano, árabe, indonésio, grego e ucraniano. O AntiPilot segue o idioma do Windows por padrão e, em árabe, espelha a janela inteira em vez de apenas traduzir o texto.
+Inglês, russo, espanhol, chinês simplificado e tradicional, português do Brasil, turco, japonês, coreano, árabe, indonésio, grego, ucraniano, alemão, francês, hebraico, malaio, tailandês e vietnamita. O AntiPilot segue o idioma do Windows por padrão e, em árabe e hebraico, espelha a janela inteira em vez de apenas traduzir o texto.
 
 FUNCIONA COM WIN+C TAMBÉM
 
@@ -51,7 +56,7 @@ Licenciado sob MIT. O texto completo da licença vem no aplicativo, em Sobre.
 
 REQUISITOS
 
-Windows 11, build 22621 ou mais recente. Selecione o AntiPilot uma vez em Configurações > Bluetooth e dispositivos > Teclado > Atalhos e teclas de atalho > Personalizar a tecla Copilot no teclado > Personalizado.
+Windows 11 versão 24H2 (build 26100) ou mais recente. Selecione o AntiPilot uma vez em Configurações > Bluetooth e dispositivos > Teclado > Atalhos e teclas de atalho > Personalizar a tecla Copilot no teclado > Personalizado.
 
 BOM SABER
 
@@ -60,17 +65,26 @@ O Windows bloqueia teclas simuladas destinadas a janelas executadas como adminis
 O AntiPilot muda apenas o que a tecla Copilot abre. Ele não remapeia outras teclas e não remove o Copilot do seu PC.
 
 [ReleaseNotes]
-A tecla ficou mais rápida. Um toque agora inicia um pequeno programa nativo em vez do runtime .NET: cerca de 50 milissegundos da tecla até a ação, em vez de 130, medidos no caminho que o Windows realmente percorre. Tudo o que precisa de uma janela - a paleta, a janela de configurações na primeira execução, um aviso quando uma ação falha - continua lá, só que é iniciado apenas quando necessário.
+A versão 2 foi reescrita do zero. O AntiPilot está menor, cerca de 5 MB para baixar, e faz mais.
 
-A paleta de acesso rápido é nova: uma janela acrílica com cantos arredondados, o ícone real de cada aplicativo, programa, pasta ou link, linhas mais espaçosas que dizem o que cada entrada executa e um campo de pesquisa de verdade. Digitar filtra; 1-9 executam uma entrada na hora enquanto a pesquisa está vazia.
+Toque longo: segurar a tecla pode executar sua própria ação, ao lado do toque único e do duplo. Vem desativado, porque com ele ativado um toque curto age quando você solta a tecla.
 
-Corrigido: a página Paleta nas configurações abria vazia mesmo com entradas salvas. Nada se perdia, mas elas não podiam ser vistas nem editadas até que outra fosse adicionada.
+Ações do sistema: reproduzir ou pausar, faixa seguinte e anterior, silenciar o som, silenciar o microfone, bloquear o PC, fazer uma captura de tela, mostrar a área de trabalho.
 
-Corrigido: todos os ícones de aplicativos apareciam de cabeça para baixo - no seletor de aplicativos desde a primeira versão e na nova paleta. Uma calculadora invertida ainda parece uma calculadora; um lobo, não.
+A paleta agora busca nos seus aplicativos instalados quando nada na sua lista corresponde, mostra o ícone real de arquivos, pastas e links e pode manter no topo as entradas que você mais usa. Um clique no ícone da área de notificação a abre.
 
-O AntiPilot não se oferece mais no seletor de aplicativos. Apontar a tecla para o AntiPilot só iniciaria o AntiPilot.
+Um programa ou arquivo pode ser iniciado oculto, como administrador ou ambos.
 
-Corrigido: com o ícone da área de notificação ativado, cada atualização do AntiPilot travava por 30 segundos enquanto o Windows esperava o ícone fechar, e depois o marcava como sem resposta. Agora o ícone fecha quando solicitado.
+Tema: o mesmo do Windows, claro ou escuro, para a janela de configurações, a paleta e o menu da área de notificação.
+
+Mais seis idiomas: alemão, francês, hebraico, malaio, tailandês e vietnamita. Árabe e hebraico são espelhados.
+
+A janela de configurações foi redesenhada, e o menu da área de notificação tem ícones e acompanha o tema.
+
+Corrigido: segurar a tecla executava a ação duas vezes. Corrigido: um link na janela de configurações ficava cortado em vários idiomas.
+
+O AntiPilot agora requer o Windows 11 versão 24H2 (build 26100) ou mais recente.
+
 [CopyrightTrademarkInformation]
 Copyright (c) 2026 Lambros Vasiliou. Windows, Windows 11 e Microsoft Copilot são marcas da Microsoft Corporation. O AntiPilot não é afiliado à Microsoft nem endossado por ela.
 
@@ -90,7 +104,7 @@ Ou devolva a ela o papel da tecla Menu, para o menu de contexto do que estiver e
 Ou abra uma paleta de acesso rápido: digite para filtrar, de 1 a 9 para executar, Esc para fechar
 
 [Feature6]
-Dê aos dois toques rápidos uma ação própria, separada do toque único
+Dê aos dois toques rápidos, ou a um toque longo, uma ação própria
 
 [Feature7]
 Mude o que a tecla faz conforme o aplicativo que estiver na frente
@@ -111,10 +125,10 @@ Nada roda em segundo plano: o toque abre, ele age e encerra
 Uma janela de configurações no estilo do Windows 11, na sua cor de destaque
 
 [Feature13]
-Acompanha o tema claro e escuro do Windows, e se ajusta quando você troca
+Acompanha o tema claro e escuro do Windows, ou fica no claro ou no escuro se você preferir
 
 [Feature14]
-Disponível em 13 idiomas, seguindo o idioma do Windows por padrão
+Disponível em 19 idiomas, seguindo o idioma do Windows por padrão
 
 [Feature15]
 Seletor de aplicativos com busca e ícones reais do Windows
@@ -127,6 +141,12 @@ Mostra se a tecla Copilot aponta para o AntiPilot e leva a esse ajuste
 
 [Feature18]
 Código aberto, licenciado sob MIT
+
+[Feature19]
+Ações do sistema: teclas de mídia, silenciar som ou microfone, bloquear, captura de tela, mostrar a área de trabalho
+
+[Feature20]
+Inicie um programa oculto ou como administrador
 
 [DesktopScreenshotCaption1]
 Escolha o que a tecla Copilot faz: um aplicativo, um arquivo ou link, um atalho ou a tecla Menu.
@@ -144,7 +164,7 @@ Mude o que a tecla faz conforme o aplicativo que estiver na frente.
 Uma paleta de acesso rápido: digite para filtrar, pressione de 1 a 9 para executar.
 
 [DesktopScreenshotCaption6]
-Ícone opcional na área de notificação e uma chave para trazê-lo de volta ao entrar.
+Escolha seu idioma e tema, e leve sua configuração de um PC a outro.
 
 [SearchTerm1]
 tecla Copilot

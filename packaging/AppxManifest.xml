@@ -21,23 +21,30 @@
   </Properties>
 
   <Dependencies>
-    <!-- Copilot hardware key providers are supported from build 22621 onwards. -->
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26200.0" />
     <!--
-      For AntiPilot.Shell.exe, the WinUI 3 window. The Store installs both alongside the app;
-      a sideload needs them present already, which any machine with a WinUI 3 app on it has.
-      The versions are the ones the Windows App SDK 1.7 build writes into its own manifest.
+      Windows 11 24H2 (build 26100) and later: the oldest release Microsoft still services, as
+      25H2, 26H1 and 26H2 on every edition and as 24H2 on Enterprise, Education and LTSC 2024.
+      22H2 and 23H2, which the key itself would work on, are past their end of updates. 24H2
+      Home and Pro are too, but share their build number with the LTSC release and cannot be
+      told apart here.
     -->
-    <PackageDependency Name="Microsoft.WindowsAppRuntime.1.7" MinVersion="7000.522.1444.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
-    <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop" MinVersion="14.0.33728.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.26100.0" MaxVersionTested="10.0.26300.0" />
+    <!--
+      WinUI, for every window AntiPilot.exe shows. The Store installs it alongside the app; a
+      sideload needs it present already, which any machine with a current WinUI 3 app on it has.
+      The minimum is the newest patch of the one line Microsoft still services (2.0, patched to
+      2.7.2); windows-reactor itself would attach to 2.6.4. Both executables link the C runtime
+      statically, so there is no VCLibs dependency.
+    -->
+    <PackageDependency Name="Microsoft.WindowsAppRuntime.2" MinVersion="2.7.2.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
   </Dependencies>
 
   <!--
     The languages the UI is actually translated into, in descending order of Store installs, which
     is what picked them: together they cover about 97% of acquisitions. The first entry is the
-    fallback for everything not listed. Each one needs a tools\strings\<tag>.txt, an entry in
-    SatelliteResourceLanguages in AntiPilot.csproj, and a place in the makepri qualifier list in
-    build.ps1 — miss any of the three and the language silently disappears from the package.
+    fallback for everything not listed. Each one needs a tools\strings\<tag>.txt, a line in
+    LANGUAGES in crates\app\src\strings.rs, and a place in the makepri qualifier list in
+    build.ps1; miss any of the three and the language silently disappears from the package.
   -->
   <Resources>
     <Resource Language="en-us" />
@@ -53,23 +60,30 @@
     <Resource Language="zh-Hant" />
     <Resource Language="el" />
     <Resource Language="uk" />
+    <Resource Language="ms" />
+    <Resource Language="th" />
+    <Resource Language="vi" />
+    <Resource Language="de" />
+    <Resource Language="he" />
+    <Resource Language="fr" />
   </Resources>
 
   <!--
-    Three entry points, three executables. Windows launches a Copilot key provider by AUMID with no
-    command line, so the .NET executable works out what it was started for from
+    Three entry points, two executables, both Rust. Windows launches a Copilot key provider by
+    AUMID with no command line, so AntiPilot.exe works out what it was started for from
     GetCurrentApplicationUserModelId().
-      AntiPilot  - the key target; carries out the configured action. This one is the native
-                   AntiPilot.Key.exe, because Windows starts a fresh process for every press and
-                   a .NET runtime start on each of them was most of what the user waited for. It
-                   hands anything that needs a window back to AntiPilot.exe.
+      AntiPilot  - the key target; carries out the configured action. This is AntiPilot.Key.exe,
+                   which shows no window and links nothing but the system, because Windows starts
+                   a fresh process for every press and whatever that process costs to start is
+                   paid on every one of them. It hands anything that needs a window to
+                   AntiPilot.exe.
                    MUST stay in the app list: hiding it with AppListEntry="none" also drops it
                    from the "Customize Copilot key" picker in Settings, even though the app
                    extension is still registered and the already-stored choice keeps working.
                    Tested the hard way.
-      Settings   - opens the settings window: AntiPilot.Shell.exe, C++ WinUI 3
+      Settings   - opens the settings window (AntiPilot.exe, WinUI 3 through windows-reactor)
       Tray       - hidden entry, target of the sign-in shortcut, owns the notification-area icon
-                   (AntiPilot.exe, .NET, which also hosts the palette and failure balloons)
+                   (AntiPilot.exe again, which also hosts the palette and failure notifications)
   -->
   <Applications>
     <Application Id="AntiPilot" Executable="AntiPilot.Key.exe" EntryPoint="Windows.FullTrustApplication">
@@ -112,7 +126,7 @@
       </Extensions>
     </Application>
 
-    <Application Id="Settings" Executable="AntiPilot.Shell.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="Settings" Executable="AntiPilot.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="AntiPilot Settings"
         Description="Choose what the Copilot key and Win+C do: launch an app, a file or a link, or act as the Menu key."
@@ -139,7 +153,7 @@
         No windows.startupTask extension here on purpose. StartupTask.GetAsync resolves the task
         against the running <Application> entry, so the settings window (entry "Settings") could
         never see a task declared on this one. AntiPilot writes a Startup-folder shortcut instead —
-        see TrayStartup.cs — which every entry point can read and write.
+        see crates\app\src\startup.rs — which every entry point can read and write.
       -->
     </Application>
   </Applications>

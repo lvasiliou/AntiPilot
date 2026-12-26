@@ -67,7 +67,7 @@ FileDialogFilter = Programas e atalhos|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Todos
 MenuKeyBody = A tecla envia a tecla Menu (VK_APPS), então abre o menu de contexto do que estiver em foco — exatamente como um clique com o botão direito.
 ElevatedHint = O Windows bloqueia entrada sintética destinada a janelas executadas como administrador, então isso não faz nada enquanto uma delas estiver em primeiro plano.
 PaletteBody = A tecla abre uma pequena lista com as entradas da sua paleta. Digite para filtrar, pressione 1-9 para executar uma entrada e Esc para dispensar.
-PaletteEmptyWarning = A paleta ainda não tem entradas. Adicione algumas na aba Paleta.
+PaletteEmptyWarning = A paleta ainda não tem entradas, então mostra seus aplicativos instalados. Adicione as suas na aba Paleta.
 WhenAlreadyRunning = Quando já estiver em execução:
 BehaviourAlways = Abrir outra cópia
 BehaviourFocus = Trazer a janela existente para a frente
@@ -179,3 +179,38 @@ GeneralGroupAbout = Sobre
 OpenLogDescription = Cada toque na tecla, e por que algo falhou
 TrayDescription = Um jeito de voltar a esta janela sem passar pelo menu Iniciar
 DoubleTapEnableDescription = Um segundo toque dentro da janela abaixo executa a ação definida no fim desta página.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Toque longo
+LongPressEnable = Dar uma ação própria ao manter a tecla pressionada
+LongPressEnableDescription = Manter a tecla pressionada pelo tempo abaixo executa a ação definida no fim desta página.
+LongPressCostWarning = Um toque curto agora age quando você solta a tecla, e não quando a pressiona, então pode parecer um pouco mais lento. Deixe desativado, a menos que queira a ação de manter pressionada.
+LongPressThreshold = Contar como toque longo após
+LongPressDisabledHint = Manter a tecla pressionada faz o mesmo que pressioná-la.
+NothingHintLong = Um toque longo faz o mesmo que um curto.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Fazer algo no Windows
+SystemCaption = O que fazer
+SystemPlayPause = Reproduzir ou pausar mídia
+SystemNextTrack = Próxima faixa
+SystemPreviousTrack = Faixa anterior
+SystemMuteSound = Ativar ou desativar o som
+SystemMuteMicrophone = Ativar ou desativar o microfone
+SystemLock = Bloquear o computador
+SystemScreenshot = Fazer uma captura de tela
+SystemShowDesktop = Mostrar a área de trabalho
+SystemHint = Estas ações atuam no próprio Windows, seja qual for o aplicativo em primeiro plano.
+MicMuted = Microfone desativado
+MicUnmuted = Microfone ativado
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Executar oculto, sem janela
+FileRunAsAdmin = Executar como administrador
+PaletteMostUsed = Mais usados primeiro
+PaletteMostUsedDescription = As entradas que você mais executa sobem para o topo, e os números as acompanham.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Tema
+ThemeLight = Claro
+ThemeDark = Escuro
