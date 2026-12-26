@@ -188,3 +188,18 @@ LongPressCostWarning = 이제 짧게 누르면 키를 누를 때가 아니라 �
 LongPressThreshold = 길게 누르기로 인식할 시간
 LongPressDisabledHint = 키를 길게 눌러도 그냥 누를 때와 같은 동작을 합니다.
 NothingHintLong = 길게 누르기는 짧게 누르기와 같은 동작을 합니다.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Windows 동작 실행
+SystemCaption = 실행할 동작
+SystemPlayPause = 미디어 재생 또는 일시 중지
+SystemNextTrack = 다음 트랙
+SystemPreviousTrack = 이전 트랙
+SystemMuteSound = 소리 음소거 또는 해제
+SystemMuteMicrophone = 마이크 음소거 또는 해제
+SystemLock = PC 잠금
+SystemScreenshot = 스크린샷 찍기
+SystemShowDesktop = 바탕 화면 표시
+SystemHint = 이 동작들은 어떤 앱이 앞에 있든 Windows 자체에 적용됩니다.
+MicMuted = 마이크 음소거됨
+MicUnmuted = 마이크 켜짐

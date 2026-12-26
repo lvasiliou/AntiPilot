@@ -191,3 +191,18 @@ LongPressCostWarning = الضغطة القصيرة تعمل الآن عند رف
 LongPressThreshold = اعتبرها ضغطة مطوّلة بعد
 LongPressDisabledHint = الضغط المطوّل على المفتاح يفعل ما تفعله الضغطة العادية.
 NothingHintLong = الضغطة المطوّلة تفعل ما تفعله الضغطة القصيرة.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = تنفيذ إجراء في Windows
+SystemCaption = ما المطلوب
+SystemPlayPause = تشغيل الوسائط أو إيقافها مؤقتًا
+SystemNextTrack = المقطع التالي
+SystemPreviousTrack = المقطع السابق
+SystemMuteSound = كتم الصوت أو إلغاء كتمه
+SystemMuteMicrophone = كتم الميكروفون أو إلغاء كتمه
+SystemLock = قفل الكمبيوتر
+SystemScreenshot = التقاط لقطة شاشة
+SystemShowDesktop = إظهار سطح المكتب
+SystemHint = تعمل هذه الإجراءات على Windows نفسه أيًّا كان التطبيق الظاهر في المقدمة.
+MicMuted = تم كتم الميكروفون
+MicUnmuted = الميكروفون يعمل

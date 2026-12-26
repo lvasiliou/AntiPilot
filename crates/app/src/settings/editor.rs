@@ -1,10 +1,11 @@
-//! "Do this:" and the six things the key can do. One editor, used for the single press, the
+//! "Do this:" and the seven things the key can do. One editor, used for the single press, the
 //! double press, and the draft in a rule or palette-entry dialog.
 
 use super::widgets::{body, caption, card, click, hint, settings_card};
 use super::{Message, PRESETS, Settings, Slot};
+use crate::describe;
 use crate::strings::{S, tr};
-use antipilot_core::config::{ActionKind, KeyAction};
+use antipilot_core::config::{ActionKind, KeyAction, SystemAction};
 use antipilot_core::hotkey::Hotkey;
 use antipilot_core::text::is_blank;
 use std::path::PathBuf;
@@ -25,6 +26,7 @@ pub enum EditMessage {
     WindowsKey(bool),
     ClearHotkey,
     Preset(Option<usize>),
+    System(Option<usize>),
 }
 
 fn mode_name(kind: ActionKind) -> &'static str {
@@ -35,6 +37,7 @@ fn mode_name(kind: ActionKind) -> &'static str {
         ActionKind::MenuKey => S::ModeMenuKey,
         ActionKind::Hotkey => S::ModeHotkey,
         ActionKind::Palette => S::ModePalette,
+        ActionKind::System => S::ModeSystem,
     })
 }
 
@@ -220,6 +223,14 @@ pub fn view(settings: &Settings, action: &KeyAction, options: &Options, context:
                 stretch_combo(tr(S::HotkeyPresets), presets, current, context.callback(move |index| Message::Edit(slot, EditMessage::Preset(index)))).into(),
             );
             rows.push(spaced(hint(format!("{} {}", tr(S::HotkeyHint), tr(S::ElevatedHint)))));
+        }
+
+        ActionKind::System => {
+            let names = SystemAction::ALL.iter().map(|system| describe::system(*system).to_owned()).collect();
+            let chosen = SystemAction::ALL.iter().position(|system| *system == action.system).unwrap_or(0);
+            rows.push(caption(tr(S::SystemCaption)).into());
+            rows.push(stretch_combo(tr(S::SystemCaption), names, chosen, context.callback(move |index| Message::Edit(slot, EditMessage::System(index)))).into());
+            rows.push(spaced(hint(tr(S::SystemHint))));
         }
 
         ActionKind::Palette => {

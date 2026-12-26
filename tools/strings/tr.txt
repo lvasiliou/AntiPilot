@@ -188,3 +188,18 @@ LongPressCostWarning = Kısa basış artık tuşa bastığınızda değil, tuşu
 LongPressThreshold = Şu süreden sonra uzun basış say
 LongPressDisabledHint = Tuşu basılı tutmak, basmakla aynı şeyi yapar.
 NothingHintLong = Uzun basış, kısa basışla aynı şeyi yapar.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Windows'ta bir işlem yap
+SystemCaption = Ne yapılsın
+SystemPlayPause = Medyayı oynat veya duraklat
+SystemNextTrack = Sonraki parça
+SystemPreviousTrack = Önceki parça
+SystemMuteSound = Sesi kapat veya aç
+SystemMuteMicrophone = Mikrofonu kapat veya aç
+SystemLock = Bilgisayarı kilitle
+SystemScreenshot = Ekran görüntüsü al
+SystemShowDesktop = Masaüstünü göster
+SystemHint = Bu eylemler, önde hangi uygulama olursa olsun Windows'un kendisinde çalışır.
+MicMuted = Mikrofon kapatıldı
+MicUnmuted = Mikrofon açık

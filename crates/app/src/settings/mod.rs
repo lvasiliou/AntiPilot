@@ -326,6 +326,7 @@ impl Settings {
                 None => return,
             },
             EditMessage::ClearHotkey => set_hotkey(action, None),
+            EditMessage::System(index) => action.system = antipilot_core::config::SystemAction::ALL[index.unwrap_or(0).min(antipilot_core::config::SystemAction::ALL.len() - 1)],
             EditMessage::Preset(index) => match index.and_then(|index| index.checked_sub(1)).and_then(|index| PRESETS.get(index)) {
                 Some((_, chord)) => set_hotkey(action, Hotkey::parse(chord)),
                 None => return,

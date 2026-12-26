@@ -188,3 +188,18 @@ LongPressCostWarning = 短く押した場合は、キーを押したときでは
 LongPressThreshold = 長押しと見なすまでの時間
 LongPressDisabledHint = キーを長押ししても、押したときと同じ動作になります。
 NothingHintLong = 長押しは短く押したときと同じ動作になります。
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Windows の操作を実行する
+SystemCaption = 実行する操作
+SystemPlayPause = メディアの再生/一時停止
+SystemNextTrack = 次のトラック
+SystemPreviousTrack = 前のトラック
+SystemMuteSound = サウンドのミュート/ミュート解除
+SystemMuteMicrophone = マイクのミュート/ミュート解除
+SystemLock = PC をロックする
+SystemScreenshot = スクリーンショットを撮る
+SystemShowDesktop = デスクトップを表示する
+SystemHint = これらは、どのアプリが前面にあっても Windows 自体に対して動作します。
+MicMuted = マイクをミュートしました
+MicUnmuted = マイクをオンにしました

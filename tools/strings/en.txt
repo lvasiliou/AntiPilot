@@ -209,3 +209,18 @@ LongPressCostWarning = A short press now acts when you let go of the key rather 
 LongPressThreshold = Count it as a long press after
 LongPressDisabledHint = Holding the key does the same as pressing it.
 NothingHintLong = A long press does the same as a short one.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Do something in Windows
+SystemCaption = What to do
+SystemPlayPause = Play or pause media
+SystemNextTrack = Next track
+SystemPreviousTrack = Previous track
+SystemMuteSound = Mute or unmute sound
+SystemMuteMicrophone = Mute or unmute the microphone
+SystemLock = Lock the PC
+SystemScreenshot = Take a screenshot
+SystemShowDesktop = Show the desktop
+SystemHint = These act on Windows itself, whichever app is in front.
+MicMuted = Microphone muted
+MicUnmuted = Microphone on

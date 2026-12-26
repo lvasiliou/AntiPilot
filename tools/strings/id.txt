@@ -188,3 +188,18 @@ LongPressCostWarning = Tekan singkat sekarang bekerja saat tombol dilepas, bukan
 LongPressThreshold = Anggap sebagai tekan lama setelah
 LongPressDisabledHint = Menahan tombol sama saja dengan menekannya.
 NothingHintLong = Tekan lama melakukan hal yang sama dengan tekan singkat.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Lakukan sesuatu di Windows
+SystemCaption = Yang dilakukan
+SystemPlayPause = Putar atau jeda media
+SystemNextTrack = Trek berikutnya
+SystemPreviousTrack = Trek sebelumnya
+SystemMuteSound = Bisukan atau bunyikan suara
+SystemMuteMicrophone = Bisukan atau aktifkan mikrofon
+SystemLock = Kunci PC
+SystemScreenshot = Ambil tangkapan layar
+SystemShowDesktop = Tampilkan desktop
+SystemHint = Tindakan ini bekerja pada Windows sendiri, apa pun aplikasi yang sedang di depan.
+MicMuted = Mikrofon dibisukan
+MicUnmuted = Mikrofon aktif

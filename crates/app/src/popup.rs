@@ -7,48 +7,76 @@ use std::cell::{Cell, RefCell};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Dwm::{DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute};
 use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint};
+use windows::Win32::System::Threading::GetCurrentProcessId;
 use windows::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
 use windows::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GWL_STYLE, GetClientRect, GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, GetWindowRect, ICON_BIG, ICON_SMALL, KillTimer, SetTimer, WM_TIMER, SWP_FRAMECHANGED,
+    GWL_EXSTYLE, GWL_STYLE, GetClientRect, GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, GetWindowRect, ICON_BIG, ICON_SMALL, GetWindowThreadProcessId, SetTimer, WM_TIMER, SWP_FRAMECHANGED,
     SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageW, SetWindowLongPtrW, SetWindowPos, WM_ACTIVATE, WM_SETICON, WS_CAPTION, WS_EX_APPWINDOW,
     WS_EX_TOOLWINDOW, WS_MAXIMIZEBOX, WS_MINIMIZEBOX, WS_SYSMENU, WS_THICKFRAME,
 };
 
-const NEVER_IN_FRONT_TIMER: usize = 7;
-const NEVER_IN_FRONT_MS: u32 = 2000;
+const WATCH_TIMER: usize = 7;
+const WATCH_INTERVAL_MS: u32 = 250;
+
+/// How many times a popup that has not reached the foreground asks again before giving up.
+/// Windows refuses while the key that opened it is still held, so the first tries can fail.
+const ACTIVATION_TRIES: u32 = 8;
 
 thread_local! {
     static DISMISS: RefCell<Option<Box<dyn Fn()>>> = const { RefCell::new(None) };
-    static ARMED: Cell<bool> = const { Cell::new(false) };
+
+    /// Whether the popup has been the foreground window yet. Until then, losing activation
+    /// means nothing: a new window is "activated" within its own thread even when the system
+    /// keeps the foreground somewhere else.
+    static REACHED_FRONT: Cell<bool> = const { Cell::new(false) };
+    static TRIES: Cell<u32> = const { Cell::new(0) };
+}
+
+fn dismiss() {
+    DISMISS.with_borrow(|dismiss| {
+        if let Some(dismiss) = dismiss {
+            dismiss();
+        }
+    });
+}
+
+/// True when the foreground window is the popup or something else of this process, such as an
+/// input-method window.
+fn foreground_is_ours(window: HWND) -> bool {
+    let foreground = unsafe { GetForegroundWindow() };
+    if foreground == window {
+        return true;
+    }
+
+    let mut process = 0u32;
+    unsafe { GetWindowThreadProcessId(foreground, Some(&mut process)) };
+    !foreground.is_invalid() && process == unsafe { GetCurrentProcessId() }
+}
+
+/// Looked at four times a second, because the deactivation message cannot be relied on alone:
+/// a popup that never got the foreground is never told it lost it, and would stay on top of
+/// everything for good.
+fn watch(window: HWND) {
+    if foreground_is_ours(window) {
+        REACHED_FRONT.set(true);
+    } else if REACHED_FRONT.get() {
+        dismiss();
+    } else if TRIES.get() < ACTIVATION_TRIES {
+        TRIES.set(TRIES.get() + 1);
+        focus::activate(window);
+    } else {
+        dismiss();
+    }
 }
 
 unsafe extern "system" fn window_procedure(window: HWND, message: u32, wparam: WPARAM, lparam: LPARAM, _id: usize, _data: usize) -> LRESULT {
-    if message == WM_ACTIVATE {
-        if wparam.0 & 0xFFFF != 0 {
-            ARMED.set(true);
-        } else if ARMED.get() {
-            // Clicking away is how a popup is dismissed.
-            DISMISS.with_borrow(|dismiss| {
-                if let Some(dismiss) = dismiss {
-                    dismiss();
-                }
-            });
-        }
+    if message == WM_ACTIVATE && wparam.0 & 0xFFFF == 0 && REACHED_FRONT.get() {
+        // Clicking away is how a popup is dismissed.
+        dismiss();
     }
 
-    // A popup that never came to the front can never be clicked away from either, and would sit
-    // there for good.
-    if message == WM_TIMER && wparam.0 == NEVER_IN_FRONT_TIMER {
-        unsafe {
-            let _ = KillTimer(Some(window), NEVER_IN_FRONT_TIMER);
-            if !ARMED.get() && GetForegroundWindow() != window {
-                DISMISS.with_borrow(|dismiss| {
-                    if let Some(dismiss) = dismiss {
-                        dismiss();
-                    }
-                });
-            }
-        }
+    if message == WM_TIMER && wparam.0 == WATCH_TIMER {
+        watch(window);
     }
 
     unsafe { DefSubclassProc(window, message, wparam, lparam) }
@@ -102,11 +130,8 @@ pub fn dress(window: HWND, dismiss: impl Fn() + 'static) {
         }
 
         focus::activate(window);
-        if GetForegroundWindow() == window {
-            ARMED.set(true);
-        } else {
-            let _ = SetTimer(Some(window), NEVER_IN_FRONT_TIMER, NEVER_IN_FRONT_MS, None);
-        }
+        REACHED_FRONT.set(foreground_is_ours(window));
+        let _ = SetTimer(Some(window), WATCH_TIMER, WATCH_INTERVAL_MS, None);
     }
 }
 

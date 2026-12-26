@@ -5,7 +5,7 @@ use crate::hotkey::Hotkey;
 use crate::tap::{self, Press};
 use crate::text::{ends_with_ignore_case, expand_environment};
 use crate::hold::{self, Hold};
-use crate::{activation, focus, input, launch, log};
+use crate::{activation, focus, input, launch, log, system};
 
 /// Carries out a configured action. `Err` is what went wrong, in words fit to show the user.
 pub fn perform(action: &KeyAction) -> Result<(), String> {
@@ -25,6 +25,8 @@ pub fn perform(action: &KeyAction) -> Result<(), String> {
 
             Ok(())
         }
+
+        ActionKind::System => system::perform(action.system),
 
         ActionKind::Palette => {
             log::write("Handing the palette to the app executable.");

@@ -186,3 +186,18 @@ LongPressCostWarning = Το σύντομο πάτημα ενεργεί πλέο�
 LongPressThreshold = Να μετρά ως παρατεταμένο πάτημα μετά από
 LongPressDisabledHint = Το κράτημα του πλήκτρου κάνει ό,τι και το πάτημα.
 NothingHintLong = Το παρατεταμένο πάτημα κάνει ό,τι και το σύντομο.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Ενέργεια των Windows
+SystemCaption = Τι να γίνει
+SystemPlayPause = Αναπαραγωγή ή παύση πολυμέσων
+SystemNextTrack = Επόμενο κομμάτι
+SystemPreviousTrack = Προηγούμενο κομμάτι
+SystemMuteSound = Σίγαση ή επαναφορά ήχου
+SystemMuteMicrophone = Σίγαση ή επαναφορά μικροφώνου
+SystemLock = Κλείδωμα του υπολογιστή
+SystemScreenshot = Λήψη στιγμιότυπου οθόνης
+SystemShowDesktop = Εμφάνιση επιφάνειας εργασίας
+SystemHint = Αυτές οι ενέργειες αφορούν τα ίδια τα Windows, όποια εφαρμογή κι αν είναι μπροστά.
+MicMuted = Το μικρόφωνο είναι σε σίγαση
+MicUnmuted = Το μικρόφωνο είναι ενεργό

@@ -35,6 +35,8 @@ enum Role {
     Palette,
     /// A failure to report, on behalf of the key path.
     Notify(String),
+    /// Something that happened and cannot be seen, on behalf of the key path: by its name.
+    Say(String),
 }
 
 /// Which part of the app this process is. Arguments win over the identity the process was
@@ -53,6 +55,11 @@ fn role(arguments: &[String], aumid: &str) -> Role {
 
     if has("palette") {
         return Role::Palette;
+    }
+
+    if has("say") {
+        let what = arguments.iter().skip_while(|argument| !argument.eq_ignore_ascii_case("--say") && !argument.eq_ignore_ascii_case("/say")).nth(1);
+        return Role::Say(what.cloned().unwrap_or_default());
     }
 
     if has("notify") {
@@ -85,6 +92,11 @@ fn main() {
         Role::Tray => tray::run(),
         Role::Palette => palette::show(config),
         Role::Notify(text) => notify::failure(&text),
+        Role::Say(what) => match what.as_str() {
+            "mic-muted" => notify::show(strings::tr(strings::S::AppName), strings::tr(strings::S::MicMuted)),
+            "mic-on" => notify::show(strings::tr(strings::S::AppName), strings::tr(strings::S::MicUnmuted)),
+            other => log::write(format!("Asked to say '{other}', which is not something this version knows.")),
+        },
     }
 }
 
@@ -111,6 +123,11 @@ mod tests {
     fn arguments_win_over_identity() {
         assert_eq!(role(&arguments(&["--palette"]), "Family_abc!Tray"), Role::Palette);
         assert_eq!(role(&arguments(&["/SETTINGS"]), "Family_abc!Tray"), Role::Settings);
+    }
+
+    #[test]
+    fn say_takes_the_name_after_the_flag() {
+        assert_eq!(role(&arguments(&["--say", "mic-muted"]), "Family_abc!AntiPilot"), Role::Say("mic-muted".to_owned()));
     }
 
     #[test]

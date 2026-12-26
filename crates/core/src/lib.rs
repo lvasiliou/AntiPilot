@@ -14,5 +14,6 @@ pub mod launch;
 pub mod log;
 pub mod paths;
 pub mod press;
+pub mod system;
 pub mod tap;
 pub mod text;

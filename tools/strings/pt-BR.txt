@@ -188,3 +188,18 @@ LongPressCostWarning = Um toque curto agora age quando você solta a tecla, e n�
 LongPressThreshold = Contar como toque longo após
 LongPressDisabledHint = Manter a tecla pressionada faz o mesmo que pressioná-la.
 NothingHintLong = Um toque longo faz o mesmo que um curto.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Fazer algo no Windows
+SystemCaption = O que fazer
+SystemPlayPause = Reproduzir ou pausar mídia
+SystemNextTrack = Próxima faixa
+SystemPreviousTrack = Faixa anterior
+SystemMuteSound = Ativar ou desativar o som
+SystemMuteMicrophone = Ativar ou desativar o microfone
+SystemLock = Bloquear o computador
+SystemScreenshot = Fazer uma captura de tela
+SystemShowDesktop = Mostrar a área de trabalho
+SystemHint = Estas ações atuam no próprio Windows, seja qual for o aplicativo em primeiro plano.
+MicMuted = Microfone desativado
+MicUnmuted = Microfone ativado

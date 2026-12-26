@@ -26,10 +26,13 @@ pub enum ActionKind {
 
     /// Show the quick-launch palette.
     Palette,
+
+    /// One of the things Windows does itself: see [`SystemAction`].
+    System,
 }
 
 impl ActionKind {
-    pub const ALL: [Self; 6] = [Self::None, Self::ShellApp, Self::File, Self::MenuKey, Self::Hotkey, Self::Palette];
+    pub const ALL: [Self; 7] = [Self::None, Self::ShellApp, Self::File, Self::MenuKey, Self::Hotkey, Self::Palette, Self::System];
 
     /// The name a kind is written under in the config, which is also how the log refers to it.
     pub fn name(self) -> &'static str {
@@ -40,6 +43,39 @@ impl ActionKind {
             Self::MenuKey => "MenuKey",
             Self::Hotkey => "Hotkey",
             Self::Palette => "Palette",
+            Self::System => "System",
+        }
+    }
+}
+
+/// Which system action a [`ActionKind::System`] action is.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SystemAction {
+    #[default]
+    PlayPause,
+    NextTrack,
+    PreviousTrack,
+    MuteSound,
+    MuteMicrophone,
+    Lock,
+    Screenshot,
+    ShowDesktop,
+}
+
+impl SystemAction {
+    pub const ALL: [Self; 8] =
+        [Self::PlayPause, Self::NextTrack, Self::PreviousTrack, Self::MuteSound, Self::MuteMicrophone, Self::Lock, Self::Screenshot, Self::ShowDesktop];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::PlayPause => "PlayPause",
+            Self::NextTrack => "NextTrack",
+            Self::PreviousTrack => "PreviousTrack",
+            Self::MuteSound => "MuteSound",
+            Self::MuteMicrophone => "MuteMicrophone",
+            Self::Lock => "Lock",
+            Self::Screenshot => "Screenshot",
+            Self::ShowDesktop => "ShowDesktop",
         }
     }
 }
@@ -84,6 +120,9 @@ pub struct KeyAction {
     /// A chord in the form [`Hotkey`] round-trips, e.g. `Ctrl+Shift+Escape`.
     pub hotkey: String,
 
+    /// Only consulted for `System`.
+    pub system: SystemAction,
+
     /// Only consulted for `ShellApp` and `File`.
     pub behaviour: LaunchBehaviour,
     pub label: String,
@@ -102,7 +141,7 @@ impl KeyAction {
             ActionKind::ShellApp => !is_blank(&self.aumid),
             ActionKind::File => !is_blank(&self.path),
             ActionKind::Hotkey => Hotkey::parse(&self.hotkey).is_some(),
-            ActionKind::MenuKey | ActionKind::Palette => true,
+            ActionKind::MenuKey | ActionKind::Palette | ActionKind::System => true,
         }
     }
 }
@@ -264,6 +303,7 @@ fn read_action(value: &Value) -> Result<KeyAction, String> {
     reader.string("Arguments", &mut action.arguments)?;
     reader.string("WorkingDirectory", &mut action.working_directory)?;
     reader.string("Hotkey", &mut action.hotkey)?;
+    reader.named("System", &SystemAction::ALL, SystemAction::name, &mut action.system)?;
     reader.named("Behaviour", &LaunchBehaviour::ALL, LaunchBehaviour::name, &mut action.behaviour)?;
     reader.string("Label", &mut action.label)?;
     Ok(action)
@@ -296,6 +336,7 @@ fn write_action(action: &KeyAction) -> Value {
         "Arguments": string_or_null(&action.arguments),
         "WorkingDirectory": string_or_null(&action.working_directory),
         "Hotkey": string_or_null(&action.hotkey),
+        "System": action.system.name(),
         "Behaviour": action.behaviour.name(),
         "Label": string_or_null(&action.label),
     })
@@ -645,6 +686,19 @@ mod tests {
         assert!(config.app_rules.is_empty());
         assert!(config.palette.is_empty());
         assert_eq!(ActionKind::None, config.double_tap.kind);
+    }
+
+    #[test]
+    fn a_system_action_round_trips_and_older_files_read_without_one() {
+        let config = AppConfig { tap: KeyAction { system: SystemAction::MuteMicrophone, ..KeyAction::of(ActionKind::System) }, ..AppConfig::default() };
+        assert!(config.tap.is_configured());
+        let read = AppConfig::from_json(config.to_json().as_bytes()).unwrap();
+        assert_eq!(SystemAction::MuteMicrophone, read.tap.system);
+        assert_eq!(ActionKind::System, read.tap.kind);
+
+        let old = AppConfig::from_json(br#"{ "Tap": { "Kind": "MenuKey" } }"#).unwrap();
+        assert_eq!(SystemAction::PlayPause, old.tap.system);
+        assert!(AppConfig::from_json(br#"{ "Tap": { "Kind": "System", "System": "Reboot" } }"#).is_err());
     }
 
     #[test]

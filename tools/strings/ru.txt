@@ -188,3 +188,18 @@ LongPressCostWarning = Короткое нажатие теперь срабат
 LongPressThreshold = Считать нажатие долгим через
 LongPressDisabledHint = Удержание клавиши делает то же, что и нажатие.
 NothingHintLong = Долгое нажатие делает то же, что и короткое.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Действие Windows
+SystemCaption = Что сделать
+SystemPlayPause = Воспроизведение или пауза
+SystemNextTrack = Следующая дорожка
+SystemPreviousTrack = Предыдущая дорожка
+SystemMuteSound = Отключить или включить звук
+SystemMuteMicrophone = Отключить или включить микрофон
+SystemLock = Заблокировать компьютер
+SystemScreenshot = Сделать снимок экрана
+SystemShowDesktop = Показать рабочий стол
+SystemHint = Эти действия относятся к самой Windows, какое бы приложение ни было на переднем плане.
+MicMuted = Микрофон отключён
+MicUnmuted = Микрофон включён

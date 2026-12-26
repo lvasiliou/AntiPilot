@@ -188,3 +188,18 @@ LongPressCostWarning = 短按现在会在松开按键时而不是按下时生效
 LongPressThreshold = 按住多久算作长按
 LongPressDisabledHint = 长按按键与按一下的效果相同。
 NothingHintLong = 长按与短按的效果相同。
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = 执行 Windows 操作
+SystemCaption = 要执行的操作
+SystemPlayPause = 播放或暂停媒体
+SystemNextTrack = 下一曲
+SystemPreviousTrack = 上一曲
+SystemMuteSound = 静音或取消静音
+SystemMuteMicrophone = 麦克风静音或取消静音
+SystemLock = 锁定电脑
+SystemScreenshot = 截取屏幕截图
+SystemShowDesktop = 显示桌面
+SystemHint = 无论哪个应用在前台，这些操作都作用于 Windows 本身。
+MicMuted = 麦克风已静音
+MicUnmuted = 麦克风已开启

@@ -188,3 +188,18 @@ LongPressCostWarning = Una pulsación corta actúa ahora al soltar la tecla en l
 LongPressThreshold = Contarla como pulsación larga después de
 LongPressDisabledHint = Mantener la tecla pulsada hace lo mismo que pulsarla.
 NothingHintLong = Una pulsación larga hace lo mismo que una corta.
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = Hacer algo en Windows
+SystemCaption = Qué hacer
+SystemPlayPause = Reproducir o pausar
+SystemNextTrack = Pista siguiente
+SystemPreviousTrack = Pista anterior
+SystemMuteSound = Silenciar o reactivar el sonido
+SystemMuteMicrophone = Silenciar o reactivar el micrófono
+SystemLock = Bloquear el equipo
+SystemScreenshot = Hacer una captura de pantalla
+SystemShowDesktop = Mostrar el escritorio
+SystemHint = Estas acciones actúan sobre Windows, sea cual sea la aplicación en primer plano.
+MicMuted = Micrófono silenciado
+MicUnmuted = Micrófono activado

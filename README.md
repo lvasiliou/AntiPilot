@@ -106,6 +106,9 @@ Leave it off and there is no delay at all; the check is skipped entirely.
 - **Act as the Menu key** — synthesises `VK_APPS`, so the context menu of whatever is focused opens,
   exactly like a right-click. (A special case of the above, kept as its own mode because it is the
   reason a lot of people install this.)
+- **Do something in Windows** — play or pause media, next or previous track, mute the sound, mute
+  the microphone, lock the PC, take a screenshot, show the desktop. Muting the microphone changes
+  nothing on screen, so a notification says which way it went.
 - **Open a quick-launch palette** — a small keyboard-first list of your own entries. Type to filter,
   <kbd>1</kbd>–<kbd>9</kbd> to run one outright, <kbd>Esc</kbd> to dismiss. The chosen action runs
   *after* the palette closes, so a shortcut entry lands on the window you were actually using.
@@ -355,6 +358,7 @@ crates/core/              everything a key press needs, and nothing that needs a
   config.rs               the settings model and its JSON, read strictly and written in one shape
   hotkey.rs               parses and formats chords ("Ctrl+Shift+Escape")
   tap.rs                  tells one press from two, across processes
+  system.rs               the built-in Windows actions: media keys, microphone, lock, screenshot
   hold.rs                 tells a long press from a short one, by watching the key
   input.rs                SendInput: the Menu key, chords, releasing stuck modifiers
   focus.rs                window and foreground lookup, for focus-or-launch and per-app rules
@@ -366,7 +370,7 @@ crates/app/               AntiPilot.exe: every window
   settings/               the settings window (windows-reactor, WinUI 3)
     mod.rs                the state, the messages, Save (with validation), Cancel, Test it
     pages.rs              navigation, the six pages, the footer
-    editor.rs             "Do this:" and the six modes; one editor for every place an action is set
+    editor.rs             "Do this:" and the seven modes; one editor for every place an action is set
     dialogs.rs            rule and entry editors, the app picker, confirmations, About
     widgets.rs            the Windows 11 settings card and the other building blocks
     close_guard.rs        asking before the title bar's close button throws edits away
