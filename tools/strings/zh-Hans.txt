@@ -179,3 +179,12 @@ GeneralGroupAbout = 关于
 OpenLogDescription = 每一次按键，以及失败的原因
 TrayDescription = 无需经过“开始”菜单即可回到此窗口的方式
 DoubleTapEnableDescription = 在下方时间窗口内按下的第二次会执行本页底部设置的操作。
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = 长按
+LongPressEnable = 为长按按键设置单独的操作
+LongPressEnableDescription = 按住按键达到下面的时间后，将运行本页底部设置的操作。
+LongPressCostWarning = 短按现在会在松开按键时而不是按下时生效，因此可能感觉稍慢。除非需要长按操作，否则请保持关闭。
+LongPressThreshold = 按住多久算作长按
+LongPressDisabledHint = 长按按键与按一下的效果相同。
+NothingHintLong = 长按与短按的效果相同。

@@ -200,3 +200,12 @@ AboutVersion = Version {0}
 AboutVersionUnknown = Version unknown
 AboutUnpackaged = Running unpackaged
 AboutTagline = Makes the Copilot key launch an app of your choice, send a shortcut, or act as the Menu key.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Long press
+LongPressEnable = Give holding the key its own action
+LongPressEnableDescription = Holding the key down for the time below runs the action set at the bottom of this page.
+LongPressCostWarning = A short press now acts when you let go of the key rather than when you press it, so it can feel a touch slower. Leave this off unless you want the hold action.
+LongPressThreshold = Count it as a long press after
+LongPressDisabledHint = Holding the key does the same as pressing it.
+NothingHintLong = A long press does the same as a short one.

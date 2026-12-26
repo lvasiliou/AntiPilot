@@ -1,0 +1,11 @@
+[package]
+name = "antipilot-key"
+description = "The key press itself: reads the settings, decides what the press means, does it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+antipilot-core.workspace = true

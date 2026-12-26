@@ -179,3 +179,12 @@ GeneralGroupAbout = Hakkında
 OpenLogDescription = Her tuşa basış ve başarısız olan her şeyin nedeni
 TrayDescription = Başlat menüsüne uğramadan bu pencereye dönmenin bir yolu
 DoubleTapEnableDescription = Aşağıdaki süre içinde gelen ikinci basış, bu sayfanın altında ayarlanan eylemi çalıştırır.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Uzun basış
+LongPressEnable = Tuşu basılı tutmaya kendi eylemini ver
+LongPressEnableDescription = Tuşu aşağıdaki süre boyunca basılı tutmak, bu sayfanın altında ayarlanan eylemi çalıştırır.
+LongPressCostWarning = Kısa basış artık tuşa bastığınızda değil, tuşu bıraktığınızda çalışır; bu yüzden biraz daha yavaş gelebilir. Basılı tutma eylemini istemiyorsanız kapalı bırakın.
+LongPressThreshold = Şu süreden sonra uzun basış say
+LongPressDisabledHint = Tuşu basılı tutmak, basmakla aynı şeyi yapar.
+NothingHintLong = Uzun basış, kısa basışla aynı şeyi yapar.

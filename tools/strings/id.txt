@@ -179,3 +179,12 @@ GeneralGroupAbout = Tentang
 OpenLogDescription = Setiap tekanan tombol, dan alasan apa pun yang gagal
 TrayDescription = Cara kembali ke jendela ini tanpa lewat menu Start
 DoubleTapEnableDescription = Tekanan kedua dalam rentang waktu di bawah menjalankan tindakan yang diatur di bagian bawah halaman ini.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Tekan lama
+LongPressEnable = Beri tindakan sendiri saat tombol ditahan
+LongPressEnableDescription = Menahan tombol selama waktu di bawah ini menjalankan tindakan yang diatur di bagian bawah halaman ini.
+LongPressCostWarning = Tekan singkat sekarang bekerja saat tombol dilepas, bukan saat ditekan, sehingga bisa terasa sedikit lebih lambat. Biarkan nonaktif kecuali Anda menginginkan tindakan tahan.
+LongPressThreshold = Anggap sebagai tekan lama setelah
+LongPressDisabledHint = Menahan tombol sama saja dengan menekannya.
+NothingHintLong = Tekan lama melakukan hal yang sama dengan tekan singkat.

@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Windows only lists MSIX packaged *and signed* apps in the "Customize Copilot key"
-    picker, so a plain .exe is not enough. This script publishes the app, packs it with
+    picker, so a plain .exe is not enough. This script builds the two executables with Cargo, packs them with
     makeappx, and signs it with a self-signed certificate kept in the current user's
     certificate store. Run install.ps1 afterwards (elevated) to trust the certificate
     and install the package.
@@ -28,7 +28,7 @@
     Store signs it itself.
 
 .PARAMETER Architectures
-    Which architectures to publish. Defaults to x64 for sideloading and x64 + arm64 for the Store,
+    Which architectures to build. Defaults to x64 for sideloading and x64 + arm64 for the Store,
     since a good share of Copilot-key hardware is ARM64. More than one produces an .msixbundle.
 
 .PARAMETER SignForTesting
@@ -49,7 +49,7 @@
 param(
     [string]$Version,
 
-    [string]$VersionPrefix = "1.2",
+    [string]$VersionPrefix = "2.0",
 
     [ValidateSet('Sideload', 'Store')]
     [string]$Target = 'Sideload',
@@ -163,51 +163,38 @@ function Invoke-Tool([string]$exe, [string[]]$toolArgs) {
     if ($LASTEXITCODE -ne 0) { throw "$exe failed with exit code $LASTEXITCODE" }
 }
 
-# The native key path is a C++ project, which dotnet cannot build, so it is not in AntiPilot.sln
-# and is built here through MSBuild proper. vswhere is the supported way to find one that has the
-# C++ tools; the one on PATH, if any, is not guaranteed to.
-# packages.config restore needs nuget.exe, which neither the SDK nor Visual Studio installs. CI has it on
-# the path; a dev box usually does not, so fetch the official build once into build (ignored).
-function Find-NuGet {
-    $onPath = Get-Command nuget.exe -ErrorAction SilentlyContinue
-    if ($onPath) { return $onPath.Source }
-    $local = Join-Path $buildDir 'nuget.exe'
-    if (-not (Test-Path $local)) {
-        Write-Host "Fetching nuget.exe..." -ForegroundColor DarkGray
-        Invoke-WebRequest -Uri 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe' -OutFile $local
-    }
-    return $local
+# Cargo cross-compiles ARM64 from an x64 host, given the Rust target and the MSVC ARM64 build tools.
+function Get-RustTarget([string]$arch) {
+    if ($arch -eq 'arm64') { return 'aarch64-pc-windows-msvc' }
+    return 'x86_64-pc-windows-msvc'
 }
 
-function Find-MSBuild {
-    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-    if (-not (Test-Path $vswhere)) { throw "vswhere.exe not found. Install Visual Studio with the 'Desktop development with C++' workload." }
+if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw "cargo not found. Install Rust from https://rustup.rs." }
 
-    $candidate = & $vswhere -latest -products * `
-        -requires Microsoft.Component.MSBuild Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
-        -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
-
-    if (-not $candidate) { throw "No Visual Studio with both MSBuild and the C++ build tools was found." }
-    return $candidate
+$installedTargets = @(& rustup target list --installed)
+foreach ($arch in $Architectures) {
+    $rustTarget = Get-RustTarget $arch
+    if ($installedTargets -notcontains $rustTarget) {
+        Write-Host "Adding the Rust target $rustTarget..." -ForegroundColor DarkGray
+        & rustup target add $rustTarget
+        if ($LASTEXITCODE -ne 0) { throw "rustup could not add $rustTarget." }
+    }
 }
 
 $makepri = Find-SdkTool 'makepri.exe'
 $makeappx = Find-SdkTool 'makeappx.exe'
-$msbuild = Find-MSBuild
-$nuget = Find-NuGet
 
 foreach ($dir in @($packagesDir)) {
     if (Test-Path $dir) { Get-ChildItem $dir -File | Remove-Item -Force }
     else { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
 }
 
-$assemblyVersion = ($Version.Split('.')[0..2] -join '.')
 $priConfig = Join-Path $buildDir 'priconfig.xml'
 
 # The default qualifier list has to name every language the manifest declares, or makepri indexes
-# only en-US and Windows reports the package as English-only however many satellite assemblies are
-# in the layout. The .NET satellites resolve by folder and would work regardless; this is what makes
-# the Store listing say the app is available in these languages.
+# only en-US and Windows reports the package as English-only. The executables carry their own
+# strings and need nothing from the index; this is what makes the Store listing say the app is
+# available in these languages.
 $priLanguages = 'en-US_ru_es_zh-Hans_pt-BR_tr_ja_ko_ar_id_zh-Hant_el_uk'
 Invoke-Tool $makepri @('createconfig', '/cf', $priConfig, '/dq', $priLanguages, '/o')
 
@@ -216,56 +203,23 @@ foreach ($arch in $Architectures) {
     Write-Host ""
     Write-Host "=== $arch ===" -ForegroundColor Cyan
 
-    # --- publish ------------------------------------------------------------
+    # --- build --------------------------------------------------------------
 
-    Write-Host "Publishing..." -ForegroundColor Cyan
-    $publishDir = Join-Path $buildDir "publish\$arch"
-    if (Test-Path $publishDir) { Remove-Item -LiteralPath $publishDir -Recurse -Force }
-
-    # ReadyToRun used to matter here more than in most apps, because the key press started this
-    # executable and paid its cold start on every press. The key press now starts the native
-    # AntiPilot.Key.exe below (20 ms against 102 ms, measured on this machine, x64, fifteen runs
-    # each), and this one is only started for the presses that need a window: the palette, the
-    # settings window, a failure balloon. ReadyToRun is kept because those are still the moments
-    # someone is waiting on, and it costs 0.2 MB. Crossgen2 cross-compiles arm64 from an x64 host,
-    # so the Store bundle gets it too.
-    dotnet publish (Join-Path $root 'src\AntiPilot\AntiPilot.csproj') `
-        -c Release -r "win-$arch" --self-contained true `
-        -p:Version=$assemblyVersion -p:DebugType=none `
-        -p:PublishReadyToRun=true -p:TieredCompilationQuickStartupJit=true `
-        -o $publishDir --nologo -v minimal
-    if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $arch." }
-
-    # --- the native key path ------------------------------------------------
-
-    # AntiPilot.Key.exe is what the Copilot key actually starts; see src\AntiPilot.Key\Main.cpp for
-    # why it is not the .NET executable. Static CRT, so it adds no framework dependency to the
-    # package. The ARM64 build cross-compiles from an x64 host like the .NET one does.
-    Write-Host "Building the key path..." -ForegroundColor Cyan
-    $vcPlatform = if ($arch -eq 'arm64') { 'ARM64' } else { 'x64' }
-    $keyProject = Join-Path $root 'src\AntiPilot.Key\AntiPilot.Key.vcxproj'
-    Invoke-Tool $msbuild @($keyProject, '/nologo', '/v:minimal', '/p:Configuration=Release', "/p:Platform=$vcPlatform")
-
-    $keyExe = Join-Path $root "src\AntiPilot.Key\bin\$vcPlatform\Release\AntiPilot.Key.exe"
-    if (-not (Test-Path $keyExe)) { throw "AntiPilot.Key.exe was not produced for $arch." }
-
-    # --- the WinUI 3 shell ---------------------------------------------------
-
-    # The settings window, being rewritten in C++ WinUI 3; see src\AntiPilot.Shell. Its project
-    # builds a dev package layout of its own, and the pieces the real package needs are lifted out
-    # of that at the staging step. Unlike the key path it uses the dynamic CRT and the Windows App
-    # Runtime, both declared as framework dependencies in packaging\AppxManifest.xml.
-    Write-Host "Building the shell..." -ForegroundColor Cyan
-    $shellDir = Join-Path $root 'src\AntiPilot.Shell'
-    if (-not (Test-Path (Join-Path $shellDir 'packages\Microsoft.WindowsAppSDK.1.7.250606001'))) {
-        Invoke-Tool $nuget @('restore', (Join-Path $shellDir 'packages.config'), '-PackagesDirectory', (Join-Path $shellDir 'packages'))
+    # Two executables from one workspace. antipilot-key is what the Copilot key starts: Windows
+    # starts a fresh process for every press, so it links nothing but the system and shows no
+    # window. antipilot is everything with a window: settings, the palette, the tray icon,
+    # failure notifications. Both use the static CRT (.cargo\config.toml), so the only framework
+    # the package depends on is the Windows App Runtime, for WinUI.
+    Write-Host "Building..." -ForegroundColor Cyan
+    $rustTarget = Get-RustTarget $arch
+    Push-Location $root
+    try {
+        & cargo build --release --locked --target $rustTarget
+        if ($LASTEXITCODE -ne 0) { throw "cargo build failed for $arch." }
     }
-    Invoke-Tool $msbuild @((Join-Path $shellDir 'AntiPilot.Shell.vcxproj'), '/nologo', '/v:minimal', '/p:Configuration=Release', "/p:Platform=$vcPlatform")
+    finally { Pop-Location }
 
-    # For a packaged project the output folder is the package layout: exe, .xbf, .pri and the dev
-    # manifest all sit directly in it.
-    $shellLayout = Join-Path $shellDir "bin\$vcPlatform\Release"
-    if (-not (Test-Path (Join-Path $shellLayout 'AntiPilot.Shell.exe'))) { throw "AntiPilot.Shell.exe was not produced for $arch." }
+    $releaseDir = Join-Path $root "target\$rustTarget\release"
 
     # --- stage --------------------------------------------------------------
 
@@ -273,29 +227,25 @@ foreach ($arch in $Architectures) {
     $stageDir = Join-Path $stageRoot $arch
     if (Test-Path $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
     New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
-    Copy-Item (Join-Path $publishDir '*') $stageDir -Recurse -Force
-    Get-ChildItem $stageDir -Filter '*.pdb' -Recurse | Remove-Item -Force
 
-    # Next to AntiPilot.exe, which it starts for anything that needs a window.
-    Copy-Item $keyExe $stageDir -Force
+    # Cargo cannot put a dot in a binary's name, so the names the manifest uses are given here.
+    Copy-Item (Join-Path $releaseDir 'antipilot-key.exe') (Join-Path $stageDir 'AntiPilot.Key.exe') -Force
+    Copy-Item (Join-Path $releaseDir 'antipilot.exe') (Join-Path $stageDir 'AntiPilot.exe') -Force
 
-    # The shell: its executable, the compiled XAML it loads through the package resource map, the
-    # metadata that has to share its name, and the WebView2 loader WinUI links against whether or
-    # not a WebView is ever shown. makepri below indexes the .xbf files with everything else.
-    foreach ($name in 'AntiPilot.Shell.exe', 'AntiPilot.Shell.winmd', '*.xbf', 'Microsoft.Web.WebView2.Core.dll') {
-        Copy-Item (Join-Path $shellLayout $name) $stageDir -Force
-    }
+    # The About dialog shows it.
+    Copy-Item (Join-Path $root 'LICENSE') $stageDir -Force
 
-    # The shell's strings, one .resw per language, go in for makepri to index and come out again
-    # before packing: their content lives in resources.pri after that and the files are not payload.
-    Copy-Item (Join-Path $shellDir 'Strings') (Join-Path $stageDir 'Strings') -Recurse -Force
-
-    # The logos travel with the publish output (see the Content item in AntiPilot.csproj).
+    Copy-Item (Join-Path $root 'packaging\Images') (Join-Path $stageDir 'Images') -Recurse -Force
     $logoCount = (Get-ChildItem (Join-Path $stageDir 'Images') -Filter '*.png' -ErrorAction SilentlyContinue | Measure-Object).Count
     if ($logoCount -eq 0) { throw "No logos in the staged Images folder." }
     Write-Host "Logos: $logoCount images" -ForegroundColor DarkGray
 
     Copy-Item (Join-Path $root 'packaging\Public') $stageDir -Recurse -Force
+
+    # One string per language for makepri to index, so the package really does carry a resource
+    # in each language it declares. They come out again before packing: their content lives in
+    # resources.pri after that and the files are not payload.
+    & (Join-Path $root 'tools\Check-Strings.ps1') -StringsDir (Join-Path $root 'tools\strings') -ReswDir (Join-Path $stageDir 'Strings') | Out-Null
 
     # Edit the manifest as XML rather than by search-and-replace: the identity has to be exact.
     $manifest = [xml](Get-Content (Join-Path $root 'packaging\AppxManifest.xml') -Raw)

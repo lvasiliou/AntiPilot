@@ -179,3 +179,12 @@ GeneralGroupAbout = Acerca de
 OpenLogDescription = Cada pulsación de la tecla, y por qué falló lo que falló
 TrayDescription = Una forma de volver a esta ventana sin pasar por el menú Inicio
 DoubleTapEnableDescription = Una segunda pulsación dentro de la ventana de abajo ejecuta la acción configurada al final de esta página.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Pulsación larga
+LongPressEnable = Dar a la pulsación mantenida su propia acción
+LongPressEnableDescription = Mantener la tecla pulsada durante el tiempo indicado abajo ejecuta la acción definida al final de esta página.
+LongPressCostWarning = Una pulsación corta actúa ahora al soltar la tecla en lugar de al pulsarla, así que puede parecer un poco más lenta. Déjalo desactivado si no quieres la acción de mantener pulsado.
+LongPressThreshold = Contarla como pulsación larga después de
+LongPressDisabledHint = Mantener la tecla pulsada hace lo mismo que pulsarla.
+NothingHintLong = Una pulsación larga hace lo mismo que una corta.

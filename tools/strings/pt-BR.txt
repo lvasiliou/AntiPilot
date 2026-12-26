@@ -179,3 +179,12 @@ GeneralGroupAbout = Sobre
 OpenLogDescription = Cada toque na tecla, e por que algo falhou
 TrayDescription = Um jeito de voltar a esta janela sem passar pelo menu Iniciar
 DoubleTapEnableDescription = Um segundo toque dentro da janela abaixo executa a ação definida no fim desta página.
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = Toque longo
+LongPressEnable = Dar uma ação própria ao manter a tecla pressionada
+LongPressEnableDescription = Manter a tecla pressionada pelo tempo abaixo executa a ação definida no fim desta página.
+LongPressCostWarning = Um toque curto agora age quando você solta a tecla, e não quando a pressiona, então pode parecer um pouco mais lento. Deixe desativado, a menos que queira a ação de manter pressionada.
+LongPressThreshold = Contar como toque longo após
+LongPressDisabledHint = Manter a tecla pressionada faz o mesmo que pressioná-la.
+NothingHintLong = Um toque longo faz o mesmo que um curto.

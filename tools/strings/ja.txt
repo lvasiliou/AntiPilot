@@ -179,3 +179,12 @@ GeneralGroupAbout = バージョン情報
 OpenLogDescription = すべてのキー操作と、失敗した理由
 TrayDescription = スタート メニューを使わずにこのウィンドウへ戻る方法
 DoubleTapEnableDescription = 下の時間内に 2 回目を押すと、このページ下部で設定した動作が実行されます。
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = 長押し
+LongPressEnable = キーの長押しに専用の操作を割り当てる
+LongPressEnableDescription = 下の時間だけキーを押し続けると、このページの下部で設定した操作を実行します。
+LongPressCostWarning = 短く押した場合は、キーを押したときではなく離したときに動作するようになるため、少し遅く感じることがあります。長押しの操作が不要な場合はオフのままにしてください。
+LongPressThreshold = 長押しと見なすまでの時間
+LongPressDisabledHint = キーを長押ししても、押したときと同じ動作になります。
+NothingHintLong = 長押しは短く押したときと同じ動作になります。
