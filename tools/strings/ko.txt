@@ -67,7 +67,7 @@ FileDialogFilter = 프로그램 및 바로 가기|*.exe;*.lnk;*.bat;*.cmd;*.ps1;
 MenuKeyBody = 키가 메뉴 키(VK_APPS)를 보내므로 마우스 오른쪽 단추 클릭과 똑같이 포커스가 있는 대상의 상황에 맞는 메뉴가 열립니다.
 ElevatedHint = Windows는 관리자 권한으로 실행 중인 창을 향한 합성 입력을 차단하므로, 그런 창이 앞에 있는 동안에는 아무 일도 일어나지 않습니다.
 PaletteBody = 키를 누르면 팔레트 항목의 짧은 목록이 열립니다. 입력하면 필터링되고, 1-9로 항목을 실행하며, Esc로 닫습니다.
-PaletteEmptyWarning = 팔레트에 아직 항목이 없습니다. 팔레트 탭에서 추가하세요.
+PaletteEmptyWarning = 팔레트에 아직 항목이 없어 설치된 앱이 표시됩니다. 팔레트 탭에서 직접 항목을 추가하세요.
 WhenAlreadyRunning = 이미 실행 중일 때:
 BehaviourAlways = 하나 더 실행
 BehaviourFocus = 기존 창을 앞으로 가져오기
@@ -203,3 +203,14 @@ SystemShowDesktop = 바탕 화면 표시
 SystemHint = 이 동작들은 어떤 앱이 앞에 있든 Windows 자체에 적용됩니다.
 MicMuted = 마이크 음소거됨
 MicUnmuted = 마이크 켜짐
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = 창 없이 숨겨서 실행
+FileRunAsAdmin = 관리자 권한으로 실행
+PaletteMostUsed = 자주 쓰는 항목 먼저
+PaletteMostUsedDescription = 가장 자주 실행하는 항목이 맨 위로 올라가고 번호도 함께 바뀝니다.
+
+# ---- theme -------------------------------------------------------------------
+Theme = 테마
+ThemeLight = 라이트
+ThemeDark = 다크

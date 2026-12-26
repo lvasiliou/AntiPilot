@@ -67,7 +67,7 @@ FileDialogFilter = Programlar ve kısayollar|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url
 MenuKeyBody = Tuş, Menü tuşunu (VK_APPS) gönderir; böylece odaktaki şeyin bağlam menüsü açılır — tıpkı sağ tıklamada olduğu gibi.
 ElevatedHint = Windows, yönetici olarak çalışan pencerelere yönelik yapay girdiyi engeller; bu nedenle önde böyle bir pencere varken hiçbir şey olmaz.
 PaletteBody = Tuş, palet girdilerinizin kısa bir listesini açar. Filtrelemek için yazın, bir girdiyi çalıştırmak için 1-9'a, kapatmak için Esc'e basın.
-PaletteEmptyWarning = Palette henüz girdi yok. Palet sekmesinden ekleyin.
+PaletteEmptyWarning = Palette henüz girdi yok, bu yüzden yüklü uygulamalarınız gösterilir. Kendi girdilerinizi Palet sekmesinden ekleyin.
 WhenAlreadyRunning = Zaten çalışıyorsa:
 BehaviourAlways = Bir kopya daha başlat
 BehaviourFocus = Var olan pencereyi öne getir
@@ -203,3 +203,14 @@ SystemShowDesktop = Masaüstünü göster
 SystemHint = Bu eylemler, önde hangi uygulama olursa olsun Windows'un kendisinde çalışır.
 MicMuted = Mikrofon kapatıldı
 MicUnmuted = Mikrofon açık
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Gizli çalıştır, pencere olmadan
+FileRunAsAdmin = Yönetici olarak çalıştır
+PaletteMostUsed = En çok kullanılanlar önce
+PaletteMostUsedDescription = En sık çalıştırdığınız girdiler en üste çıkar, numaralar da onları izler.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Tema
+ThemeLight = Açık
+ThemeDark = Koyu

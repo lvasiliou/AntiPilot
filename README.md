@@ -5,6 +5,10 @@ a desktop program or a Microsoft Store app, send a keyboard shortcut, open a sma
 as the old **Menu / context-menu key**. Two quick presses can do something different from one, and
 the key can change its mind depending on which app is in front.
 
+Needs **Windows 11 24H2 (build 26100) or later** and the Windows App Runtime 2.7.2 or later, which
+the Store installs with it. Earlier Windows 11 releases are past their end of updates and are no
+longer supported.
+
 ## Why a whole app is needed
 
 Settings → Bluetooth & devices → Keyboard → Shortcuts and hotkeys → *Customize Copilot key on
@@ -97,7 +101,9 @@ Leave it off and there is no delay at all; the check is skipped entirely.
   apps go through `IApplicationActivationManager::ActivateApplication`; classic entries are handed
   to the shell as `shell:AppsFolder\…`.
 - **Launch a program, file, folder or link** — any path or URL, with optional arguments and working
-  directory. Environment variables are expanded.
+  directory. Environment variables are expanded. Two
+  checkboxes cover what a script usually wants: *Run hidden*, with no window, and *Run as
+  administrator*, which has Windows ask for consent each time.
 - **Send a keyboard shortcut** — any chord, into whatever has focus: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>,
   <kbd>Win</kbd>+<kbd>V</kbd>, Print Screen, the media keys, <kbd>F13</kbd>–<kbd>F24</kbd> for macro
   software. Capture it by pressing it, or pick one of the presets. Scan codes come from
@@ -112,6 +118,11 @@ Leave it off and there is no delay at all; the check is skipped entirely.
 - **Open a quick-launch palette** — a small keyboard-first list of your own entries. Type to filter,
   <kbd>1</kbd>–<kbd>9</kbd> to run one outright, <kbd>Esc</kbd> to dismiss. The chosen action runs
   *after* the palette closes, so a shortcut entry lands on the window you were actually using.
+  Apps, files, folders and links show the icon Explorer would show (a link borrows its handler's:
+  the default browser, for a web address). When what you type matches none of your entries, the
+  palette searches every installed app instead, so a miss is still a launch; with no entries at
+  all it is simply an app launcher. *Most used first* (off by default, because it moves the
+  numbers) orders the entries by how often you run them.
 
 Two more things shape what a press does:
 
@@ -148,7 +159,8 @@ path reads with; **Cancel** discards; closing with edits asks. **Test it** runs 
 action the way the key would. It is single-instance: starting it again brings the open window
 forward.
 
-An optional **notification-area icon** (settings, run the action, status) is **off by default** — a
+An optional **notification-area icon** (click for the palette, right-click for settings, run the
+action, status) is **off by default** — a
 resident process just to host one icon is a poor trade when the Start menu already opens the
 settings window. It has one checkbox for it, *"Show the tray icon, and start it when I sign in"*:
 ticking it puts the icon up immediately, unticking takes it away immediately. Since the icon lives in
@@ -175,20 +187,26 @@ and hide it again.
 
 ## Languages
 
-English plus twelve others, chosen from the Store acquisition report rather than from a list of big
+English plus eighteen others, chosen from the Store acquisition report rather than from a list of big
 languages: Russian, Spanish, Simplified Chinese, Brazilian Portuguese, Turkish, Japanese, Korean,
 Arabic, Indonesian, Traditional Chinese and Ukrainian, plus Greek because it is the author's own.
+Malay, Thai, Vietnamese, German, Hebrew and French came next, each between 0.4% and 0.9% of all
+installs: the largest markets that were still being served English.
 English covers 65% of installs on its own; the rest take it to about 97%. Ukrainian was the last
 added, at 1.2% of installs: until then those users were getting English, since Windows in uk-UA
 falls back to the package's first resource rather than to Russian.
+
+The **theme** is on the General page too: *Same as Windows* (the default), *Light* or *Dark*. It
+applies to the settings window, the palette and the tray menu.
 
 The language picker is on the **General** page of the settings window. Its default, and the value a
 fresh install has, is **"Same as Windows"** — stored as no value at all, so the app follows the
 system UI language and keeps following it if that changes. Picking a language pins it.
 
-**Arabic is translated but not yet mirrored.** windows-reactor has no way to set a window's flow
-direction, so the Arabic text reads right to left inside a left-to-right layout. The earlier
-builds mirrored the whole window; getting that back is waiting on the library.
+**Arabic and Hebrew are mirrored**: the window, its dialogs and the palette lay out right to left, and the
+tray menu opens that way too. windows-reactor has no way to set a window's flow direction, so
+`mirror.rs` goes under it to WinUI itself, listens for focus changes, and sets `FlowDirection`
+at the top of whichever tree the focus lands in.
 
 All the strings live in `tools\strings\en.txt` as plain `Key = text` lines, with one file per
 translation. `crates\app\build.rs` embeds every table in the executable and turns each key into a
@@ -360,6 +378,7 @@ crates/core/              everything a key press needs, and nothing that needs a
   tap.rs                  tells one press from two, across processes
   system.rs               the built-in Windows actions: media keys, microphone, lock, screenshot
   hold.rs                 tells a long press from a short one, by watching the key
+  usage.rs                counts what the palette runs, for most-used ordering
   input.rs                SendInput: the Menu key, chords, releasing stuck modifiers
   focus.rs                window and foreground lookup, for focus-or-launch and per-app rules
   launch.rs               Apps-folder items, files and links, and starting AntiPilot.exe
@@ -375,6 +394,9 @@ crates/app/               AntiPilot.exe: every window
     widgets.rs            the Windows 11 settings card and the other building blocks
     close_guard.rs        asking before the title bar's close button throws edits away
   palette.rs popup.rs     the quick-launch palette: frameless, acrylic, keyboard first
+  mirror.rs               right-to-left layout for Arabic and Hebrew, set on WinUI directly
+  theme.rs caption.rs     the System / Light / Dark setting, and caption buttons that match it
+  showcase.rs             debug builds only: the look the Store screenshots are taken in
   tray.rs menu_look.rs    the notification-area icon and its menu (plain Win32), themed with icons
   notify.rs               a failure, said as a notification that takes focus from nobody
   shell_icon.rs           the icon, its hidden window and its balloons, shared by the two above

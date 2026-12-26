@@ -51,7 +51,7 @@ Licenciado sob MIT. O texto completo da licença vem no aplicativo, em Sobre.
 
 REQUISITOS
 
-Windows 11, build 22621 ou mais recente. Selecione o AntiPilot uma vez em Configurações > Bluetooth e dispositivos > Teclado > Atalhos e teclas de atalho > Personalizar a tecla Copilot no teclado > Personalizado.
+Windows 11, build 26100 ou mais recente. Selecione o AntiPilot uma vez em Configurações > Bluetooth e dispositivos > Teclado > Atalhos e teclas de atalho > Personalizar a tecla Copilot no teclado > Personalizado.
 
 BOM SABER
 
@@ -60,7 +60,7 @@ O Windows bloqueia teclas simuladas destinadas a janelas executadas como adminis
 O AntiPilot muda apenas o que a tecla Copilot abre. Ele não remapeia outras teclas e não remove o Copilot do seu PC.
 
 [ReleaseNotes]
-A tecla ficou mais rápida. Um toque agora inicia um pequeno programa nativo em vez do runtime .NET: cerca de 50 milissegundos da tecla até a ação, em vez de 130, medidos no caminho que o Windows realmente percorre. Tudo o que precisa de uma janela - a paleta, a janela de configurações na primeira execução, um aviso quando uma ação falha - continua lá, só que é iniciado apenas quando necessário.
+A tecla ficou mais rápida. Um toque agora inicia um pequeno programa nativo: cerca de 50 milissegundos da tecla até a ação, em vez de 130, medidos no caminho que o Windows realmente percorre. Tudo o que precisa de uma janela - a paleta, a janela de configurações na primeira execução, um aviso quando uma ação falha - continua lá, só que é iniciado apenas quando necessário.
 
 A paleta de acesso rápido é nova: uma janela acrílica com cantos arredondados, o ícone real de cada aplicativo, programa, pasta ou link, linhas mais espaçosas que dizem o que cada entrada executa e um campo de pesquisa de verdade. Digitar filtra; 1-9 executam uma entrada na hora enquanto a pesquisa está vazia.
 

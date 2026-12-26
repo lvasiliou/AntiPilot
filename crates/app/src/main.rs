@@ -6,6 +6,7 @@
 #![windows_subsystem = "windows"]
 
 mod apps;
+mod caption;
 mod describe;
 mod file_dialog;
 mod key_status;
@@ -17,10 +18,13 @@ mod popup;
 mod registry;
 mod settings;
 mod shell_icon;
+mod showcase;
 mod single_instance;
 mod startup;
 mod strings;
+mod theme;
 mod menu_look;
+mod mirror;
 mod tray;
 mod validate;
 
@@ -81,7 +85,6 @@ fn main() {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let config = AppConfig::load();
     strings::select(&config.language);
-
     match role(&arguments, &activation::current_aumid()) {
         Role::Settings => {
             let Some(_only) = single_instance::claim_or_focus() else { return };

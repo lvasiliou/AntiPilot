@@ -8,6 +8,10 @@ const BRANDED_KEY: &str = "Software\\Microsoft\\Windows\\Shell\\BrandedKey";
 
 /// The one line the status card shows.
 pub fn describe() -> S {
+    if crate::showcase::on() {
+        return S::StatusActive;
+    }
+
     let Some(own) = package::aumid_of("AntiPilot") else { return S::StatusUnpackaged };
 
     let choice = registry::read_string(BRANDED_KEY, "BrandedKeyChoiceType").unwrap_or_default();

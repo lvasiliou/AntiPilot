@@ -1,0 +1,228 @@
+# Thai. 0.6% of installs.
+
+# ---- shared -----------------------------------------------------------------
+AppName = AntiPilot
+Nothing = ไม่ทำอะไร
+NoApp = (ไม่มีแอป)
+NoAppChosen = (ยังไม่ได้เลือกแอป)
+Ok = ตกลง
+Cancel = ยกเลิก
+Save = บันทึก
+Remove = เอาออก
+Add = เพิ่ม
+Close = ปิด
+Edit = แก้ไข
+
+# ---- action descriptions ----------------------------------------------------
+MenuKeyShort = แป้นเมนู
+PaletteShort = พาเลตต์เปิดใช้ด่วน
+HotkeyShort = แป้นพิมพ์ลัด
+
+# ---- settings window --------------------------------------------------------
+SettingsTitle = AntiPilot
+SettingsTagline = กำหนดว่าแป้น Copilot (และ Win+C) จะทำอะไรจริง ๆ
+OpenWindowsSettings = เปิดการตั้งค่า Windows
+TabSinglePress = กดครั้งเดียว
+TabDoublePress = กดสองครั้ง
+TabPerApp = รายแอป
+TabPalette = พาเลตต์
+TabGeneral = ทั่วไป
+GeneralGroupBehaviour = การเริ่มต้นและภาษา
+GeneralGroupTransfer = ไฟล์การตั้งค่า
+GeneralGroupAbout = เกี่ยวกับ
+OpenLogDescription = การกดแป้นทุกครั้ง และสาเหตุของสิ่งที่ล้มเหลว
+TrayDescription = ทางกลับมายังหน้าต่างนี้โดยไม่ต้องใช้เมนูเริ่ม
+DoThis = ทำสิ่งนี้:
+TestIt = ทดสอบ
+OpenLog = เปิดบันทึก
+About = เกี่ยวกับ
+ImportExport = นำเข้า / ส่งออก
+NothingHintTap = แป้นนี้ไม่ทำอะไรเลย เลือกรายการด้านบน
+NothingHintDouble = การกดสองครั้งทำเหมือนกับการกดครั้งเดียว
+ShowTrayAndStart = แสดงไอคอนในพื้นที่แจ้งเตือน และเริ่มเมื่อฉันลงชื่อเข้าใช้
+TrayNeedsInstall = ไอคอนในพื้นที่แจ้งเตือนเมื่อลงชื่อเข้าใช้ (ต้องใช้เวอร์ชันที่ติดตั้ง)
+TrayBlocked = ไอคอนในพื้นที่แจ้งเตือนเมื่อลงชื่อเข้าใช้ (ปิดอยู่ในตัวจัดการงาน)
+SaveBeforeClosing = บันทึกการเปลี่ยนแปลงก่อนปิดหรือไม่
+CouldNotSave = ไม่สามารถบันทึกการตั้งค่าได้
+NothingConfiguredYet = ยังไม่ได้กำหนดค่าอะไร
+MenuKeyTestHint = การทำงานของแป้นเมนูทดสอบได้จากแป้นพิมพ์เท่านั้น: ปิดหน้าต่างนี้ โฟกัสไปที่อย่างอื่น แล้วกดแป้น
+HotkeyTestHint = แป้นพิมพ์ลัดทดสอบได้จากแป้นพิมพ์เท่านั้น: ปิดหน้าต่างนี้ โฟกัสไปที่อย่างอื่น แล้วกดแป้น
+Language = ภาษา
+LanguageSystem = เหมือนกับ Windows
+LanguageRestartHint = ภาษาใหม่จะปรากฏเมื่อเปิดหน้าต่างครั้งถัดไป
+
+# ---- key status -------------------------------------------------------------
+StatusUnpackaged = รุ่นดีบัก — Windows มองเห็นเฉพาะ MSIX ที่ติดตั้งเท่านั้น
+StatusActive = แป้น Copilot และ Win+C เรียกใช้ AntiPilot
+StatusSearch = แป้น Copilot เปิดการค้นหา — เลือก AntiPilot →
+StatusOtherApp = แป้น Copilot เปิดแอปอื่น — เลือก AntiPilot →
+StatusDefault = แป้น Copilot ยังทำงานตามค่าเริ่มต้น →
+
+# ---- action editor ----------------------------------------------------------
+ModeNothing = ไม่ทำอะไร
+ModeShellApp = เปิดแอปที่ติดตั้งไว้  (เมนูเริ่ม หรือ Microsoft Store)
+ModeFile = เปิดโปรแกรม ไฟล์ โฟลเดอร์ หรือลิงก์
+ModeMenuKey = ทำงานเป็นแป้นเมนู  (แป้นเมนูบริบทแบบเดิม)
+ModeHotkey = ส่งแป้นพิมพ์ลัด
+ModePalette = แสดงพาเลตต์เปิดใช้ด่วน
+ChooseApp = เลือกแอป…
+Browse = เรียกดู…
+AppHint = ทุกอย่างในรายการแอปของเมนูเริ่มใช้ที่นี่ได้ รวมถึงแอปจาก Microsoft Store
+FileCaptionPath = โปรแกรม ไฟล์ โฟลเดอร์ หรือลิงก์
+FileCaptionArgs = อาร์กิวเมนต์ (ไม่บังคับ)
+FileCaptionWorkDir = เริ่มใน (ไม่บังคับ)
+FileHint = ตัวแปรสภาพแวดล้อม เช่น %USERPROFILE% จะถูกขยายค่า
+FilePlaceholder = C:\Windows\System32\notepad.exe   หรือ   https://example.com
+FileDialogTitle = เลือกโปรแกรมหรือไฟล์
+FileDialogFilter = โปรแกรมและทางลัด|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|ไฟล์ทั้งหมด|*.*
+MenuKeyBody = แป้นนี้ส่งแป้นเมนู (VK_APPS) เมนูบริบทของสิ่งที่มีโฟกัสอยู่จึงเปิดขึ้น — เหมือนการคลิกขวาทุกประการ
+ElevatedHint = Windows บล็อกการป้อนข้อมูลจำลองที่ส่งไปยังหน้าต่างซึ่งทำงานในฐานะผู้ดูแลระบบ การทำงานนี้จึงไม่มีผลขณะที่แอปที่ยกระดับสิทธิ์อยู่ด้านหน้า
+PaletteBody = แป้นนี้เปิดรายการสั้น ๆ ของรายการในพาเลตต์ พิมพ์เพื่อกรอง กด 1-9 เพื่อเรียกใช้รายการ กด Esc เพื่อปิด
+PaletteEmptyWarning = พาเลตต์ยังไม่มีรายการ จึงแสดงแอปที่ติดตั้งไว้แทน เพิ่มรายการของคุณเองได้ที่แท็บ พาเลตต์
+WhenAlreadyRunning = เมื่อทำงานอยู่แล้ว:
+BehaviourAlways = เปิดอีกชุดหนึ่ง
+BehaviourFocus = นำหน้าต่างที่มีอยู่มาไว้ด้านหน้า
+BehaviourToggle = นำมาไว้ด้านหน้า หรือย่อเล็กสุดหากอยู่ด้านหน้าแล้ว
+BehaviourHint = การโฟกัสหน้าต่างที่มีอยู่ต้องให้แอปทำงานในฐานะคุณ ไม่ใช่ในฐานะผู้ดูแลระบบ
+
+# ---- hotkey capture ---------------------------------------------------------
+HotkeyCaption = แป้นพิมพ์ลัดที่จะส่ง
+HotkeyPlaceholder = คลิกที่นี่ แล้วกดแป้นพิมพ์ลัด
+HotkeyRecording = กดแป้นพิมพ์ลัดตอนนี้…
+HotkeyClear = ล้าง
+HotkeyHint = ส่งไปยังสิ่งที่มีโฟกัสอยู่ แป้นปรับเปลี่ยนเพียงอย่างเดียวไม่ถือเป็นแป้นพิมพ์ลัด — เพิ่มแป้นปกติด้วย
+HotkeyPresets = ค่าที่ตั้งไว้ล่วงหน้า:
+HotkeyInvalid = นี่ไม่ใช่แป้นพิมพ์ลัดที่ AntiPilot ส่งได้
+PresetTaskManager = ตัวจัดการงาน
+PresetClipboard = ประวัติคลิปบอร์ด
+PresetSnip = สนิปหน้าจอ
+PresetExplorer = File Explorer
+PresetEmoji = แผงอีโมจิ
+PresetPrintScreen = Print Screen
+PresetLock = ล็อกพีซี
+PresetShowDesktop = แสดงเดสก์ท็อป
+PresetPlayPause = เล่น / หยุดชั่วคราว
+PresetMute = ปิดเสียง
+
+# ---- app picker -------------------------------------------------------------
+PickerTitle = เลือกแอป
+PickerSearch = ค้นหาแอป
+PickerLoading = กำลังอ่านรายการแอป…
+PickerCount = {0} แอป
+PickerNoMatch = ไม่มีรายการที่ตรงกัน
+PickerColumnApp = แอป
+PickerSelect = เลือก
+PickerFailed = ไม่สามารถอ่านรายการแอปที่ติดตั้งไว้ได้
+
+# ---- per-app rules ----------------------------------------------------------
+PerAppIntro = ให้แป้นทำหน้าที่ต่างออกไปขณะที่แอปใดแอปหนึ่งอยู่ด้านหน้า กฎจะถูกตรวจจากบนลงล่าง สิ่งที่ไม่ตรงกับกฎใดจะใช้การทำงานของการกดครั้งเดียว
+PerAppColumnApp = เมื่อสิ่งนี้อยู่ด้านหน้า
+PerAppColumnAction = แป้นทำสิ่งนี้
+PerAppAdd = เพิ่มกฎ…
+PerAppEditAction = เปลี่ยนการทำงาน…
+PerAppProcess = ชื่อกระบวนการ
+PerAppProcessHint = ชื่อไฟล์ปฏิบัติการ จะมี .exe หรือไม่ก็ได้ — เช่น chrome หรือ devenv
+PerAppPickRunning = เลือกแอปที่กำลังทำงาน…
+PerAppNoRules = ยังไม่มีกฎ แป้นทำสิ่งเดียวกันในทุกที่
+PerAppDuplicate = มีกฎสำหรับแอปนั้นอยู่แล้ว
+
+# ---- palette ----------------------------------------------------------------
+PaletteIntro = รายการที่แสดงเมื่อการทำงานถูกตั้งเป็น "แสดงพาเลตต์เปิดใช้ด่วน" เก้ารายการแรกเรียกใช้ได้ด้วยการกด 1-9
+PaletteColumnLabel = ชื่อ
+PaletteColumnAction = เรียกใช้
+PaletteAdd = เพิ่มรายการ…
+PaletteMoveUp = ย้ายขึ้น
+PaletteMoveDown = ย้ายลง
+PaletteNoEntries = ยังไม่มีรายการ
+PaletteLabelCaption = ชื่อ (ไม่บังคับ)
+PaletteWindowTitle = AntiPilot
+PaletteFilterPlaceholder = ค้นหา
+PaletteNoMatch = ไม่มีรายการที่ตรงกัน
+
+# ---- double press -----------------------------------------------------------
+DoubleTapEnable = กำหนดการทำงานแยกสำหรับการกดเร็ว ๆ สองครั้ง
+DoubleTapEnableDescription = การกดครั้งที่สองภายในช่วงเวลาด้านล่างจะเรียกใช้การทำงานที่ตั้งไว้ท้ายหน้านี้
+DoubleTapCostWarning = การกดครั้งเดียวต้องรอ {0} มิลลิวินาทีเพื่อดูว่าจะมีการกดครั้งที่สองหรือไม่ ทุกการกดจึงรู้สึกช้าลงเท่านั้น ปิดไว้เว้นแต่คุณต้องการการทำงานที่สอง
+DoubleTapWindow = รอการกดครั้งที่สองเป็นเวลา
+DoubleTapMilliseconds = {0} มิลลิวินาที
+DoubleTapDisabledHint = การกดเร็ว ๆ สองครั้งเพียงเรียกใช้การทำงานของการกดครั้งเดียวสองรอบ
+
+# ---- import / export --------------------------------------------------------
+ExportTitle = ส่งออกการตั้งค่า AntiPilot
+ImportTitle = นำเข้าการตั้งค่า AntiPilot
+ConfigFilter = การตั้งค่า AntiPilot|*.json|ไฟล์ทั้งหมด|*.*
+ExportDone = ส่งออกการตั้งค่าแล้ว
+ImportFailed = ไฟล์นั้นไม่ใช่ไฟล์การตั้งค่า AntiPilot ที่อ่านได้
+ImportConfirm = แทนที่การตั้งค่าปัจจุบันด้วยการตั้งค่าในไฟล์นี้หรือไม่
+ImportDone = นำเข้าการตั้งค่าแล้ว
+ExportButton = ส่งออก…
+ImportButton = นำเข้า…
+
+# ---- tray -------------------------------------------------------------------
+TraySettings = การตั้งค่า…
+TrayRunAction = เรียกใช้การทำงานของแป้น
+TrayRunNamed = เรียกใช้: {0}
+TrayNothingConfigured = ยังไม่ได้กำหนดค่า
+TrayCustomiseKey = กำหนดแป้น Copilot เองใน Windows…
+TrayStartWithSignIn = เริ่มเมื่อฉันลงชื่อเข้าใช้
+TrayStartBlocked = เริ่มเมื่อฉันลงชื่อเข้าใช้ (ปิดอยู่ในตัวจัดการงาน)
+TrayAbout = เกี่ยวกับ AntiPilot…
+TrayExit = ออก
+TrayTooltip = AntiPilot — {0}
+TrayNotSetUp = ยังไม่ได้ตั้งค่า
+TrayIntroTitle = AntiPilot อยู่ในพื้นที่แจ้งเตือน
+TrayIntroBody = Windows ซ่อนไอคอนใหม่: คลิก ^ ข้างนาฬิกา แล้วลาก AntiPilot ไปไว้บนแถบงานเพื่อให้มองเห็นตลอด
+TrayMenuKeyOnly = การทำงานของแป้นเมนูมีความหมายเฉพาะเมื่อคุณกดแป้นด้วยตัวเอง
+TrayStartupBlockedBody = Windows จำไว้ว่าสิ่งนี้ถูกปิดในตัวจัดการงาน และมีเพียงคุณเท่านั้นที่เปิดกลับได้: ตัวจัดการงาน → แอปเริ่มต้นระบบ → "AntiPilot tray icon"
+TrayStartupFailed = Windows ไม่ยอมเปิดใช้งานงานเริ่มต้นระบบ
+TrayCouldNotStart = ไม่สามารถเริ่มไอคอนในพื้นที่แจ้งเตือนได้
+
+# ---- errors -----------------------------------------------------------------
+ActionFailedTitle = AntiPilot ไม่สามารถเรียกใช้การทำงานได้
+ActionFailedBody = {0}
+TargetMissingApp = แอปนั้นไม่ได้ติดตั้งอยู่แล้ว
+TargetMissingFile = ไฟล์หรือโฟลเดอร์นั้นไม่อยู่ที่นั่นแล้ว
+ValidationTitle = ตรวจสอบสิ่งนี้ก่อนบันทึก
+ValidationContinue = บันทึกต่อไป
+
+# ---- about ------------------------------------------------------------------
+AboutTitle = เกี่ยวกับ AntiPilot
+AboutVersion = เวอร์ชัน {0}
+AboutVersionUnknown = ไม่ทราบเวอร์ชัน
+AboutUnpackaged = ทำงานแบบไม่ได้แพ็กเกจ
+AboutTagline = ทำให้แป้น Copilot เปิดแอปที่คุณเลือก ส่งแป้นพิมพ์ลัด หรือทำงานเป็นแป้นเมนู
+
+# ---- long press -------------------------------------------------------------
+TabLongPress = กดค้าง
+LongPressEnable = กำหนดการทำงานแยกสำหรับการกดแป้นค้าง
+LongPressEnableDescription = การกดแป้นค้างไว้ตามเวลาด้านล่างจะเรียกใช้การทำงานที่ตั้งไว้ท้ายหน้านี้
+LongPressCostWarning = การกดสั้นจะทำงานเมื่อคุณปล่อยแป้นแทนที่จะเป็นตอนกด จึงอาจรู้สึกช้าลงเล็กน้อย ปิดไว้เว้นแต่คุณต้องการการทำงานของการกดค้าง
+LongPressThreshold = นับเป็นการกดค้างหลังจาก
+LongPressDisabledHint = การกดแป้นค้างทำเหมือนกับการกดแป้น
+NothingHintLong = การกดค้างทำเหมือนกับการกดสั้น
+
+# ---- system actions ---------------------------------------------------------
+ModeSystem = ทำบางอย่างใน Windows
+SystemCaption = สิ่งที่จะทำ
+SystemPlayPause = เล่นหรือหยุดสื่อชั่วคราว
+SystemNextTrack = แทร็กถัดไป
+SystemPreviousTrack = แทร็กก่อนหน้า
+SystemMuteSound = ปิดหรือเปิดเสียง
+SystemMuteMicrophone = ปิดหรือเปิดเสียงไมโครโฟน
+SystemLock = ล็อกพีซี
+SystemScreenshot = จับภาพหน้าจอ
+SystemShowDesktop = แสดงเดสก์ท็อป
+SystemHint = สิ่งเหล่านี้ทำงานกับ Windows เอง ไม่ว่าแอปใดจะอยู่ด้านหน้า
+MicMuted = ปิดเสียงไมโครโฟนแล้ว
+MicUnmuted = เปิดไมโครโฟนแล้ว
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = เรียกใช้แบบซ่อน โดยไม่มีหน้าต่าง
+FileRunAsAdmin = เรียกใช้ในฐานะผู้ดูแลระบบ
+PaletteMostUsed = ใช้บ่อยที่สุดก่อน
+PaletteMostUsedDescription = รายการที่คุณเรียกใช้บ่อยที่สุดจะย้ายขึ้นไปด้านบน และหมายเลขจะตามไปด้วย
+
+# ---- theme -------------------------------------------------------------------
+Theme = ธีม
+ThemeLight = สว่าง
+ThemeDark = มืด

@@ -21,15 +21,22 @@
   </Properties>
 
   <Dependencies>
-    <!-- Copilot hardware key providers are supported from build 22621 onwards. -->
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26200.0" />
+    <!--
+      Windows 11 24H2 (build 26100) and later: the oldest release Microsoft still services, as
+      25H2, 26H1 and 26H2 on every edition and as 24H2 on Enterprise, Education and LTSC 2024.
+      22H2 and 23H2, which the key itself would work on, are past their end of updates. 24H2
+      Home and Pro are too, but share their build number with the LTSC release and cannot be
+      told apart here.
+    -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.26100.0" MaxVersionTested="10.0.26300.0" />
     <!--
       WinUI, for every window AntiPilot.exe shows. The Store installs it alongside the app; a
       sideload needs it present already, which any machine with a current WinUI 3 app on it has.
-      The minimum is the one windows-reactor asks for when it attaches to the runtime. Both
-      executables link the C runtime statically, so there is no VCLibs dependency.
+      The minimum is the newest patch of the one line Microsoft still services (2.0, patched to
+      2.7.2); windows-reactor itself would attach to 2.6.4. Both executables link the C runtime
+      statically, so there is no VCLibs dependency.
     -->
-    <PackageDependency Name="Microsoft.WindowsAppRuntime.2" MinVersion="2.6.4.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+    <PackageDependency Name="Microsoft.WindowsAppRuntime.2" MinVersion="2.7.2.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
   </Dependencies>
 
   <!--
@@ -53,6 +60,12 @@
     <Resource Language="zh-Hant" />
     <Resource Language="el" />
     <Resource Language="uk" />
+    <Resource Language="ms" />
+    <Resource Language="th" />
+    <Resource Language="vi" />
+    <Resource Language="de" />
+    <Resource Language="he" />
+    <Resource Language="fr" />
   </Resources>
 
   <!--

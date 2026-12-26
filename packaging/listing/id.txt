@@ -51,7 +51,7 @@ Berlisensi MIT. Teks lisensi lengkapnya disertakan di dalam aplikasi, di bagian 
 
 PERSYARATAN
 
-Windows 11, build 22621 atau lebih baru. Pilih AntiPilot sekali di Pengaturan > Bluetooth & perangkat > Keyboard > Pintasan dan tombol pintas > Sesuaikan tombol Copilot pada keyboard > Kustom.
+Windows 11, build 26100 atau lebih baru. Pilih AntiPilot sekali di Pengaturan > Bluetooth & perangkat > Keyboard > Pintasan dan tombol pintas > Sesuaikan tombol Copilot pada keyboard > Kustom.
 
 PERLU DIKETAHUI
 
@@ -60,7 +60,7 @@ Windows memblokir ketukan tombol sintetis yang ditujukan ke jendela yang berjala
 AntiPilot hanya mengubah apa yang dijalankan tombol Copilot. Ia tidak memetakan ulang tombol lain, dan tidak menghapus Copilot dari PC Anda.
 
 [ReleaseNotes]
-Tombolnya lebih cepat. Satu tekanan kini menjalankan program native kecil, bukan runtime .NET: sekitar 50 milidetik dari tombol ke aksi, bukan 130, diukur pada jalur yang benar-benar dilalui Windows. Semua yang membutuhkan jendela - palet, jendela pengaturan saat pertama kali dijalankan, pesan saat sebuah aksi gagal - tetap ada, hanya dijalankan ketika diperlukan.
+Tombolnya lebih cepat. Satu tekanan kini menjalankan program native kecil: sekitar 50 milidetik dari tombol ke aksi, bukan 130, diukur pada jalur yang benar-benar dilalui Windows. Semua yang membutuhkan jendela - palet, jendela pengaturan saat pertama kali dijalankan, pesan saat sebuah aksi gagal - tetap ada, hanya dijalankan ketika diperlukan.
 
 Palet peluncur cepat kini baru: jendela akrilik bersudut membulat, ikon asli setiap aplikasi, program, folder, atau tautan, baris yang lebih lega dan menyebutkan apa yang dijalankan tiap entri, serta kolom pencarian yang sesungguhnya. Mengetik akan menyaring; 1-9 langsung menjalankan entri selama pencarian kosong.
 

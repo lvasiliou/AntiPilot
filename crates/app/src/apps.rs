@@ -2,14 +2,16 @@
 
 use crate::{package, png};
 use antipilot_core::log;
-use antipilot_core::text::{is_blank, starts_with_ignore_case, wide};
+use antipilot_core::text::{expand_environment, is_blank, starts_with_ignore_case, wide};
+use std::path::Path;
 use windows::Win32::Foundation::SIZE;
 use windows::Win32::Graphics::Gdi::{
     BI_RGB, BITMAP, BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, DeleteObject, GetDC, GetDIBits, GetObjectW, HBITMAP, ReleaseDC,
 };
 use windows::Win32::System::Com::{CoTaskMemFree, COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
+use windows::Win32::Storage::FileSystem::SearchPathW;
 use windows::Win32::UI::Shell::{
-    BHID_EnumItems, FOLDERID_AppsFolder, IEnumShellItems, IShellItem, IShellItemImageFactory, KF_FLAG_DEFAULT, SHCreateItemFromParsingName,
+    ASSOCF_NONE, ASSOCSTR_EXECUTABLE, AssocQueryStringW, BHID_EnumItems, FOLDERID_AppsFolder, IEnumShellItems, IShellItem, IShellItemImageFactory, KF_FLAG_DEFAULT, SHCreateItemFromParsingName,
     SHGetKnownFolderItem, SIGDN, SIGDN_NORMALDISPLAY, SIGDN_PARENTRELATIVEPARSING, SIIGBF_BIGGERSIZEOK, SIIGBF_ICONONLY,
 };
 use windows::core::{Interface, PCWSTR};
@@ -159,10 +161,49 @@ fn bitmap_to_png(bitmap: HBITMAP) -> Option<Vec<u8>> {
     (lines == info.bmHeight).then(|| png::encode_bgra_premultiplied(info.bmWidth as u32, info.bmHeight as u32, &pixels))
 }
 
-/// An app's icon as PNG bytes, at least `size` pixels square where the app has one that large.
-pub fn icon_png(parsing_name: &str, size: i32) -> Option<Vec<u8>> {
-    let _apartment = Apartment::enter();
-    let factory: IShellItemImageFactory = item_for(parsing_name)?.cast().ok()?;
+fn text_from(buffer: &[u16]) -> String {
+    String::from_utf16_lossy(&buffer[..buffer.iter().position(|unit| *unit == 0).unwrap_or(buffer.len())])
+}
+
+/// The program Windows opens `scheme:` links with: the default browser, for `https`.
+fn handler_of(scheme: &str) -> Option<String> {
+    let scheme = wide(scheme);
+    let mut buffer = [0u16; 1024];
+    let mut length = buffer.len() as u32;
+    let found = unsafe {
+        AssocQueryStringW(ASSOCF_NONE, ASSOCSTR_EXECUTABLE, PCWSTR(scheme.as_ptr()), PCWSTR::null(), Some(windows::core::PWSTR(buffer.as_mut_ptr())), &mut length)
+    };
+    found.is_ok().then(|| text_from(&buffer)).filter(|path| !path.is_empty())
+}
+
+/// Where a bare name such as `notepad.exe` is found, the way starting it would find it.
+fn on_search_path(name: &str) -> Option<String> {
+    let (name, extension) = (wide(name), wide(".exe"));
+    let mut buffer = [0u16; 1024];
+    let length = unsafe { SearchPathW(PCWSTR::null(), PCWSTR(name.as_ptr()), PCWSTR(extension.as_ptr()), Some(&mut buffer), None) } as usize;
+    (length > 0 && length < buffer.len()).then(|| text_from(&buffer))
+}
+
+/// The file whose icon stands for `target`, which is whatever a File action can hold: a path, a
+/// bare program name, or a link. A link has no file, so it borrows its handler's: for a web
+/// address, the default browser.
+fn file_standing_for(target: &str) -> Option<String> {
+    let target = expand_environment(target.trim().trim_matches('"'));
+    if Path::new(&target).exists() {
+        return Some(target);
+    }
+
+    let scheme_end = target.find(':').filter(|&colon| colon > 1)?;
+    let scheme = &target[..scheme_end];
+    if scheme.chars().all(|letter| letter.is_ascii_alphanumeric() || "+-.".contains(letter)) {
+        return handler_of(scheme);
+    }
+
+    None
+}
+
+fn image_of(item: IShellItem, size: i32) -> Option<Vec<u8>> {
+    let factory: IShellItemImageFactory = item.cast().ok()?;
     let bitmap = unsafe { factory.GetImage(SIZE { cx: size, cy: size }, SIIGBF_ICONONLY | SIIGBF_BIGGERSIZEOK) }.ok()?;
     let png = bitmap_to_png(bitmap);
     unsafe {
@@ -170,6 +211,21 @@ pub fn icon_png(parsing_name: &str, size: i32) -> Option<Vec<u8>> {
     }
 
     png
+}
+
+/// An app's icon as PNG bytes, at least `size` pixels square where the app has one that large.
+pub fn icon_png(parsing_name: &str, size: i32) -> Option<Vec<u8>> {
+    let _apartment = Apartment::enter();
+    image_of(item_for(parsing_name)?, size)
+}
+
+/// The icon Explorer would show for what a File action opens: the program's own, the document
+/// type's, the folder's, or for a link the icon of the program that opens it.
+pub fn file_icon_png(target: &str, size: i32) -> Option<Vec<u8>> {
+    let _apartment = Apartment::enter();
+    let file = file_standing_for(target).or_else(|| on_search_path(&expand_environment(target.trim())))?;
+    let path = wide(&file);
+    image_of(unsafe { SHCreateItemFromParsingName(PCWSTR(path.as_ptr()), None) }.ok()?, size)
 }
 
 #[cfg(test)]
@@ -195,6 +251,20 @@ mod tests {
         assert!(apps.windows(2).all(|pair| pair[0].name.to_lowercase() <= pair[1].name.to_lowercase()));
         assert!(exists(&apps[0].parsing_name));
         assert!(!exists("NoSuchPublisher.NoSuchApp_0000000000000!App"));
+    }
+
+    #[test]
+    fn files_folders_programs_and_links_have_icons() {
+        for target in ["%WINDIR%", "%WINDIR%\\explorer.exe", "notepad", "https://example.com", "mailto:someone@example.com"] {
+            let png = file_icon_png(target, 32);
+            // No mail program is no failure; everything else every Windows has.
+            if !target.starts_with("mailto") {
+                assert_eq!(&png.unwrap_or_else(|| panic!("no icon for {target}"))[1..4], b"PNG");
+            }
+        }
+
+        assert!(file_icon_png("Z:\\no\\such\\thing.xyz", 32).is_none());
+        assert!(file_icon_png("no-such-program-anywhere", 32).is_none());
     }
 
     #[test]

@@ -11,8 +11,8 @@ use windows::Win32::UI::Shell::{
     AO_NONE, ApplicationActivationManager, IApplicationActivationManager, SEE_MASK_FLAG_NO_UI, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW,
     ShellExecuteExW,
 };
-use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
-use windows::core::PCWSTR;
+use windows::Win32::UI::WindowsAndMessaging::{SW_HIDE, SW_SHOWNORMAL};
+use windows::core::{PCWSTR, w};
 
 /// The executable that owns every window: settings, the palette, the tray icon, failure balloons.
 pub const APP_EXE: &str = "AntiPilot.exe";
@@ -34,17 +34,32 @@ impl Drop for ComScope {
     }
 }
 
+/// How the shell should start something, beyond what to start.
+#[derive(Clone, Copy, Default)]
+struct Manner {
+    /// With no window at all.
+    hidden: bool,
+
+    /// Elevated: the shell's `runas` verb, which has Windows ask for consent first.
+    elevated: bool,
+}
+
 fn run_shell(file: &str, parameters: &str, directory: &str) -> bool {
+    run_shell_in(file, parameters, directory, Manner::default())
+}
+
+fn run_shell_in(file: &str, parameters: &str, directory: &str, manner: Manner) -> bool {
     let (file, parameters, directory) = (wide(file), wide(parameters), wide(directory));
     let optional = |text: &[u16]| if text.len() > 1 { PCWSTR(text.as_ptr()) } else { PCWSTR::null() };
 
     let mut info = SHELLEXECUTEINFOW {
         cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
         fMask: SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI,
+        lpVerb: if manner.elevated { w!("runas") } else { PCWSTR::null() },
         lpFile: PCWSTR(file.as_ptr()),
         lpParameters: optional(&parameters),
         lpDirectory: optional(&directory),
-        nShow: SW_SHOWNORMAL.0,
+        nShow: if manner.hidden { SW_HIDE.0 } else { SW_SHOWNORMAL.0 },
         ..Default::default()
     };
 
@@ -83,7 +98,7 @@ pub fn apps_folder_item(parsing_name: &str) -> Result<(), String> {
 }
 
 /// Hands a File action to the shell: a program, a document, a folder or a URL, with its
-/// arguments and start-in folder.
+/// arguments and start-in folder, hidden or elevated when the action asks for that.
 pub fn file(action: &KeyAction) -> Result<(), String> {
     let _com = ComScope::enter();
 
@@ -98,8 +113,13 @@ pub fn file(action: &KeyAction) -> Result<(), String> {
         String::new()
     };
 
-    log::write(format!("Launching '{file_name}' {arguments}"));
-    if run_shell(&file_name, &arguments, &directory) {
+    let manner = Manner { hidden: action.hidden, elevated: action.elevated };
+    log::write(format!(
+        "Launching '{file_name}' {arguments}{}{}",
+        if manner.hidden { " (hidden)" } else { "" },
+        if manner.elevated { " (as administrator)" } else { "" }
+    ));
+    if run_shell_in(&file_name, &arguments, &directory, manner) {
         Ok(())
     } else {
         Err(format!("Could not start '{file_name}': {}", describe_last_error()))

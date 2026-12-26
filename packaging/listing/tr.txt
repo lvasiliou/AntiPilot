@@ -51,7 +51,7 @@ MIT lisanslı. Lisansın tam metni uygulamayla birlikte gelir, Hakkında bölüm
 
 GEREKSİNİMLER
 
-Windows 11, derleme 22621 veya daha yenisi. AntiPilot'u bir kez Ayarlar > Bluetooth ve cihazlar > Klavye > Kısayollar ve erişim tuşları > Klavyedeki Copilot tuşunu özelleştir > Özel altından seçin.
+Windows 11, derleme 26100 veya daha yenisi. AntiPilot'u bir kez Ayarlar > Bluetooth ve cihazlar > Klavye > Kısayollar ve erişim tuşları > Klavyedeki Copilot tuşunu özelleştir > Özel altından seçin.
 
 BİLİNMESİ GEREKENLER
 
@@ -60,7 +60,7 @@ Windows, yönetici olarak çalışan pencerelere yönelik yapay tuş vuruşları
 AntiPilot yalnızca Copilot tuşunun neyi başlattığını değiştirir. Başka tuşları yeniden atamaz ve Copilot'u bilgisayarınızdan kaldırmaz.
 
 [ReleaseNotes]
-Tuş artık daha hızlı. Bir basış artık .NET çalışma zamanı yerine küçük bir yerel program başlatıyor: tuştan eyleme 130 yerine yaklaşık 50 milisaniye; Windows'un gerçekten izlediği yolda ölçüldü. Pencere gerektiren her şey - palet, ilk çalıştırmadaki ayarlar penceresi, bir eylem başarısız olduğunda gösterilen ileti - yerinde duruyor, yalnızca gerektiğinde başlatılıyor.
+Tuş artık daha hızlı. Bir basış artık küçük bir yerel program başlatıyor: tuştan eyleme 130 yerine yaklaşık 50 milisaniye; Windows'un gerçekten izlediği yolda ölçüldü. Pencere gerektiren her şey - palet, ilk çalıştırmadaki ayarlar penceresi, bir eylem başarısız olduğunda gösterilen ileti - yerinde duruyor, yalnızca gerektiğinde başlatılıyor.
 
 Hızlı başlatma paleti yenilendi: yuvarlatılmış köşeli akrilik bir pencere, her uygulamanın, programın, klasörün veya bağlantının gerçek simgesi, girişin neyi çalıştırdığını söyleyen daha ferah satırlar ve gerçek bir arama alanı. Yazmak filtreler; arama boşken 1-9 bir girişi doğrudan çalıştırır.
 

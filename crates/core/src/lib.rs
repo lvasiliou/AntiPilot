@@ -17,3 +17,4 @@ pub mod press;
 pub mod system;
 pub mod tap;
 pub mod text;
+pub mod usage;

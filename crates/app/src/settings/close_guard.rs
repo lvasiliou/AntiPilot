@@ -29,6 +29,7 @@ unsafe extern "system" fn window_procedure(window: HWND, message: u32, wparam: W
 /// Routes the window's close button through [`Message::CloseRequested`].
 pub fn install(context: &ComponentContext<Settings>) {
     SENDER.set(Some(context.sender()));
+    crate::mirror::keep_mirrored();
     let _ = context.run_window(|window| {
         unsafe {
             let window = HWND(window.as_raw());
@@ -40,6 +41,7 @@ pub fn install(context: &ComponentContext<Settings>) {
                     SendMessageW(window, WM_SETICON, Some(WPARAM(which as usize)), Some(LPARAM(icon.0 as isize)));
                 }
             }
+
         }
 
         Message::Nothing

@@ -107,7 +107,7 @@ MIT licensed. The full licence text ships in the app under About.
 
 **Requirements**
 
-- Windows 11, build 22621 or newer
+- Windows 11, build 26100 or newer
 - Selecting AntiPilot once under Settings → Bluetooth & devices → Keyboard → Shortcuts and hotkeys
   → Customize Copilot key on keyboard → Custom
 
@@ -155,7 +155,7 @@ older UI). Never shown to customers; they only feed Store search. These seven us
 
 ## What's new in this version  *(max 1500)*
 
-The key is faster. A press now starts a small native program instead of the .NET runtime: about 50 milliseconds from key to action instead of 130, measured on the path Windows really takes. Anything that needs a window - the palette, the settings window on a first run, a message when an action fails - is still there, just started only when it is needed.
+The key is faster. A press now starts a small native program: about 50 milliseconds from key to action instead of 130, measured on the path Windows really takes. Anything that needs a window - the palette, the settings window on a first run, a message when an action fails - is still there, just started only when it is needed.
 
 The quick-launch palette is new: an acrylic window with rounded corners, the real icon of each app, program, folder or link, roomier rows that say what an entry runs, and a proper search field. Typing filters; 1-9 run an entry outright while the search is empty.
 

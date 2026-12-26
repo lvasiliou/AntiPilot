@@ -195,7 +195,7 @@ $priConfig = Join-Path $buildDir 'priconfig.xml'
 # only en-US and Windows reports the package as English-only. The executables carry their own
 # strings and need nothing from the index; this is what makes the Store listing say the app is
 # available in these languages.
-$priLanguages = 'en-US_ru_es_zh-Hans_pt-BR_tr_ja_ko_ar_id_zh-Hant_el_uk'
+$priLanguages = 'en-US_ru_es_zh-Hans_pt-BR_tr_ja_ko_ar_id_zh-Hant_el_uk_ms_th_vi_de_he_fr'
 Invoke-Tool $makepri @('createconfig', '/cf', $priConfig, '/dq', $priLanguages, '/o')
 
 foreach ($arch in $Architectures) {

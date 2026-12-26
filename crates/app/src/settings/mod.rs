@@ -12,7 +12,7 @@ mod widgets;
 use crate::startup::{self, Availability};
 use crate::strings::{self, S, tr};
 use crate::{apps, file_dialog, key_status, validate};
-use antipilot_core::config::{ActionKind, AppConfig, AppRule, KeyAction, LaunchBehaviour};
+use antipilot_core::config::{ActionKind, AppConfig, AppRule, KeyAction, LaunchBehaviour, Theme};
 use antipilot_core::hotkey::Hotkey;
 use antipilot_core::{launch, log, press};
 use std::collections::HashMap;
@@ -100,6 +100,7 @@ pub enum Message {
     DoubleTapEnabled(bool),
     DoubleTapWindow(f64),
     LongPressEnabled(bool),
+    PaletteMostUsedFirst(bool),
     LongPressTime(f64),
 
     RuleAdd,
@@ -121,6 +122,7 @@ pub enum Message {
 
     Startup(bool),
     Language(Option<usize>),
+    Theme(Option<usize>),
     Export,
     Exported(Option<PathBuf>),
     Import,
@@ -312,6 +314,8 @@ impl Settings {
             EditMessage::Path(text) => action.path = text,
             EditMessage::Arguments(text) => action.arguments = text,
             EditMessage::WorkingDirectory(text) => action.working_directory = text,
+            EditMessage::Hidden(hidden) => action.hidden = hidden,
+            EditMessage::Elevated(elevated) => action.elevated = elevated,
             EditMessage::Label(text) => action.label = text,
             EditMessage::Browsed(Some(path)) => action.path = path.to_string_lossy().into_owned(),
             EditMessage::Browsed(None) => return,
@@ -442,6 +446,14 @@ impl Settings {
     }
 }
 
+/// Has the window's caption buttons match `theme`; see [`crate::caption`].
+fn follow_caption(context: &ComponentContext<Settings>, theme: Theme) {
+    let _ = context.run_window(move |window| {
+        crate::caption::follow(HWND(window.as_raw()), theme);
+        Message::Nothing
+    });
+}
+
 impl Component for Settings {
     type Input = ();
     type Message = Message;
@@ -465,6 +477,7 @@ impl Component for Settings {
         };
 
         settings.request_icons(context);
+        follow_caption(context, settings.config.theme);
         settings
     }
 
@@ -516,6 +529,11 @@ impl Component for Settings {
                     self.config.double_tap_window_ms = window;
                     self.dirty = true;
                 }
+            }
+
+            Message::PaletteMostUsedFirst(enabled) => {
+                self.config.palette_most_used_first = enabled;
+                self.dirty = true;
             }
 
             Message::LongPressEnabled(enabled) => {
@@ -628,6 +646,15 @@ impl Component for Settings {
                 }
             }
 
+            Message::Theme(index) => {
+                let theme = Theme::ALL[index.unwrap_or(0).min(Theme::ALL.len() - 1)];
+                if self.config.theme != theme {
+                    self.config.theme = theme;
+                    self.dirty = true;
+                    follow_caption(context, theme);
+                }
+            }
+
             Message::Export => {
                 let (title, filters) = (tr(S::ExportTitle), tr(S::ConfigFilter));
                 let _ = context.run_window(move |window| {
@@ -668,6 +695,7 @@ impl Component for Settings {
         context.window_visuals(
             WindowVisuals::new()
                 .backdrop(SystemBackdrop::Mica)
+                .theme(crate::theme::window(self.config.theme))
                 .client_size(940.0, 720.0)
                 .constraints(WindowConstraints { min_width: Some(720.0), min_height: Some(560.0), max_width: None, max_height: None }),
         );

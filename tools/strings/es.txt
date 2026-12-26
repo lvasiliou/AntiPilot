@@ -67,7 +67,7 @@ FileDialogFilter = Programas y accesos directos|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.
 MenuKeyBody = La tecla envía la tecla Menú (VK_APPS), así que se abre el menú contextual de lo que tenga el foco, igual que con el clic derecho.
 ElevatedHint = Windows bloquea la entrada sintética dirigida a ventanas que se ejecutan como administrador, así que esto no hace nada mientras una de ellas está en primer plano.
 PaletteBody = La tecla abre una lista breve con las entradas de tu paleta. Escribe para filtrar, pulsa 1-9 para ejecutar una entrada y Esc para descartarla.
-PaletteEmptyWarning = La paleta todavía no tiene entradas. Agrega algunas en la pestaña Paleta.
+PaletteEmptyWarning = La paleta todavía no tiene entradas, así que muestra tus aplicaciones instaladas. Agrega las tuyas en la pestaña Paleta.
 WhenAlreadyRunning = Cuando ya se está ejecutando:
 BehaviourAlways = Abrir otra copia
 BehaviourFocus = Traer al frente la ventana existente
@@ -203,3 +203,14 @@ SystemShowDesktop = Mostrar el escritorio
 SystemHint = Estas acciones actúan sobre Windows, sea cual sea la aplicación en primer plano.
 MicMuted = Micrófono silenciado
 MicUnmuted = Micrófono activado
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Ejecutar oculto, sin ventana
+FileRunAsAdmin = Ejecutar como administrador
+PaletteMostUsed = Primero lo más usado
+PaletteMostUsedDescription = Las entradas que más ejecutas suben al principio, y los números las siguen.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Tema
+ThemeLight = Claro
+ThemeDark = Oscuro

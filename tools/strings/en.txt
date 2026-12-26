@@ -87,7 +87,7 @@ FileDialogFilter = Programs and shortcuts|*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url|Al
 MenuKeyBody = The key sends the Menu key (VK_APPS), so the context menu of whatever is focused opens — exactly like a right-click.
 ElevatedHint = Windows blocks synthetic input aimed at windows running as administrator, so this does nothing while an elevated app is in the foreground.
 PaletteBody = The key opens a small list of your palette entries. Type to filter, press 1-9 to run an entry, Esc to dismiss.
-PaletteEmptyWarning = The palette has no entries yet. Add some on the Palette tab.
+PaletteEmptyWarning = The palette has no entries yet, so it shows your installed apps. Add your own on the Palette tab.
 WhenAlreadyRunning = When it is already running:
 BehaviourAlways = Start another copy
 BehaviourFocus = Bring the existing window to the front
@@ -224,3 +224,14 @@ SystemShowDesktop = Show the desktop
 SystemHint = These act on Windows itself, whichever app is in front.
 MicMuted = Microphone muted
 MicUnmuted = Microphone on
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = Run hidden, with no window
+FileRunAsAdmin = Run as administrator
+PaletteMostUsed = Most used first
+PaletteMostUsedDescription = Entries you run most often move to the top, and the numbers follow them.
+
+# ---- theme -------------------------------------------------------------------
+Theme = Theme
+ThemeLight = Light
+ThemeDark = Dark

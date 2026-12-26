@@ -6,7 +6,7 @@ use super::{Message, Page, Settings, Slot};
 use crate::describe;
 use crate::startup::Availability;
 use crate::strings::{self, S, tr, tr_with};
-use antipilot_core::config::{ActionKind, AppConfig, KeyAction};
+use antipilot_core::config::{ActionKind, AppConfig, KeyAction, Theme};
 use std::rc::Rc;
 use windows_reactor::*;
 
@@ -144,8 +144,9 @@ fn action_tile(settings: &Settings, action: &KeyAction) -> View {
 }
 
 /// The cards of a list page under their heading, with the way to add another at the end.
-fn list_page(title: &str, intro: &str, cards: Vec<View>, empty: (&str, &str), add: (&str, Callback<()>)) -> View {
+fn list_page(title: &str, intro: &str, option: Option<View>, cards: Vec<View>, empty: (&str, &str), add: (&str, Callback<()>)) -> View {
     let mut rows = vec![page_header(title, Some(intro))];
+    rows.extend(option);
     if cards.is_empty() {
         rows.push(empty_state(empty.0, empty.1, add_button(add.0, true, add.1)));
     } else {
@@ -171,7 +172,7 @@ fn rules(settings: &Settings, context: &ViewContext<Settings>) -> View {
         })
         .collect();
 
-    list_page(tr(S::TabPerApp), tr(S::PerAppIntro), cards, ("\u{ECAA}", tr(S::PerAppNoRules)), (tr(S::PerAppAdd), click(context, || Message::RuleAdd)))
+    list_page(tr(S::TabPerApp), tr(S::PerAppIntro), None, cards, ("\u{ECAA}", tr(S::PerAppNoRules)), (tr(S::PerAppAdd), click(context, || Message::RuleAdd)))
 }
 
 fn palette(settings: &Settings, context: &ViewContext<Settings>) -> View {
@@ -200,7 +201,17 @@ fn palette(settings: &Settings, context: &ViewContext<Settings>) -> View {
         })
         .collect();
 
-    list_page(tr(S::TabPalette), tr(S::PaletteIntro), cards, ("\u{E71D}", tr(S::PaletteNoEntries)), (tr(S::PaletteAdd), click(context, || Message::EntryAdd)))
+    let most_used = ToggleSwitch::new()
+        .is_on(settings.config.palette_most_used_first)
+        .on_content("")
+        .off_content("")
+        .automation_name(tr(S::PaletteMostUsed))
+        .on_toggled(context.callback(Message::PaletteMostUsedFirst));
+    let option = Border::new()
+        .margin(Thickness::new(0.0, 0.0, 0.0, 8.0))
+        .content(settings_card("\u{E8CB}", tr(S::PaletteMostUsed), Some(tr(S::PaletteMostUsedDescription)), most_used));
+
+    list_page(tr(S::TabPalette), tr(S::PaletteIntro), Some(option.into()), cards, ("\u{E71D}", tr(S::PaletteNoEntries)), (tr(S::PaletteAdd), click(context, || Message::EntryAdd)))
 }
 
 fn general(settings: &Settings, context: &ViewContext<Settings>) -> View {
@@ -228,6 +239,13 @@ fn general(settings: &Settings, context: &ViewContext<Settings>) -> View {
         .automation_name(tr(S::Language))
         .on_selection_changed(context.callback(Message::Language));
 
+    let theme = ComboBox::new()
+        .items_source(vec![tr(S::LanguageSystem).to_owned(), tr(S::ThemeLight).to_owned(), tr(S::ThemeDark).to_owned()])
+        .selected_index(Theme::ALL.iter().position(|theme| *theme == settings.config.theme))
+        .min_width(190.0)
+        .automation_name(tr(S::Theme))
+        .on_selection_changed(context.callback(Message::Theme));
+
     let spaced = |header: TextBlock| -> View { header.margin(Thickness::new(2.0, 20.0, 0.0, 6.0)).into() };
 
     scrolling(StackPanel::new().spacing(4.0).children(vec![
@@ -235,6 +253,7 @@ fn general(settings: &Settings, context: &ViewContext<Settings>) -> View {
         group_header(tr(S::GeneralGroupBehaviour)).margin(Thickness::new(2.0, 0.0, 0.0, 6.0)).into(),
         settings_card("\u{EA8F}", tr(startup_title), Some(tr(S::TrayDescription)), startup),
         settings_card("\u{F2B7}", tr(S::Language), Some(tr(S::LanguageRestartHint)), language),
+        settings_card("\u{E790}", tr(S::Theme), None, theme),
         spaced(group_header(tr(S::GeneralGroupTransfer))),
         link_card("\u{EDE1}", tr(S::ExportButton), tr(S::ExportTitle), click(context, || Message::Export)),
         link_card("\u{E8B5}", tr(S::ImportButton), tr(S::ImportTitle), click(context, || Message::Import)),
@@ -329,7 +348,12 @@ pub fn window(settings: &Settings, context: &ViewContext<Settings>) -> View {
                     status_badge(Tone::Good),
                     hint(tr(settings.status)).grid_column(1).vertical_alignment(VerticalAlignment::Center),
                 )),
-                HyperlinkButton::new().content(tr(S::OpenWindowsSettings)).on_click(open_windows_settings),
+                // Wrapped: in half the languages this is wider than the pane.
+                HyperlinkButton::new()
+                    .content(TextBlock::new().text(tr(S::OpenWindowsSettings)).text_wrapping(TextWrapping::Wrap))
+                    .automation_name(tr(S::OpenWindowsSettings))
+                    .horizontal_alignment(HorizontalAlignment::Left)
+                    .on_click(open_windows_settings),
             )),
         );
     }

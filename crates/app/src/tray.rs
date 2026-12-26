@@ -14,9 +14,9 @@ use windows::Win32::Graphics::Gdi::{DeleteObject, HBITMAP};
 use windows::Win32::System::Threading::{INFINITE, WaitForSingleObject};
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW, GetCursorPos, GetMessageW, HMENU, MENUITEMINFOW, MF_CHECKED,
-    MF_GRAYED, MF_SEPARATOR, MF_STRING, MIIM_BITMAP, MSG, PostMessageW, PostQuitMessage, RegisterWindowMessageW, SetForegroundWindow, SetMenuDefaultItem,
-    SetMenuItemInfoW, TPM_NONOTIFY, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WM_APP, WM_CLOSE, WM_CONTEXTMENU, WM_DESTROY,
-    WM_ENDSESSION, WM_LBUTTONDBLCLK, WM_NULL, WM_QUERYENDSESSION,
+    MF_GRAYED, MF_SEPARATOR, MF_STRING, MIIM_BITMAP, MSG, PostMessageW, PostQuitMessage, RegisterWindowMessageW, SetForegroundWindow,
+    SetMenuItemInfoW, TPM_LAYOUTRTL, TPM_NONOTIFY, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WM_APP, WM_CLOSE, WM_CONTEXTMENU, WM_DESTROY,
+    WM_ENDSESSION, WM_LBUTTONUP, WM_NULL, WM_QUERYENDSESSION,
 };
 use windows::core::{PCWSTR, w};
 
@@ -48,6 +48,14 @@ fn tooltip() -> String {
 
 fn put_icon_up(window: HWND) {
     ICON.set(Some(ShellIcon::add(window, &tooltip())));
+}
+
+/// A click on the icon: the palette, which is the quickest thing the icon can offer. Settings
+/// are one more click away, in the menu.
+fn open_palette() {
+    if !launch::app(&["--palette"]) {
+        log::write("Could not start the palette from the tray icon.");
+    }
 }
 
 fn open_settings() {
@@ -114,7 +122,7 @@ fn show_menu(window: HWND) {
     let summary = summary(&config);
     let startup = startup::state();
     let mut icons = Vec::new();
-    menu_look::follow_system_theme();
+    menu_look::follow(config.theme);
 
     let chosen = unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
@@ -138,14 +146,18 @@ fn show_menu(window: HWND) {
         append(menu, &mut icons, ABOUT, "\u{E946}", tr(S::TrayAbout), false, true);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
         append(menu, &mut icons, EXIT, "\u{E8BB}", tr(S::TrayExit), false, true);
-        let _ = SetMenuDefaultItem(menu, SETTINGS as u32, 0);
 
         // A menu owned by a window that is not in the foreground does not close when the user
         // clicks elsewhere; the trailing WM_NULL is the other half of the same documented fix.
         let mut cursor = POINT::default();
         let _ = GetCursorPos(&mut cursor);
         let _ = SetForegroundWindow(window);
-        let chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON, cursor.x, cursor.y, Some(0), window, None);
+        let mut flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON;
+        if crate::strings::is_right_to_left() {
+            flags |= TPM_LAYOUTRTL;
+        }
+
+        let chosen = TrackPopupMenu(menu, flags, cursor.x, cursor.y, Some(0), window, None);
         let _ = PostMessageW(Some(window), WM_NULL, WPARAM(0), LPARAM(0));
         let _ = DestroyMenu(menu);
         for icon in icons {
@@ -209,7 +221,7 @@ unsafe extern "system" fn window_procedure(window: HWND, message: u32, wparam: W
         CALLBACK => {
             match lparam.0 as u32 & 0xFFFF {
                 WM_CONTEXTMENU => show_menu(window),
-                WM_LBUTTONDBLCLK => open_settings(),
+                WM_LBUTTONUP => open_palette(),
                 _ => {}
             }
 

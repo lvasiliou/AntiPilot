@@ -22,9 +22,19 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("zh-Hant", "中文(繁體)"),
     ("el", "Ελληνικά"),
     ("uk", "Українська"),
+    ("ms", "Bahasa Melayu"),
+    ("th", "ไทย"),
+    ("vi", "Tiếng Việt"),
+    ("de", "Deutsch"),
+    ("he", "עברית"),
+    ("fr", "Français"),
 ];
 
+/// The shipped languages written right to left, whose windows are mirrored.
+const RIGHT_TO_LEFT_LANGUAGES: [&str; 2] = ["ar", "he"];
+
 static ACTIVE: OnceLock<&'static [&'static str]> = OnceLock::new();
+static RIGHT_TO_LEFT: OnceLock<bool> = OnceLock::new();
 
 fn table(tag: &str) -> Option<&'static [&'static str]> {
     TABLES.iter().find(|(candidate, _)| candidate.eq_ignore_ascii_case(tag)).map(|(_, table)| *table)
@@ -72,6 +82,12 @@ fn windows_languages() -> Vec<String> {
 pub fn select(pinned: &str) {
     let chosen = closest(pinned).filter(|_| !pinned.trim().is_empty()).or_else(|| windows_languages().iter().find_map(|tag| closest(tag)));
     let _ = ACTIVE.set(chosen.and_then(table).unwrap_or(TABLES[0].1));
+    let _ = RIGHT_TO_LEFT.set(chosen.is_some_and(|tag| RIGHT_TO_LEFT_LANGUAGES.iter().any(|written| tag.eq_ignore_ascii_case(written))));
+}
+
+/// True when the language in use is written right to left, and windows should be mirrored.
+pub fn is_right_to_left() -> bool {
+    RIGHT_TO_LEFT.get().copied().unwrap_or(false)
 }
 
 /// The text of a string in the language in use.
@@ -130,7 +146,11 @@ mod tests {
             ("zh-TW", Some("zh-Hant")),
             ("zh-Hant-HK", Some("zh-Hant")),
             ("en-GB", Some("en")),
-            ("fr-FR", None),
+            ("fr-CA", Some("fr")),
+            ("de-AT", Some("de")),
+            ("he-IL", Some("he")),
+            ("ms-MY", Some("ms")),
+            ("nl-NL", None),
         ] {
             assert_eq!(expected, closest(tag), "{tag}");
         }

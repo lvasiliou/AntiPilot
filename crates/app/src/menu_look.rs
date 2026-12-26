@@ -1,7 +1,8 @@
 //! What makes a classic popup menu look at home on Windows 11: following the light or dark app
 //! theme, and an icon next to each item.
 
-use crate::registry;
+use antipilot_core::config::Theme;
+use std::cell::Cell;
 use antipilot_core::text::wide;
 use windows::Win32::Foundation::{COLORREF, RECT};
 use windows::Win32::Graphics::Gdi::{
@@ -12,29 +13,32 @@ use windows::Win32::System::LibraryLoader::{GetProcAddress, LOAD_LIBRARY_SEARCH_
 use windows::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXSMICON};
 use windows::core::{PCSTR, w};
 
-const PERSONALIZE: &str = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
-
-/// Whether apps are set to the dark theme, which is the setting menus follow.
-pub fn is_dark() -> bool {
-    registry::read_dword(PERSONALIZE, "AppsUseLightTheme") == Some(0)
+thread_local! {
+    /// The theme the menu about to open is in, set by [`follow`] and read by [`glyph_bitmap`].
+    static DARK: Cell<bool> = const { Cell::new(false) };
 }
 
-/// Lets this process's popup menus follow the app theme. Without it they are light whatever the
-/// user chose.
+/// Puts this process's popup menus in the theme the user chose: light, dark, or whichever
+/// Windows is in. Left alone they are light whatever anyone chose.
 ///
 /// Windows has no documented switch for this: these are the two uxtheme exports, known only by
 /// ordinal, that Explorer and every dark-mode-aware Win32 app use. If a future Windows drops
 /// them the menu is simply light again.
-pub fn follow_system_theme() {
+pub fn follow(theme: Theme) {
     const SET_PREFERRED_APP_MODE: usize = 135;
     const FLUSH_MENU_THEMES: usize = 136;
-    const ALLOW_DARK: i32 = 1;
+    let mode = match crate::showcase::theme(theme) {
+        Theme::System => 1,
+        Theme::Dark => 2,
+        Theme::Light => 3,
+    };
+    DARK.set(crate::theme::is_dark(theme));
 
     unsafe {
         let Ok(uxtheme) = LoadLibraryExW(w!("uxtheme.dll"), None, LOAD_LIBRARY_SEARCH_SYSTEM32) else { return };
         if let Some(set_mode) = GetProcAddress(uxtheme, PCSTR(SET_PREFERRED_APP_MODE as *const u8)) {
             let set_mode: unsafe extern "system" fn(i32) -> i32 = std::mem::transmute(set_mode);
-            set_mode(ALLOW_DARK);
+            set_mode(mode);
         }
 
         if let Some(flush) = GetProcAddress(uxtheme, PCSTR(FLUSH_MENU_THEMES as *const u8)) {
@@ -56,7 +60,7 @@ fn tint(pixel: u32, colour: (u8, u8, u8)) -> u32 {
 /// theme. The caller deletes it once the menu has closed.
 pub fn glyph_bitmap(glyph: &str, enabled: bool) -> Option<HBITMAP> {
     let size = unsafe { GetSystemMetrics(SM_CXSMICON) }.max(16);
-    let colour = match (is_dark(), enabled) {
+    let colour = match (DARK.get(), enabled) {
         (true, true) => (0xFF, 0xFF, 0xFF),
         (false, true) => (0x1B, 0x1B, 0x1B),
         (_, false) => (0x80, 0x80, 0x80),

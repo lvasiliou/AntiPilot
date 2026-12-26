@@ -67,7 +67,7 @@ FileDialogFilter = プログラムとショートカット|*.exe;*.lnk;*.bat;*.c
 MenuKeyBody = キーはメニューキー (VK_APPS) を送ります。右クリックとまったく同じように、フォーカスのあるもののコンテキスト メニューが開きます。
 ElevatedHint = Windows は管理者として実行中のウィンドウ宛ての合成入力をブロックするため、そうしたウィンドウが手前にある間は何も起こりません。
 PaletteBody = キーを押すとパレットの項目が短い一覧で開きます。入力すると絞り込み、1-9 で項目を実行、Esc で閉じます。
-PaletteEmptyWarning = パレットにはまだ項目がありません。[パレット] タブで追加してください。
+PaletteEmptyWarning = パレットにはまだ項目がないため、インストール済みのアプリが表示されます。[パレット] タブで独自の項目を追加できます。
 WhenAlreadyRunning = すでに実行中の場合:
 BehaviourAlways = もう 1 つ起動する
 BehaviourFocus = 既存のウィンドウを手前に出す
@@ -203,3 +203,14 @@ SystemShowDesktop = デスクトップを表示する
 SystemHint = これらは、どのアプリが前面にあっても Windows 自体に対して動作します。
 MicMuted = マイクをミュートしました
 MicUnmuted = マイクをオンにしました
+
+# ---- starting a file, and the palette's order -------------------------------
+FileRunHidden = ウィンドウを表示せずに実行する
+FileRunAsAdmin = 管理者として実行する
+PaletteMostUsed = よく使うものを先頭に
+PaletteMostUsedDescription = よく実行する項目が上に移動し、番号もそれに合わせて変わります。
+
+# ---- theme -------------------------------------------------------------------
+Theme = テーマ
+ThemeLight = ライト
+ThemeDark = ダーク

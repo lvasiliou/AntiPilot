@@ -18,6 +18,8 @@ pub enum EditMessage {
     Path(String),
     Arguments(String),
     WorkingDirectory(String),
+    Hidden(bool),
+    Elevated(bool),
     Label(String),
     ChooseApp,
     Browse,
@@ -151,6 +153,22 @@ pub fn view(settings: &Settings, action: &KeyAction, options: &Options, context:
                     .text(&action.working_directory)
                     .automation_name(tr(S::FileCaptionWorkDir))
                     .on_text_changed(edit(EditMessage::WorkingDirectory))
+                    .into(),
+            );
+            let tick = |text: &str, checked: bool, map: fn(bool) -> EditMessage| -> View {
+                CheckBox::new()
+                    .content(text)
+                    .is_checked(checked)
+                    .on_is_checked_changed(context.callback(move |checked: Option<bool>| Message::Edit(slot, map(checked.unwrap_or(false)))))
+                    .into()
+            };
+            rows.push(
+                StackPanel::new()
+                    .margin(Thickness::new(0.0, 8.0, 0.0, 0.0))
+                    .children((
+                        tick(tr(S::FileRunHidden), action.hidden, EditMessage::Hidden),
+                        tick(tr(S::FileRunAsAdmin), action.elevated, EditMessage::Elevated),
+                    ))
                     .into(),
             );
             rows.extend(behaviour());

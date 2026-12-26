@@ -80,6 +80,28 @@ impl SystemAction {
     }
 }
 
+/// Which theme the app's windows and its tray menu use.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Theme {
+    /// Whatever Windows is set to, following it when it changes.
+    #[default]
+    System,
+    Light,
+    Dark,
+}
+
+impl Theme {
+    pub const ALL: [Self; 3] = [Self::System, Self::Light, Self::Dark];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::System => "System",
+            Self::Light => "Light",
+            Self::Dark => "Dark",
+        }
+    }
+}
+
 /// What to do when the target of a launch action already has a window open.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LaunchBehaviour {
@@ -116,6 +138,12 @@ pub struct KeyAction {
     pub path: String,
     pub arguments: String,
     pub working_directory: String,
+
+    /// Only consulted for `File`: start it with no window, as one would a script.
+    pub hidden: bool,
+
+    /// Only consulted for `File`: start it elevated. Windows asks for consent each time.
+    pub elevated: bool,
 
     /// A chord in the form [`Hotkey`] round-trips, e.g. `Ctrl+Shift+Escape`.
     pub hotkey: String,
@@ -197,10 +225,14 @@ pub struct AppConfig {
     pub long_press_ms: u32,
     pub app_rules: Vec<AppRule>,
     pub palette: Vec<KeyAction>,
+
+    /// Show the palette's entries most used first, rather than in the order they were put in.
+    pub palette_most_used_first: bool,
     pub tray_intro_shown: bool,
 
     /// A language tag to pin the UI to, or empty to follow Windows.
     pub language: String,
+    pub theme: Theme,
 
     /// True when these settings came from a file the user has actually saved. This is what
     /// separates "never set up" from "set up as Nothing", which [`ActionKind::None`] alone
@@ -220,8 +252,10 @@ impl Default for AppConfig {
             long_press_ms: Self::DEFAULT_LONG_PRESS_MS,
             app_rules: Vec::new(),
             palette: Vec::new(),
+            palette_most_used_first: false,
             tray_intro_shown: false,
             language: String::new(),
+            theme: Theme::System,
             has_been_saved: false,
         }
     }
@@ -302,6 +336,8 @@ fn read_action(value: &Value) -> Result<KeyAction, String> {
     reader.string("Path", &mut action.path)?;
     reader.string("Arguments", &mut action.arguments)?;
     reader.string("WorkingDirectory", &mut action.working_directory)?;
+    reader.boolean("Hidden", &mut action.hidden)?;
+    reader.boolean("Elevated", &mut action.elevated)?;
     reader.string("Hotkey", &mut action.hotkey)?;
     reader.named("System", &SystemAction::ALL, SystemAction::name, &mut action.system)?;
     reader.named("Behaviour", &LaunchBehaviour::ALL, LaunchBehaviour::name, &mut action.behaviour)?;
@@ -335,6 +371,8 @@ fn write_action(action: &KeyAction) -> Value {
         "Path": string_or_null(&action.path),
         "Arguments": string_or_null(&action.arguments),
         "WorkingDirectory": string_or_null(&action.working_directory),
+        "Hidden": action.hidden,
+        "Elevated": action.elevated,
         "Hotkey": string_or_null(&action.hotkey),
         "System": action.system.name(),
         "Behaviour": action.behaviour.name(),
@@ -381,8 +419,10 @@ impl AppConfig {
         let mut config = Self::default();
         reader.boolean("DoubleTapEnabled", &mut config.double_tap_enabled)?;
         reader.boolean("LongPressEnabled", &mut config.long_press_enabled)?;
+        reader.boolean("PaletteMostUsedFirst", &mut config.palette_most_used_first)?;
         reader.boolean("TrayIntroShown", &mut config.tray_intro_shown)?;
         reader.string("Language", &mut config.language)?;
+        reader.named("Theme", &Theme::ALL, Theme::name, &mut config.theme)?;
         reader.whole_number("Schema")?;
 
         // Clamped rather than refused: a hand-edited window of 5 ms would make the key look broken.
@@ -439,7 +479,9 @@ impl AppConfig {
             "LongPressMs": self.long_press_ms,
             "AppRules": rules,
             "Palette": self.palette.iter().map(write_action).collect::<Vec<_>>(),
+            "PaletteMostUsedFirst": self.palette_most_used_first,
             "TrayIntroShown": self.tray_intro_shown,
+            "Theme": self.theme.name(),
             "Language": string_or_null(&self.language),
         });
 
@@ -828,5 +870,23 @@ mod tests {
         assert_eq!(Some(config), AppConfig::load_from(&path));
         assert!(!path.with_extension("json.tmp").exists());
         let _ = std::fs::remove_dir_all(directory);
+    }
+    #[test]
+    fn how_a_file_is_started_survives_a_round_trip() {
+        let action = KeyAction { path: "backup.cmd".to_owned(), hidden: true, elevated: true, ..KeyAction::of(ActionKind::File) };
+        let config = AppConfig { tap: action.clone(), palette_most_used_first: true, ..AppConfig::default() };
+        let read = AppConfig::from_json(config.to_json().as_bytes()).unwrap();
+        assert_eq!(action, read.tap);
+        assert!(read.palette_most_used_first);
+
+        let old = AppConfig::from_json(br#"{"Tap":{"Kind":"File","Path":"a.exe"}}"#).unwrap();
+        assert!(!old.tap.hidden && !old.tap.elevated && !old.palette_most_used_first);
+    }
+    #[test]
+    fn the_theme_survives_a_round_trip_and_defaults_to_windows_own() {
+        let config = AppConfig { theme: Theme::Dark, ..AppConfig::default() };
+        assert_eq!(Theme::Dark, AppConfig::from_json(config.to_json().as_bytes()).unwrap().theme);
+        assert_eq!(Theme::System, AppConfig::from_json(b"{}").unwrap().theme);
+        assert_eq!(Theme::Light, AppConfig::from_json(br#"{"Theme":"light"}"#).unwrap().theme);
     }
 }
